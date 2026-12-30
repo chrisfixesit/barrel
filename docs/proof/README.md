@@ -16,3 +16,10 @@ skill from the Agent Toolkit for AWS. This log is added to after every task.
 
 - `installed-skills.txt`: output of `aws agent-toolkit list-installed-skills`
   (added once the toolkit is installed on the build machine).
+- 2026-12-30: Packing engine written test-first: shared types and unit
+  conversion, the size catalogue (55 gallon barrel; EO, EH and E boxes), a
+  height-map placer that tries every way up, soft-fill and the
+  fits / tight / over answer, packing across several barrels or boxes, and
+  the size suggestion. The checks on what the AI reader returns and the
+  daily read caps are written and tested; the AWS side of the reader is next.
+  64 tests pass.
