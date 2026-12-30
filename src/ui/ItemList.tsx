@@ -10,6 +10,7 @@ type Props = {
   soft: SoftItem[]
   units: UnitSystem
   colourOf(itemId: string): string
+  inkOf(itemId: string): string
   onChange(next: { rigid: RigidItem[]; soft: SoftItem[] }): void
 }
 
@@ -23,7 +24,7 @@ function sizeOf(item: Item, units: UnitSystem): string {
 }
 
 /** The packing list. Each line says where its size came from; guesses look different from facts. */
-export function ItemList({ rigid, soft, units, colourOf, onChange }: Props) {
+export function ItemList({ rigid, soft, units, colourOf, inkOf, onChange }: Props) {
   const [editing, setEditing] = useState<string | null>(null)
   const items: Item[] = [...rigid, ...soft]
 
@@ -45,9 +46,14 @@ export function ItemList({ rigid, soft, units, colourOf, onChange }: Props) {
     <ul className="manifest">
       {items.map((item) => (
         <li key={item.id} className="line">
-          <span className={isSoft(item) ? 'swatch swatch-soft' : 'swatch'} style={isSoft(item) ? undefined : { background: colourOf(item.id) }} aria-hidden="true" />
+          <span
+            className={isSoft(item) ? 'badge badge-soft' : 'badge'}
+            style={isSoft(item) ? undefined : { background: colourOf(item.id), color: inkOf(item.id) }}
+          >
+            {item.qty}<span className="visually-hidden"> of</span>
+          </span>
           <div className="line-main">
-            <p className="line-name"><span className="line-qty">{item.qty} ×</span> {item.name}</p>
+            <p className="line-name">{item.name}</p>
             <p className="line-size">
               {sizeOf(item, units)}
               {item.weight > 0 && `, ${units === 'imperial' ? `${Math.round((item.weight / 453.59237) * 10) / 10} lb` : `${Math.round(item.weight / 100) / 10} kg`} each`}

@@ -1,4 +1,18 @@
-// One colour per rigid line of the list, shared by the list's swatches and the 3D view.
-const ITEM_COLOURS = ['#E0A526', '#2E8B6E', '#C8553D', '#6C5BA7', '#3F88C5', '#B98A4E', '#7A9E3B', '#D17BA5']
+// One colour per rigid line of the list, shared by the list's badges and the 3D view.
+// The first four are the madras colours of the masthead.
+const ITEMS: { fill: string; ink: string }[] = [
+  { fill: '#C8102E', ink: '#FFFFFF' },
+  { fill: '#FFD23F', ink: '#2B1A12' },
+  { fill: '#1E7B4B', ink: '#FFFFFF' },
+  { fill: '#F47B20', ink: '#2B1A12' },
+  { fill: '#2B1A12', ink: '#FFFFFF' },
+  { fill: '#1F8A9E', ink: '#FFFFFF' },
+  { fill: '#E88BA4', ink: '#2B1A12' },
+  { fill: '#C9A36B', ink: '#2B1A12' },
+]
 
-export const colourFor = (index: number) => ITEM_COLOURS[((index % ITEM_COLOURS.length) + ITEM_COLOURS.length) % ITEM_COLOURS.length]
+const at = (index: number) => ITEMS[index < 0 ? 0 : index % ITEMS.length]
+
+export const colourFor = (index: number) => at(index).fill
+/** Lettering colour that reads on that line's colour. */
+export const inkFor = (index: number) => at(index).ink

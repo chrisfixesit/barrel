@@ -29,12 +29,12 @@ function Shell({ vessel }: { vessel: Vessel }) {
       <group>
         <mesh position={[0, h / 2, 0]}>
           <cylinderGeometry args={[r, r, h, 48, 1, true]} />
-          <meshStandardMaterial color="#1F5FA8" transparent opacity={0.16} side={DoubleSide} depthWrite={false} />
+          <meshStandardMaterial color="#F3D9A4" transparent opacity={0.28} side={DoubleSide} depthWrite={false} />
         </mesh>
         {[0, h].map((y) => (
           <mesh key={y} position={[0, y, 0]} rotation={[Math.PI / 2, 0, 0]}>
             <torusGeometry args={[r, 0.006, 8, 64]} />
-            <meshStandardMaterial color="#1F5FA8" />
+            <meshStandardMaterial color="#2B1A12" />
           </mesh>
         ))}
       </group>
@@ -71,7 +71,7 @@ export default function PackView({ vessel, placed, colourOf }: Props) {
             <mesh key={`${p.itemId}-${p.unit}`} position={[(p.x - ox + p.w / 2) * M, (p.z + p.h / 2) * M, (p.y - oy + p.d / 2) * M]}>
               <boxGeometry args={[p.w * M, p.h * M, p.d * M]} />
               <meshStandardMaterial color={colourOf(p.itemId)} />
-              <Edges color="#0E2A47" />
+              <Edges color="#2B1A12" />
             </mesh>
           ))}
           <OrbitControls target={[0, height / 2, 0]} enablePan={false} minDistance={distance * 0.5} maxDistance={distance * 1.8} />

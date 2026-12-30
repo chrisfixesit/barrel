@@ -5,7 +5,7 @@ import type { LoadDoc } from '../packing/types'
 import { Answer } from './Answer'
 import { ItemForm } from './ItemForm'
 import { ItemList } from './ItemList'
-import { colourFor } from './colours'
+import { colourFor, inkFor } from './colours'
 import { ReadButtons } from './ReadButtons'
 import { VesselPicker } from './VesselPicker'
 
@@ -18,12 +18,13 @@ export function Home() {
   const index = Math.min(selected, doc.vessels.length - 1)
   const vessel = doc.vessels[index]
   const colourOf = (itemId: string) => colourFor(doc.rigid.findIndex((item) => item.id === itemId))
+  const inkOf = (itemId: string) => inkFor(doc.rigid.findIndex((item) => item.id === itemId))
   const update = (patch: Partial<LoadDoc>) => setDoc({ ...doc, ...patch })
 
   return (
     <div className="page">
       <header className="masthead">
-        <div>
+        <div className="plate">
           <h1>Barrel</h1>
           <p className="tagline">Will it all fit?</p>
         </div>
@@ -80,7 +81,7 @@ export function Home() {
               onSubmit={(item) => ('volume' in item ? update({ soft: [...doc.soft, item] }) : update({ rigid: [...doc.rigid, item] }))}
             />
           )}
-          <ItemList rigid={doc.rigid} soft={doc.soft} units={doc.units} colourOf={colourOf} onChange={update} />
+          <ItemList rigid={doc.rigid} soft={doc.soft} units={doc.units} colourOf={colourOf} inkOf={inkOf} onChange={update} />
           {doc.rigid.length + doc.soft.length > 0 && (
             <button type="button" className="button button-quiet" onClick={() => update({ rigid: [], soft: [] })}>
               Clear the list and start my own

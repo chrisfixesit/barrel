@@ -1,178 +1,134 @@
-/* Barrel. The look comes from the thing itself: the blue plastic drum,
-   kraft board, packing tape and a hand-checked packing list. */
+/* Barrel. The look is "Madras": a band of madras check across the top in
+   red, gold and green, on clean white, with square-cornered labels. */
 :root {
-  --paper: #edf3f8;
   --sheet: #ffffff;
-  --ink: #0e2a47;
-  --ink-soft: #46607c;
-  --drum: #1f5fa8;
-  --drum-deep: #174a85;
-  --kraft: #8a6233;
-  --tape: #f2c230;
-  --go: #1b7f5f;
-  --stop: #b93a2b;
-  --rule: #c9d7e4;
-  --display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
-  --body: 'Barlow', system-ui, sans-serif;
+  --ink: #2b1a12;
+  --ink-soft: #5a463a;
+  --red: #c8102e;
+  --red-deep: #a30d25;
+  --gold: #ffd23f;
+  --green: #1e7b4b;
+  --green-deep: #176039;
+  --rule: #f1e6de;
+  --font: 'Rubik', system-ui, sans-serif;
+  --madras:
+    repeating-linear-gradient(90deg, transparent 0 22px, rgba(255, 210, 63, 0.95) 22px 27px, transparent 27px 52px, rgba(30, 123, 75, 0.9) 52px 62px, transparent 62px 70px, rgba(255, 255, 255, 0.9) 70px 72px),
+    repeating-linear-gradient(0deg, transparent 0 22px, rgba(255, 210, 63, 0.95) 22px 27px, transparent 27px 52px, rgba(30, 123, 75, 0.9) 52px 62px, transparent 62px 70px, rgba(255, 255, 255, 0.9) 70px 72px),
+    var(--red);
 }
 
 * { box-sizing: border-box; }
-
 html { -webkit-text-size-adjust: 100%; }
-
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font: 400 1.0625rem/1.5 var(--body);
-}
-
+body { margin: 0; background: var(--sheet); color: var(--ink); font: 500 1.0625rem/1.5 var(--font); }
 h1, h2, p, ul, fieldset { margin: 0; padding: 0; }
 ul { list-style: none; }
 fieldset { border: 0; min-width: 0; }
 
-.visually-hidden {
-  position: absolute; width: 1px; height: 1px; overflow: hidden;
-  clip-path: inset(50%); white-space: nowrap;
-}
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 
-:focus-visible { outline: 3px solid var(--tape); outline-offset: 2px; }
-
-.page { max-width: 68rem; margin: 0 auto; padding: 0 1rem 3rem; }
-
-/* Masthead: the name set like a stencil on the side of the drum. */
+/* Masthead: the madras band, with the name on a white plate. */
 .masthead {
-  display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem;
-  padding: 1.25rem 0 0.9rem; border-bottom: 3px solid var(--ink);
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  min-height: 6.5rem; padding: 1.1rem max(1.25rem, calc((100vw - 68rem) / 2 + 1.25rem));
+  background: var(--madras);
 }
-.masthead h1 { font: 700 2.75rem/0.9 var(--display); letter-spacing: 0.01em; }
-.tagline { font: 600 1.15rem/1.2 var(--display); color: var(--drum); margin-top: 0.15rem; }
+.plate { padding: 0.5rem 0.9rem; background: var(--sheet); border-radius: 4px; }
+.masthead h1 { font: 800 1.75rem/1 var(--font); }
+.tagline { font: 500 0.875rem/1.2 var(--font); margin-top: 0.15rem; }
 
-.units { display: flex; border: 2px solid var(--ink); border-radius: 3px; overflow: hidden; }
-.units button {
-  font: 600 0.95rem/1 var(--body); padding: 0.55rem 0.7rem; min-height: 44px;
-  background: transparent; color: var(--ink); border: 0; cursor: pointer;
-}
+.units { display: flex; background: var(--sheet); border-radius: 4px; overflow: hidden; }
+.units button { font: 700 0.9rem/1 var(--font); padding: 0 0.8rem; min-height: 44px; background: var(--sheet); color: var(--ink); border: 0; cursor: pointer; }
 .units button[aria-pressed='true'] { background: var(--ink); color: var(--sheet); }
 
-.layout { display: grid; gap: 1.75rem; padding-top: 1.25rem; }
-
-/* The stage: what you're packing into, the picture, the answer. */
+.layout { display: grid; gap: 1.75rem; max-width: 68rem; margin: 0 auto; padding: 1.1rem 1.25rem 0; }
 .stage { display: grid; gap: 0.9rem; align-content: start; }
 
 .tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.tabs button {
-  font: 600 1rem/1 var(--display); padding: 0.6rem 0.75rem; min-height: 44px; cursor: pointer;
-  background: transparent; color: var(--ink); border: 2px solid var(--rule); border-radius: 3px;
-}
-.tabs button[aria-selected='true'] { border-color: var(--drum); background: var(--drum); color: var(--sheet); }
+.tabs button { font: 700 0.95rem/1 var(--font); padding: 0.6rem 0.75rem; min-height: 44px; cursor: pointer; background: var(--sheet); color: var(--ink); border: 2px solid var(--ink); border-radius: 4px; }
+.tabs button[aria-selected='true'] { background: var(--ink); color: var(--sheet); }
 
-.view {
-  height: min(62vw, 22rem); min-height: 15rem; background: var(--sheet);
-  border: 2px solid var(--ink); border-radius: 3px; touch-action: none;
-}
+.view { height: min(64vw, 22rem); min-height: 15rem; background: #fffaf0; border: 2px solid var(--ink); border-radius: 4px; touch-action: none; }
 .view canvas { display: block; }
 .view-loading { display: grid; place-items: center; color: var(--ink-soft); }
-.view-fallback { padding: 1rem; background: var(--sheet); border: 2px dashed var(--rule); border-radius: 3px; }
+.view-fallback { padding: 1rem; border: 2px dashed var(--ink); border-radius: 4px; }
 
-/* The answer is the loudest thing on the page. */
+/* The answer is the loudest thing below the band. */
 .answer-block { display: grid; gap: 0.85rem; }
-.answer {
-  font: 700 2.1rem/1.05 var(--display); padding: 0.1rem 0 0.1rem 0.75rem;
-  border-left: 0.6rem solid var(--go);
-}
-.answer-tight { border-left-color: var(--tape); }
-.answer-over { border-left-color: var(--stop); }
+.answer { font: 800 1.9rem/1.08 var(--font); }
+.answer-over { color: var(--red-deep); }
 
-.gauge-bar { height: 0.9rem; background: var(--sheet); border: 2px solid var(--ink); border-radius: 3px; overflow: hidden; }
-.gauge-bar span { display: block; height: 100%; background: var(--drum); }
-.gauge-words { font-size: 0.975rem; color: var(--ink-soft); margin-top: 0.3rem; }
+.gauge-bar { height: 0.75rem; background: var(--rule); border-radius: 2px; overflow: hidden; }
+.gauge-bar span { display: block; height: 100%; background: var(--green); }
+.answer-block:has(.answer-tight) .gauge-bar span { background: #b97a00; }
+.answer-block:has(.answer-over) .gauge-bar span { background: var(--red); }
+.gauge-words { font-size: 0.925rem; color: var(--ink-soft); margin-top: 0.35rem; }
 
-.left-out h2 { font: 700 1.15rem/1.2 var(--display); color: var(--stop); }
+.left-out h2 { font: 800 1.1rem/1.2 var(--font); }
 .left-out li { padding: 0.2rem 0; }
 
-/* The suggestion sits on a strip of packing tape. */
-.suggestion {
-  display: grid; gap: 0.6rem; justify-items: start; padding: 0.85rem 1rem;
-  background: var(--tape); border-radius: 2px; font-weight: 600;
-}
+.suggestion { display: grid; gap: 0.6rem; justify-items: start; padding: 0.9rem 1rem; background: var(--gold); border-radius: 4px; font-weight: 700; }
 
-/* The list reads like a packing list, ruled lines and no cards. */
 .list { display: grid; gap: 0.9rem; align-content: start; }
-.list > h2 { font: 700 1.6rem/1.1 var(--display); }
+.list > h2 { font: 800 1.35rem/1.15 var(--font); }
 
 .read { display: grid; gap: 0.6rem; justify-items: start; }
 .read .field-wide, .read .button-big { width: 100%; }
 
-.manifest { border-top: 2px solid var(--ink); }
-.line {
-  display: grid; grid-template-columns: auto 1fr; gap: 0.3rem 0.75rem;
-  padding: 0.8rem 0; border-bottom: 1px solid var(--rule);
-}
-.swatch { width: 0.9rem; height: 0.9rem; margin-top: 0.4rem; border: 1.5px solid var(--ink); border-radius: 2px; }
-.swatch-soft { background: repeating-linear-gradient(45deg, var(--rule) 0 3px, var(--sheet) 3px 6px); }
-.line-name { font-weight: 600; line-height: 1.3; }
-.line-qty { font-family: var(--display); font-size: 1.15rem; color: var(--drum); }
-.line-size { font-size: 0.95rem; color: var(--ink-soft); }
+.manifest { border-bottom: 2px solid var(--rule); }
+.line { display: grid; grid-template-columns: auto 1fr; gap: 0.3rem 0.75rem; align-items: start; padding: 0.7rem 0; border-top: 2px solid var(--rule); }
+.badge { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; font: 800 1rem/1 var(--font); background: var(--rule); color: var(--ink); }
+.badge-soft { background: repeating-linear-gradient(45deg, var(--rule) 0 4px, var(--sheet) 4px 8px); border: 2px solid var(--ink); }
+.line-name { font-weight: 700; line-height: 1.3; }
+.line-size { font-size: 0.9rem; color: var(--ink-soft); }
 .line-actions { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem; }
 .line-actions .tag { margin: 0 auto 0 0; }
 .line .item-form { grid-column: 1 / -1; }
 
 /* Where a size came from. A guess is dashed, because it is not yet a fact. */
-.tag {
-  display: inline-block; margin-top: 0.3rem; padding: 0.05rem 0.45rem;
-  font-size: 0.85rem; font-weight: 600; border-radius: 2px;
-}
-.tag-order { color: var(--drum-deep); border: 1.5px solid var(--drum); }
-.tag-guess { color: var(--kraft); border: 1.5px dashed var(--kraft); }
-.tag-yours { color: var(--ink-soft); border: 1.5px solid var(--rule); }
+.tag { display: inline-block; padding: 0.15rem 0.5rem; font-size: 0.825rem; font-weight: 700; border-radius: 4px; color: var(--ink); }
+.tag-order { border: 2px solid var(--ink); }
+.tag-guess { border: 2px dashed var(--ink); }
+.tag-yours { border: 2px solid var(--rule); color: var(--ink-soft); }
 
-.field { display: grid; gap: 0.25rem; font-size: 0.95rem; font-weight: 600; }
-.field input, .field select, .field textarea {
-  font: 400 1.0625rem/1.3 var(--body); color: var(--ink); background: var(--sheet);
-  border: 2px solid var(--ink); border-radius: 3px; padding: 0.6rem 0.65rem; min-height: 44px; width: 100%;
-}
+.field { display: grid; gap: 0.25rem; font-size: 0.925rem; font-weight: 700; }
+.field input, .field select, .field textarea { font: 500 1.0625rem/1.3 var(--font); color: var(--ink); background: var(--sheet); border: 2px solid var(--ink); border-radius: 4px; padding: 0.6rem 0.65rem; min-height: 44px; width: 100%; }
 .field textarea { resize: vertical; }
-.field ::placeholder { color: #6f86a0; }
+.field ::placeholder { color: #86746a; }
 
 .sides { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
-.sides legend { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.25rem; }
+.sides legend { font-size: 0.925rem; font-weight: 700; margin-bottom: 0.25rem; }
 .vessel-edit .sides { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0.75rem 0; }
-.vessel-edit summary { cursor: pointer; padding: 0.6rem 0; color: var(--drum-deep); font-weight: 600; }
+.vessel-edit summary { cursor: pointer; padding: 0.6rem 0; color: var(--red-deep); font-weight: 700; }
 .vessel { display: grid; gap: 0.2rem; }
 
-.item-form {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem;
-  padding: 1rem; background: var(--sheet); border: 2px solid var(--ink); border-radius: 3px;
-}
+.item-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; padding: 1rem; background: #fffaf0; border: 2px solid var(--ink); border-radius: 4px; }
 .item-form .field-wide, .item-form .sides, .item-form .check, .item-form .form-error, .item-form .form-actions { grid-column: 1 / -1; }
 .check { display: flex; gap: 0.6rem; align-items: center; min-height: 44px; }
-.check input { width: 1.35rem; height: 1.35rem; accent-color: var(--drum); }
+.check input { width: 1.35rem; height: 1.35rem; accent-color: var(--green); }
 .form-actions { display: flex; gap: 0.5rem; }
 
-.button {
-  font: 600 1rem/1.2 var(--body); padding: 0.7rem 1rem; min-height: 44px; cursor: pointer;
-  color: var(--ink); background: var(--sheet); border: 2px solid var(--ink); border-radius: 3px;
-}
-.button:disabled { opacity: 0.5; cursor: default; }
-.button-solid { background: var(--drum); border-color: var(--drum); color: var(--sheet); }
-.button-solid:hover:not(:disabled) { background: var(--drum-deep); border-color: var(--drum-deep); }
-.button-big { font: 700 1.3rem/1.1 var(--display); padding: 0.95rem 1rem; }
-.button-quiet { border-color: transparent; background: transparent; color: var(--drum-deep); padding: 0.5rem 0.6rem; }
-.suggestion .button-solid { background: var(--ink); border-color: var(--ink); }
+.button { font: 700 0.95rem/1.2 var(--font); padding: 0.7rem 1rem; min-height: 46px; cursor: pointer; color: var(--ink); background: var(--gold); border: 0; border-radius: 4px; }
+.button:disabled { opacity: 0.55; cursor: default; }
+.button-solid { background: var(--green); color: var(--sheet); }
+.button-solid:hover:not(:disabled) { background: var(--green-deep); }
+.button-big { font: 800 1.125rem/1.1 var(--font); min-height: 56px; }
+.button-quiet { background: transparent; color: var(--red-deep); padding: 0.5rem 0.55rem; }
+.suggestion .button-solid { background: var(--ink); }
 
-.hint { font-size: 0.925rem; color: var(--ink-soft); }
-.form-error { color: var(--stop); font-weight: 600; }
-.notes { font-size: 0.925rem; color: var(--kraft); list-style: disc; padding-left: 1.2rem; }
-.empty { padding: 1rem 0; border-top: 2px solid var(--ink); color: var(--ink-soft); }
+.hint { font-size: 0.9rem; color: var(--ink-soft); }
+.form-error { color: var(--red-deep); font-weight: 700; }
+.notes { font-size: 0.9rem; color: var(--ink-soft); list-style: disc; padding-left: 1.2rem; }
+.empty { padding: 1rem 0; border-top: 2px solid var(--rule); color: var(--ink-soft); }
 
-.foot { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.925rem; color: var(--ink-soft); max-width: 60ch; }
+.foot { max-width: 68rem; margin: 2.5rem auto 0; padding: 1rem 1.25rem 3rem; border-top: 2px solid var(--rule); font-size: 0.9rem; color: var(--ink-soft); }
 
 @media (min-width: 56rem) {
-  .layout { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 3rem; }
+  .layout { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 3rem; padding-top: 1.75rem; }
   .stage { position: sticky; top: 1rem; }
   .view { height: 24rem; }
-  .masthead h1 { font-size: 3.5rem; }
+  .masthead h1 { font-size: 2.25rem; }
+  .tagline { font-size: 1rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -181,5 +137,5 @@ fieldset { border: 0; min-width: 0; }
 
 @media print {
   .view, .read, .units, .line-actions, .button, .suggestion, .vessel-edit, .tabs { display: none !important; }
-  body { background: #fff; }
+  .masthead { background: none; padding: 0; min-height: 0; }
 }

@@ -43,14 +43,15 @@ export function VesselPicker({ vessel, units, onChange, onRemove }: Props) {
         <span>What are you packing into?</span>
         <select id={`${id}-size`} value={catalogueId(vessel)} onChange={(e) => choose(e.target.value)}>
           {VESSELS.map((v) => (
-            <option key={v.id} value={v.id}>{v.name} ({sizeText(v, units)})</option>
+            <option key={v.id} value={v.id}>{v.name}</option>
           ))}
           <option value="own-barrel">My own barrel</option>
           <option value="own-box">My own box</option>
         </select>
       </label>
+      <p className="hint">Inside it is {sizeText(vessel, units)}.</p>
       <details className="vessel-edit">
-        <summary>Change the inside size or set a weight limit</summary>
+        <summary>Change the size or set a weight limit</summary>
         <div className="sides">
           {vessel.shape === 'barrel'
             ? [

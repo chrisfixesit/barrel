@@ -29,3 +29,7 @@ skill from the Agent Toolkit for AWS. This log is added to after every task.
   The list is kept on the phone. Packing runs in a Web Worker. 98 tests pass.
   The screenshot and plain-words reader shows a clear message until its AWS
   side is connected.
+- 2026-12-30: Christopher chose the "Madras" look from six design
+  directions. The app now carries it: a madras band across the top in red,
+  gold and green, Rubik lettering, and the same colours on the list badges
+  and in the 3D view. 101 tests pass.
