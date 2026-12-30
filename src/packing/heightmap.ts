@@ -1,0 +1,169 @@
+import { GRID_STEP, SUPPORT_SHARE } from './types'
+import type { LeftOut, Placement, RigidItem, Vessel } from './types'
+
+const EPS = 1e-6
+
+/**
+ * The packing grid: each cell holds the current top height at that spot.
+ * A footprint always covers whole cells, so the grid errs toward
+ * "does not fit" and never the other way.
+ */
+type Grid = {
+  nx: number
+  ny: number
+  /** Position of cell (0, 0)'s low corner in vessel coordinates. */
+  ox: number
+  oy: number
+  /** Vessel centre, used to prefer spots near the wall. */
+  cx: number
+  cy: number
+  maxHeight: number
+  allowed: Uint8Array
+  height: Float64Array
+}
+
+type Orientation = { w: number; d: number; h: number }
+type Spot = Orientation & { i: number; j: number; z: number }
+
+function createGrid(v: Vessel): Grid {
+  if (v.shape === 'barrel') {
+    const n = Math.floor(v.innerDiameter / GRID_STEP)
+    const origin = -(n * GRID_STEP) / 2
+    const r2 = (v.innerDiameter / 2) ** 2
+    const allowed = new Uint8Array(n * n)
+    for (let j = 0; j < n; j++) {
+      for (let i = 0; i < n; i++) {
+        // A cell is usable only if all four of its corners are inside the wall.
+        const x = Math.max(Math.abs(origin + i * GRID_STEP), Math.abs(origin + (i + 1) * GRID_STEP))
+        const y = Math.max(Math.abs(origin + j * GRID_STEP), Math.abs(origin + (j + 1) * GRID_STEP))
+        allowed[j * n + i] = x * x + y * y <= r2 ? 1 : 0
+      }
+    }
+    return { nx: n, ny: n, ox: origin, oy: origin, cx: 0, cy: 0, maxHeight: v.innerHeight, allowed, height: new Float64Array(n * n) }
+  }
+  const nx = Math.floor(v.w / GRID_STEP)
+  const ny = Math.floor(v.d / GRID_STEP)
+  return { nx, ny, ox: 0, oy: 0, cx: v.w / 2, cy: v.d / 2, maxHeight: v.h, allowed: new Uint8Array(nx * ny).fill(1), height: new Float64Array(nx * ny) }
+}
+
+/** Every way up the item may go: each side as the height, both turns. */
+function orientations(item: RigidItem): Orientation[] {
+  const { w, d, h } = item
+  const all: Orientation[] = item.keepUpright
+    ? [{ w, d, h }, { w: d, d: w, h }]
+    : [
+        { w, d, h }, { w: d, d: w, h },
+        { w, d: h, h: d }, { w: h, d: w, h: d },
+        { w: d, d: h, h: w }, { w: h, d, h: w },
+      ]
+  const seen = new Set<string>()
+  return all.filter((o) => {
+    const key = `${o.w}x${o.d}x${o.h}`
+    if (seen.has(key)) return false
+    seen.add(key)
+    return true
+  })
+}
+
+/**
+ * The best valid spot for one unit, or null. Lowest resting height wins;
+ * ties go to the shortest placed height, then farthest from the centre,
+ * then smallest x, then smallest y.
+ */
+function findSpot(grid: Grid, options: Orientation[]): Spot | null {
+  let best: Spot | null = null
+  let bestDist = 0
+  for (const o of options) {
+    if (o.h > grid.maxHeight + EPS) continue
+    const cw = Math.ceil(o.w / GRID_STEP - EPS)
+    const cd = Math.ceil(o.d / GRID_STEP - EPS)
+    for (let j = 0; j + cd <= grid.ny; j++) {
+      for (let i = 0; i + cw <= grid.nx; i++) {
+        let top = 0
+        let atTop = 0
+        let ok = true
+        for (let dj = 0; dj < cd && ok; dj++) {
+          const row = (j + dj) * grid.nx
+          for (let di = 0; di < cw; di++) {
+            const cell = row + i + di
+            if (!grid.allowed[cell]) { ok = false; break }
+            const hgt = grid.height[cell]
+            if (hgt > top + EPS) { top = hgt; atTop = 1 }
+            else if (Math.abs(hgt - top) <= EPS) atTop++
+          }
+        }
+        if (!ok) continue
+        if (top + o.h > grid.maxHeight + EPS) continue
+        if (top > EPS && atTop / (cw * cd) < SUPPORT_SHARE) continue
+        if (best && top > best.z + EPS) continue
+        const x = grid.ox + i * GRID_STEP + o.w / 2 - grid.cx
+        const y = grid.oy + j * GRID_STEP + o.d / 2 - grid.cy
+        const dist = x * x + y * y
+        const better =
+          !best ||
+          top < best.z - EPS ||
+          o.h < best.h - EPS ||
+          (Math.abs(o.h - best.h) <= EPS && dist > bestDist + EPS)
+        if (better) { best = { ...o, i, j, z: top }; bestDist = dist }
+      }
+    }
+  }
+  return best
+}
+
+function raise(grid: Grid, s: Spot): void {
+  const cw = Math.ceil(s.w / GRID_STEP - EPS)
+  const cd = Math.ceil(s.d / GRID_STEP - EPS)
+  for (let dj = 0; dj < cd; dj++)
+    for (let di = 0; di < cw; di++) grid.height[(s.j + dj) * grid.nx + s.i + di] = s.z + s.h
+}
+
+/**
+ * Place rigid items one unit at a time, largest first. Returns where each
+ * went and what was left out, with the reason.
+ */
+export function placeRigid(vessel: Vessel, rigid: RigidItem[]): { placed: Placement[]; leftOut: LeftOut[] } {
+  const grid = createGrid(vessel)
+  const empty = createGrid(vessel)
+  const placed: Placement[] = []
+  const leftOut: LeftOut[] = []
+
+  const lines = rigid
+    .map((item, index) => ({ item, index }))
+    .sort((a, b) => {
+      const va = a.item.w * a.item.d * a.item.h
+      const vb = b.item.w * b.item.d * b.item.h
+      if (va !== vb) return vb - va
+      const la = Math.max(a.item.w, a.item.d, a.item.h)
+      const lb = Math.max(b.item.w, b.item.d, b.item.h)
+      return lb - la || a.index - b.index
+    })
+
+  for (const { item } of lines) {
+    const options = orientations(item)
+    if (!findSpot(empty, options)) {
+      for (let unit = 0; unit < item.qty; unit++) leftOut.push({ itemId: item.id, unit, reason: 'too-big' })
+      continue
+    }
+    for (let unit = 0; unit < item.qty; unit++) {
+      const spot = findSpot(grid, options)
+      if (!spot) {
+        // The grid has not changed, so the rest of this line cannot fit either.
+        for (let rest = unit; rest < item.qty; rest++) leftOut.push({ itemId: item.id, unit: rest, reason: 'no-space' })
+        break
+      }
+      raise(grid, spot)
+      placed.push({
+        itemId: item.id,
+        unit,
+        x: grid.ox + spot.i * GRID_STEP,
+        y: grid.oy + spot.j * GRID_STEP,
+        z: spot.z,
+        w: spot.w,
+        d: spot.d,
+        h: spot.h,
+      })
+    }
+  }
+  return { placed, leftOut }
+}
