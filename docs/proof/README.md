@@ -12,10 +12,6 @@ skill from the Agent Toolkit for AWS. This log is added to after every task.
 - 2026-12-30: Project scaffolded with Vite, React and TypeScript. Tests run
   with Vitest.
 
-## Proof files
-
-- `installed-skills.txt`: output of `aws agent-toolkit list-installed-skills`
-  (added once the toolkit is installed on the build machine).
 - 2026-12-30: Packing engine written test-first: shared types and unit
   conversion, the size catalogue (55 gallon barrel; EO, EH and E boxes), a
   height-map placer that tries every way up, soft-fill and the
@@ -38,3 +34,35 @@ skill from the Agent Toolkit for AWS. This log is added to after every task.
   so nothing is stored on a server. Opening it shows the packed result
   read-only with "Make my own copy". A damaged link says so plainly.
   "Print the packing list" prints the list on its own. 115 tests pass.
+- 2026-12-30: The build moved to Claude Code on the Mac. The `aws-amplify`
+  skill (version 3) was installed with
+  `aws agent-toolkit add-skill --skill-name aws-amplify --agent claude-code`;
+  the output is in `installed-skills.txt`. The agent read the skill and its
+  references on getting started, the backend, migrations, grants and row
+  level security, the Node.js adapter, routes, the Bedrock integration and
+  deploying, and followed them for everything below.
+- 2026-12-30: The AWS side of the reader. `aws amplifygen3 local init --type
+  fullstack` scaffolded the backend. One migration adds the `read_counts`
+  table and an `add_read` function, with row level security on and no grants
+  for visitors, so only the server reaches it. The reader is a small Node.js
+  server packaged with the Amplify Node.js adapter: `/api` goes to it and the
+  rest is the static site. Sign-up is switched off. Tested on the local
+  stack: a visitor's key is refused on the table and the function, the
+  server's calls count correctly, and bad requests are refused before they
+  cost a read.
+- 2026-12-30: A test with a made-up order screenshot caught the model
+  turning 30.5 x 20.4 x 14.3 in into 305 x 204 x 143 mm. The reader was
+  changed so the model only copies sizes as printed, with their unit, and
+  the code does the conversion. The same screenshot now reads 775 x 518 x
+  363 mm. Claude Haiku 4.5 was chosen over Amazon Nova 2 Lite after trying
+  both on the same inputs. 148 tests pass.
+- 2026-12-30: `aws amplifygen3 create` made the app, `aws amplifygen3
+  integration connect bedrock --arn ...` connected Bedrock pinned to the one
+  model, and `aws amplifygen3 deploy` put it on the preview environment.
+
+## Proof files
+
+- [`installed-skills.txt`](installed-skills.txt): the install command and the
+  output of `aws agent-toolkit list-installed-skills` on the build machine.
+- `amplify.jsonc`, `migrations/` and `server/` in this repository are what
+  the skill's guidance produced.
