@@ -7,7 +7,9 @@ import { ItemForm } from './ItemForm'
 import { ItemList } from './ItemList'
 import { colourFor, inkFor } from './colours'
 import { ReadButtons } from './ReadButtons'
+import { ShareBar } from './ShareBar'
 import { VesselPicker } from './VesselPicker'
+import { totalsText } from './words'
 
 const PackView = lazy(() => import('./PackView'))
 
@@ -22,20 +24,13 @@ export function Home() {
   const update = (patch: Partial<LoadDoc>) => setDoc({ ...doc, ...patch })
 
   return (
-    <div className="page">
-      <header className="masthead">
-        <div className="plate">
-          <h1>Barrel</h1>
-          <p className="tagline">Will it all fit?</p>
-        </div>
-        <div className="units" role="group" aria-label="Units">
-          <button type="button" aria-pressed={doc.units === 'imperial'} onClick={() => update({ units: 'imperial' })}>in, lb</button>
-          <button type="button" aria-pressed={doc.units === 'metric'} onClick={() => update({ units: 'metric' })}>cm, kg</button>
-        </div>
-      </header>
-
+    <>
       <main className="layout">
         <section className="stage" aria-label="Packed result">
+          <div className="units" role="group" aria-label="Units">
+            <button type="button" aria-pressed={doc.units === 'imperial'} onClick={() => update({ units: 'imperial' })}>in, lb</button>
+            <button type="button" aria-pressed={doc.units === 'metric'} onClick={() => update({ units: 'metric' })}>cm, kg</button>
+          </div>
           {doc.vessels.length > 1 && (
             <div className="tabs" role="tablist" aria-label="Barrels and boxes in this list">
               {doc.vessels.map((v, i) => (
@@ -81,7 +76,9 @@ export function Home() {
               onSubmit={(item) => ('volume' in item ? update({ soft: [...doc.soft, item] }) : update({ rigid: [...doc.rigid, item] }))}
             />
           )}
+          <p className="print-only">Packing list for {doc.vessels.map((v) => v.name).join(', ')}. {totalsText(doc.rigid, doc.soft, doc.units)}.</p>
           <ItemList rigid={doc.rigid} soft={doc.soft} units={doc.units} colourOf={colourOf} inkOf={inkOf} onChange={update} />
+          {doc.rigid.length + doc.soft.length > 0 && <ShareBar doc={doc} />}
           {doc.rigid.length + doc.soft.length > 0 && (
             <button type="button" className="button button-quiet" onClick={() => update({ rigid: [], soft: [] })}>
               Clear the list and start my own
@@ -91,9 +88,6 @@ export function Home() {
         </section>
       </main>
 
-      <footer className="foot">
-        <p>Sizes are typical and every one can be changed. Check your shipper's own limits before you seal it.</p>
-      </footer>
-    </div>
+    </>
   )
 }

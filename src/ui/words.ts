@@ -1,6 +1,6 @@
 import type { LeftOut, RigidItem, SoftItem, Verdict, Vessel } from '../packing/types'
 import type { Suggestion } from '../state/compute'
-import { formatLength, fromMm } from '../units'
+import { formatLength, formatWeight, fromMm } from '../units'
 import type { UnitSystem } from '../units'
 
 const ANSWERS: Record<Verdict, string> = {
@@ -36,4 +36,13 @@ export function suggestionText(s: NonNullable<Suggestion>): string {
   return s.holdsAll
     ? `What's left fits in one more: ${s.vessel.name}.`
     : `No single size holds all of what's left. The largest is: ${s.vessel.name}.`
+}
+
+/** The whole list in one line: how many things and roughly what they weigh. */
+export function totalsText(rigid: RigidItem[], soft: SoftItem[], units: UnitSystem): string {
+  const items = [...rigid, ...soft]
+  const things = items.reduce((sum, item) => sum + item.qty, 0)
+  const weight = items.reduce((sum, item) => sum + item.qty * item.weight, 0)
+  const count = `${things} ${things === 1 ? 'thing' : 'things'}`
+  return weight > 0 ? `${count}, about ${formatWeight(weight, units)}` : count
 }

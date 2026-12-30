@@ -33,3 +33,8 @@ skill from the Agent Toolkit for AWS. This log is added to after every task.
   directions. The app now carries it: a madras band across the top in red,
   gold and green, Rubik lettering, and the same colours on the list badges
   and in the 3D view. 101 tests pass.
+- 2026-12-30: Sharing and printing. "Share this list" opens the phone's
+  share sheet or copies a link; the link carries the whole list after the #,
+  so nothing is stored on a server. Opening it shows the packed result
+  read-only with "Make my own copy". A damaged link says so plainly.
+  "Print the packing list" prints the list on its own. 115 tests pass.

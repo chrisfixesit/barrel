@@ -11,10 +11,13 @@ type Props = {
   units: UnitSystem
   colourOf(itemId: string): string
   inkOf(itemId: string): string
-  onChange(next: { rigid: RigidItem[]; soft: SoftItem[] }): void
+  /** Leave out to show the list with nothing to edit. */
+  onChange?(next: { rigid: RigidItem[]; soft: SoftItem[] }): void
 }
 
 const SOURCE_WORDS: Record<Source, string> = { order: 'from your order', guess: 'guess', yours: 'yours' }
+// On a list someone else shared, "your" would mean the wrong person.
+const SHARED_WORDS: Record<Source, string> = { order: 'from an order', guess: 'guess', yours: 'measured' }
 const isSoft = (item: Item): item is SoftItem => 'volume' in item
 
 function sizeOf(item: Item, units: UnitSystem): string {
@@ -32,12 +35,12 @@ export function ItemList({ rigid, soft, units, colourOf, inkOf, onChange }: Prop
     const rest = items.filter((item) => item.id !== next.id)
     const merged = items.map((item) => (item.id === next.id ? next : item))
     const all = merged.some((item) => item.id === next.id) ? merged : [...rest, next]
-    onChange({ rigid: all.filter((i): i is RigidItem => !isSoft(i)), soft: all.filter(isSoft) })
+    onChange?.({ rigid: all.filter((i): i is RigidItem => !isSoft(i)), soft: all.filter(isSoft) })
     setEditing(null)
   }
 
   function remove(id: string) {
-    onChange({ rigid: rigid.filter((i) => i.id !== id), soft: soft.filter((i) => i.id !== id) })
+    onChange?.({ rigid: rigid.filter((i) => i.id !== id), soft: soft.filter((i) => i.id !== id) })
   }
 
   if (items.length === 0) return <p className="empty">Nothing on the list yet. Add a screenshot, say what you're sending, or type an item in.</p>
@@ -60,13 +63,17 @@ export function ItemList({ rigid, soft, units, colourOf, inkOf, onChange }: Prop
             </p>
           </div>
           <div className="line-actions">
-            <span className={`tag tag-${item.source}`}>{SOURCE_WORDS[item.source]}</span>
-            <button type="button" className="button button-quiet" onClick={() => setEditing(editing === item.id ? null : item.id)} aria-expanded={editing === item.id}>
-              Edit<span className="visually-hidden"> {item.name}</span>
-            </button>
-            <button type="button" className="button button-quiet" onClick={() => remove(item.id)}>
-              Remove<span className="visually-hidden"> {item.name}</span>
-            </button>
+            <span className={`tag tag-${item.source}`}>{(onChange ? SOURCE_WORDS : SHARED_WORDS)[item.source]}</span>
+            {onChange && (
+              <>
+              <button type="button" className="button button-quiet" onClick={() => setEditing(editing === item.id ? null : item.id)} aria-expanded={editing === item.id}>
+                Edit<span className="visually-hidden"> {item.name}</span>
+              </button>
+              <button type="button" className="button button-quiet" onClick={() => remove(item.id)}>
+                Remove<span className="visually-hidden"> {item.name}</span>
+              </button>
+              </>
+            )}
           </div>
           {editing === item.id && <ItemForm units={units} initial={item} onSubmit={replace} onCancel={() => setEditing(null)} />}
         </li>

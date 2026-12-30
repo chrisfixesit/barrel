@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { answerText, leftOutLines, sizeText, suggestionText } from './words'
+import { answerText, leftOutLines, sizeText, suggestionText, totalsText } from './words'
 import { vesselById } from '../catalogue/vessels'
 import { rigid, soft } from '../packing/testkit'
 
@@ -34,5 +34,10 @@ describe('the answer in words', () => {
     expect(suggestionText({ vessel: vesselById('box-e'), holdsAll: false })).toBe(
       "No single size holds all of what's left. The largest is: E-container.",
     )
+  })
+
+  it('totals the list in things and weight', () => {
+    expect(totalsText([rigid('a', 1, 1, 1, 3, { weight: 1000 })], [soft('c', 1, 2, { weight: 500 })], 'metric')).toBe('5 things, about 4 kg')
+    expect(totalsText([rigid('a', 1, 1, 1, 1, { weight: 0 })], [], 'imperial')).toBe('1 thing')
   })
 })

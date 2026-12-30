@@ -33,16 +33,21 @@ fieldset { border: 0; min-width: 0; }
   min-height: 6.5rem; padding: 1.1rem max(1.25rem, calc((100vw - 68rem) / 2 + 1.25rem));
   background: var(--madras);
 }
-.plate { padding: 0.5rem 0.9rem; background: var(--sheet); border-radius: 4px; }
+.plate { display: block; padding: 0.5rem 0.9rem; background: var(--sheet); border-radius: 4px; color: var(--ink); text-decoration: none; }
 .masthead h1 { font: 800 1.75rem/1 var(--font); }
 .tagline { font: 500 0.875rem/1.2 var(--font); margin-top: 0.15rem; }
 
-.units { display: flex; background: var(--sheet); border-radius: 4px; overflow: hidden; }
+.units { display: flex; justify-self: start; background: var(--sheet); border: 2px solid var(--ink); border-radius: 4px; overflow: hidden; }
 .units button { font: 700 0.9rem/1 var(--font); padding: 0 0.8rem; min-height: 44px; background: var(--sheet); color: var(--ink); border: 0; cursor: pointer; }
 .units button[aria-pressed='true'] { background: var(--ink); color: var(--sheet); }
 
 .layout { display: grid; gap: 1.75rem; max-width: 68rem; margin: 0 auto; padding: 1.1rem 1.25rem 0; }
 .stage { display: grid; gap: 0.9rem; align-content: start; }
+.layout-single { max-width: 36rem; }
+a.button { display: inline-block; text-decoration: none; }
+.share { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+.share .hint { flex-basis: 100%; min-height: 1.4em; }
+.print-only { display: none; }
 
 .tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .tabs button { font: 700 0.95rem/1 var(--font); padding: 0.6rem 0.75rem; min-height: 44px; cursor: pointer; background: var(--sheet); color: var(--ink); border: 2px solid var(--ink); border-radius: 4px; }
@@ -136,6 +141,8 @@ fieldset { border: 0; min-width: 0; }
 }
 
 @media print {
-  .view, .read, .units, .line-actions, .button, .suggestion, .vessel-edit, .tabs { display: none !important; }
+  .view, .read, .units, .line-actions, .button, .suggestion, .vessel-edit, .tabs, .share, .foot, .hint { display: none !important; }
+  .print-only { display: block; font-weight: 700; }
+  .layout { display: block; }
   .masthead { background: none; padding: 0; min-height: 0; }
 }
