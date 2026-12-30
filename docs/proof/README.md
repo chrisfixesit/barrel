@@ -23,3 +23,9 @@ skill from the Agent Toolkit for AWS. This log is added to after every task.
   the size suggestion. The checks on what the AI reader returns and the
   daily read caps are written and tested; the AWS side of the reader is next.
   64 tests pass.
+- 2026-12-30: The phone-first screen is built: choose a barrel or box, add
+  items from a screenshot, plain words or by hand, see the packed result in
+  3D with the answer in words, and get a suggested size for what is left.
+  The list is kept on the phone. Packing runs in a Web Worker. 98 tests pass.
+  The screenshot and plain-words reader shows a clear message until its AWS
+  side is connected.

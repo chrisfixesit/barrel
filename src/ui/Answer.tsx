@@ -1,0 +1,51 @@
+import type { LoadResult } from '../packing/load'
+import type { LoadDoc } from '../packing/types'
+import type { Suggestion } from '../state/compute'
+import { MAX_VESSELS } from '../packing/types'
+import { formatWeight } from '../units'
+import { answerText, leftOutLines, suggestionText } from './words'
+
+type Props = { doc: LoadDoc; result: LoadResult; suggestion: Suggestion; selected: number; onAddSuggested(): void }
+
+/** The answer in plain words, readable with the 3D view switched off. */
+export function Answer({ doc, result, suggestion, selected, onAddSuggested }: Props) {
+  const vessel = doc.vessels[selected]
+  const packed = result.perVessel[selected]
+  const percent = Math.round(packed.fillRatio * 100)
+  const left = leftOutLines(doc.rigid, doc.soft, result.leftOut)
+  const full = doc.vessels.length >= MAX_VESSELS
+
+  return (
+    <section className="answer-block" aria-live="polite">
+      <p className={`answer answer-${result.verdict}`}>{answerText(result.verdict)}</p>
+
+      <div className="gauge">
+        <div className="gauge-bar" role="img" aria-label={`${vessel.name} is ${percent}% full`}>
+          <span style={{ width: `${Math.min(100, percent)}%` }} />
+        </div>
+        <p className="gauge-words">
+          {percent}% full, about {formatWeight(packed.weight, doc.units)}
+          {vessel.maxWeight ? ` of a ${formatWeight(vessel.maxWeight, doc.units)} limit` : ''}
+        </p>
+      </div>
+
+      {left.length > 0 && (
+        <div className="left-out">
+          <h2>Left out</h2>
+          <ul>{left.map((line) => <li key={line}>{line}</li>)}</ul>
+        </div>
+      )}
+
+      {suggestion && (
+        <div className="suggestion">
+          <p>{suggestionText(suggestion)}</p>
+          {full ? (
+            <p className="hint">A list holds up to four barrels or boxes.</p>
+          ) : (
+            <button type="button" className="button button-solid" onClick={onAddSuggested}>Add it</button>
+          )}
+        </div>
+      )}
+    </section>
+  )
+}

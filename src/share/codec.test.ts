@@ -1,0 +1,36 @@
+import { describe, expect, it } from 'vitest'
+import { decodeLoad, encodeLoad } from './codec'
+import { EXAMPLE } from '../state/example'
+
+describe('load codec', () => {
+  it('round-trips a load', () => {
+    expect(decodeLoad(encodeLoad(EXAMPLE))).toEqual(EXAMPLE)
+  })
+
+  it('refuses another version', () => {
+    expect(decodeLoad(JSON.stringify({ ...EXAMPLE, v: 2 }))).toBeNull()
+  })
+
+  it('refuses text that is not JSON', () => {
+    expect(decodeLoad('not json {')).toBeNull()
+  })
+
+  it('refuses input over 64 KB', () => {
+    const big = { ...EXAMPLE, rigid: Array.from({ length: 2000 }, () => EXAMPLE.rigid[0]) }
+    expect(JSON.stringify(big).length).toBeGreaterThan(65536)
+    expect(decodeLoad(JSON.stringify(big))).toBeNull()
+  })
+
+  it('refuses a load whose sizes are not numbers above zero', () => {
+    const bad = { ...EXAMPLE, rigid: [{ ...EXAMPLE.rigid[0], w: -1 }] }
+    expect(decodeLoad(JSON.stringify(bad))).toBeNull()
+    const worse = { ...EXAMPLE, vessels: [{ ...EXAMPLE.vessels[0], innerDiameter: 'wide' }] }
+    expect(decodeLoad(JSON.stringify(worse))).toBeNull()
+  })
+
+  it('refuses a load with more than four vessels or no vessel', () => {
+    const v = EXAMPLE.vessels[0]
+    expect(decodeLoad(JSON.stringify({ ...EXAMPLE, vessels: [v, v, v, v, v] }))).toBeNull()
+    expect(decodeLoad(JSON.stringify({ ...EXAMPLE, vessels: [] }))).toBeNull()
+  })
+})

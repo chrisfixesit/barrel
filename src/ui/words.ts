@@ -1,0 +1,39 @@
+import type { LeftOut, RigidItem, SoftItem, Verdict, Vessel } from '../packing/types'
+import type { Suggestion } from '../state/compute'
+import { formatLength, fromMm } from '../units'
+import type { UnitSystem } from '../units'
+
+const ANSWERS: Record<Verdict, string> = {
+  fits: 'Fits, with room to spare',
+  tight: 'Fits, but tight',
+  over: "Doesn't all fit",
+}
+
+export const answerText = (verdict: Verdict) => ANSWERS[verdict]
+
+/** One plain line per item that is left out: how many, what, and why. */
+export function leftOutLines(rigid: RigidItem[], soft: SoftItem[], leftOut: LeftOut[]): string[] {
+  const names = new Map([...rigid, ...soft].map((item) => [item.id, item.name]))
+  const groups = new Map<string, { count: number; reason: LeftOut['reason'] }>()
+  for (const l of leftOut) {
+    const group = groups.get(l.itemId) ?? { count: 0, reason: l.reason }
+    group.count++
+    groups.set(l.itemId, group)
+  }
+  return [...groups].map(
+    ([id, g]) => `${g.count} × ${names.get(id) ?? 'Item'}: ${g.reason === 'too-big' ? 'too big to go in' : 'no room left'}`,
+  )
+}
+
+/** A barrel or box described by its inside size. */
+export function sizeText(v: Vessel, units: UnitSystem): string {
+  if (v.shape === 'barrel') return `${formatLength(v.innerDiameter, units)} across, ${formatLength(v.innerHeight, units)} tall`
+  const unit = units === 'imperial' ? 'in' : 'cm'
+  return `${[v.w, v.d, v.h].map((n) => Math.round(fromMm(n, units))).join(' × ')} ${unit}`
+}
+
+export function suggestionText(s: NonNullable<Suggestion>): string {
+  return s.holdsAll
+    ? `What's left fits in one more: ${s.vessel.name}.`
+    : `No single size holds all of what's left. The largest is: ${s.vessel.name}.`
+}

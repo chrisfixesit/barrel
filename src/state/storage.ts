@@ -1,0 +1,36 @@
+import { EXAMPLE } from './example'
+import { decodeLoad, encodeLoad } from '../share/codec'
+import { MAX_VESSELS } from '../packing/types'
+import type { LoadDoc, Vessel } from '../packing/types'
+
+export const STORAGE_KEY = 'barrel.load.v1'
+
+type Storage = { getItem(key: string): string | null; setItem(key: string, value: string): void }
+
+/** The load saved on this phone, or the packed example. Never throws. */
+export function loadSaved(storage: Storage): LoadDoc {
+  try {
+    const saved = storage.getItem(STORAGE_KEY)
+    return (saved && decodeLoad(saved)) || EXAMPLE
+  } catch {
+    return EXAMPLE
+  }
+}
+
+/** Save the load on this phone. A failure (private mode, full disk) is ignored. */
+export function saveLoad(storage: Storage, doc: LoadDoc): void {
+  try {
+    storage.setItem(STORAGE_KEY, encodeLoad(doc))
+  } catch {
+    // Saving is a convenience; the app works without it.
+  }
+}
+
+/** Add a barrel or box to the end of the load. Does nothing once there are four. */
+export function addVessel(doc: LoadDoc, vessel: Vessel): LoadDoc {
+  if (doc.vessels.length >= MAX_VESSELS) return doc
+  const taken = new Set(doc.vessels.map((v) => v.id))
+  let id = vessel.id
+  for (let n = 2; taken.has(id); n++) id = `${vessel.id}-${n}`
+  return { ...doc, vessels: [...doc.vessels, { ...vessel, id }] }
+}
