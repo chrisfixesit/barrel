@@ -1,0 +1,29 @@
+{
+  "name": "will-it-fit",
+  "env": {
+    "production": {},
+    "preview": {}
+  },
+  "deploy": {
+    "install": "npm ci",
+    // The adapter runs `npm run build` (the site into dist/, the reader into build-server/),
+    // then packages both: requests under /api go to the reader, the rest are served from dist/.
+    "build": "npx @aws-amplifygen3/adapter-nodejs build --entrypoint build-server/index.js --route /api --static-dir dist",
+    "output_directory": ".amplify"
+  },
+  // The app is one page. /l is where a shared list opens (the list itself rides after
+  // the #), so that path is served the page too.
+  "routes": {
+    "/l": { "to": "/index.html" }
+  },
+  // The backend holds one table: the day's read counts, reached only by the app's server.
+  // Barrel has no accounts, so sign-up and sign-in are switched off.
+  "backend": {
+    "auth": {
+      "appName": "Barrel",
+      "emailAndPassword": {
+        "enabled": false
+      }
+    }
+  }
+}
