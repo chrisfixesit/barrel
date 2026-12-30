@@ -59,6 +59,15 @@ skill from the Agent Toolkit for AWS. This log is added to after every task.
 - 2026-12-30: `aws amplifygen3 create` made the app, `aws amplifygen3
   integration connect bedrock --arn ...` connected Bedrock pinned to the one
   model, and `aws amplifygen3 deploy` put it on the preview environment.
+- 2026-12-30: An automated security review of the pushed code found two
+  weaknesses in the read limits: the check and the count were separate
+  calls, so a burst could pass the check together, and the per-phone limit
+  rested on an id the phone chooses. A second migration replaces them with
+  one function that decides and counts under a lock, and adds a limit per
+  network address taken from the `cloudfront-viewer-address` header the
+  platform sets. Tested on the local stack with bursts: 40 reads at once
+  from one phone counted exactly 15, and 100 at once from one address with
+  made-up phone ids counted exactly 60. 160 tests pass.
 
 ## Proof files
 

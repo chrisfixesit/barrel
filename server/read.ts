@@ -1,5 +1,5 @@
 import { checkAndCount } from './cap.ts'
-import type { CapStore } from './cap.ts'
+import type { CapStore, Verdict } from './cap.ts'
 import { validateItems } from './validate.ts'
 import type { ReadItem } from './validate.ts'
 
@@ -81,17 +81,18 @@ export function extractItems(text: string): unknown[] | null {
 const reason = (error: unknown) => (error instanceof Error ? error.message : String(error))
 
 /**
- * One read, start to finish: check the request, count it against the day's limits,
+ * One read, start to finish: check the request, count it against the day's limits
+ * (for this phone, this network address and everyone),
  * ask the reader, and check what comes back. The read is counted before the reader
  * is called, so a reader that fails cannot be retried for free.
  */
-export async function handleRead(raw: unknown, deps: ReadDeps): Promise<ReadReply> {
+export async function handleRead(raw: unknown, deps: ReadDeps, address: string | null = null): Promise<ReadReply> {
   const request = parseRequest(raw)
   if (!request) return { status: 400, body: { error: 'bad-request' } }
 
-  let allowed: Awaited<ReturnType<typeof checkAndCount>>
+  let allowed: Verdict
   try {
-    allowed = await checkAndCount(deps.store, request.deviceId, deps.today())
+    allowed = await checkAndCount(deps.store, request.deviceId, deps.today(), address)
   } catch (error) {
     deps.log?.(`counter failed: ${reason(error)}`)
     return { status: 503, body: { error: 'counter' } }

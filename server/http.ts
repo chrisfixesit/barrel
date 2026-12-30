@@ -1,4 +1,5 @@
 import type { IncomingMessage, ServerResponse } from 'node:http'
+import { addressKey } from './address.ts'
 import { bedrockReader } from './model.ts'
 import { handleRead } from './read.ts'
 import type { CapStore } from './cap.ts'
@@ -16,11 +17,7 @@ let reader: Reader | undefined
  * setting shows up in the log as the reason a read failed.
  */
 const deps: ReadDeps = {
-  store: {
-    get: (day, device) => (store ??= databaseStore()).get(day, device),
-    total: (day) => (store ??= databaseStore()).total(day),
-    add: (day, device) => (store ??= databaseStore()).add(day, device),
-  },
+  store: { take: (...args) => (store ??= databaseStore()).take(...args) },
   read: (input) => (reader ??= bedrockReader())(input),
   today: () => new Date().toISOString().slice(0, 10),
   log: (message) => console.error(message),
@@ -66,6 +63,6 @@ export async function handleRequest(request: IncomingMessage, response: ServerRe
     return send(response, 400, { error: 'bad-request' })
   }
 
-  const reply = await handleRead(body, deps)
+  const reply = await handleRead(body, deps, addressKey(request.headers['cloudfront-viewer-address']))
   send(response, reply.status, reply.body)
 }

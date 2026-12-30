@@ -55,10 +55,14 @@ Phone (React + three.js)                 AWS Amplify Gen 3
   it copies sizes as printed, with their unit, and the code converts them
   (`server/metric.ts`). Everything it returns is checked before it reaches
   the packer (`server/validate.ts`). Screenshots are read once and not kept.
-- **Limits** live in the app's Amplify Postgres database: 15 reads per phone
-  and 300 for everyone per day (`migrations/`, `server/cap.ts`). The table
-  has row level security and no grants for visitors; only the server reaches
-  it. Sign-up is switched off because there are no accounts.
+- **Limits** live in the app's Amplify Postgres database: each day 15 reads
+  per phone, 60 per network address and 300 for everyone (`migrations/`,
+  `server/cap.ts`). One database function checks the limits and counts the
+  read under a lock, so a burst of requests cannot slip past them. The
+  address comes from a header the platform sets, and only a hash of it is
+  kept, for a week. The table has row level security and no grants for
+  visitors; only the server reaches it. Sign-up is switched off because
+  there are no accounts.
 - **Hosting** is one Amplify Gen 3 app: the site is served from `dist/`, and
   requests under `/api` go to the reader through the Node.js adapter
   (`amplify.jsonc`).

@@ -1,23 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { DEVICE_CAP } from './cap'
-import type { CapStore } from './cap'
+import { DEVICE_CAP, checkAndCount, memoryStore } from './cap'
 import { extractItems, handleRead } from './read'
 import type { Reader } from './read'
-
-function memoryStore(): CapStore & { counts: Map<string, number> } {
-  const counts = new Map<string, number>()
-  const key = (day: string, device: string) => `${day}|${device}`
-  return {
-    counts,
-    async get(day, device) { return counts.get(key(day, device)) ?? 0 },
-    async total(day) {
-      let sum = 0
-      for (const [k, n] of counts) if (k.startsWith(`${day}|`)) sum += n
-      return sum
-    },
-    async add(day, device) { counts.set(key(day, device), (counts.get(key(day, device)) ?? 0) + 1) },
-  }
-}
 
 const DAY = '2027-01-05'
 const DEVICE = 'a1b2c3d4-0000-4000-8000-000000000001'
@@ -79,7 +63,7 @@ describe('handleRead', () => {
 
   it('refuses the read after the phone has used its day, without calling the reader', async () => {
     const { deps, calls, store } = setup()
-    for (let n = 0; n < DEVICE_CAP; n++) await store.add(DAY, DEVICE)
+    for (let n = 0; n < DEVICE_CAP; n++) await checkAndCount(store, DEVICE, DAY)
     const reply = await handleRead({ text: 'rice', deviceId: DEVICE }, deps)
     expect(reply).toEqual({ status: 429, body: { reason: 'device-cap' } })
     expect(calls).toHaveLength(0)
@@ -88,7 +72,13 @@ describe('handleRead', () => {
   it('counts a read before the reader is called', async () => {
     const { deps, store } = setup()
     await handleRead({ text: 'rice', deviceId: DEVICE }, deps)
-    expect(await store.get(DAY, DEVICE)).toBe(1)
+    expect(store.reads(DAY, DEVICE)).toBe(1)
+  })
+
+  it('counts the read against the network address it is given', async () => {
+    const { deps, store } = setup()
+    await handleRead({ text: 'rice', deviceId: DEVICE }, deps, 'ip:abc')
+    expect(store.reads(DAY, 'ip:abc')).toBe(1)
   })
 
   it('answers 502 when the reader fails', async () => {
@@ -99,7 +89,7 @@ describe('handleRead', () => {
 
   it('answers 503 when the counter cannot be reached, without calling the reader', async () => {
     const { deps, calls } = setup()
-    deps.store.total = async () => { throw new Error('database down') }
+    deps.store.take = async () => { throw new Error('database down') }
     const reply = await handleRead({ text: 'rice', deviceId: DEVICE }, deps)
     expect(reply).toEqual({ status: 503, body: { error: 'counter' } })
     expect(calls).toHaveLength(0)
