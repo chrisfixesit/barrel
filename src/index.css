@@ -114,7 +114,9 @@ a.button { display: inline-block; text-decoration: none; }
 .view-turn { position: absolute; inset: auto 0.6rem 0.6rem; display: flex; align-items: center; justify-content: space-between; color: #101b3d; pointer-events: none; }
 .turn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; cursor: pointer; pointer-events: auto; color: inherit; background: #ffffff; border: 0; border-radius: 50%; }
 .turn-spin { position: absolute; top: 0.6rem; left: 0.6rem; color: #101b3d; }
+.view-zoom { position: absolute; top: 0.6rem; right: 0.6rem; display: grid; gap: 0.4rem; color: #101b3d; }
 .turn:hover { background: var(--mango); }
+.turn[aria-disabled="true"] { cursor: default; background: #ffffff; opacity: 0.5; }
 .turn:focus-visible { outline-color: #101b3d; }
 .turn-right svg { transform: scaleX(-1); }
 .view-fallback { padding: 1rem; background: var(--tint); border-radius: 4px; }

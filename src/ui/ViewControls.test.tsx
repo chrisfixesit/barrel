@@ -27,6 +27,25 @@ describe('ViewControls', () => {
     expect(toggle).toHaveBeenCalledTimes(1)
   })
 
+  it('zooms one step each way', async () => {
+    const step = vi.fn()
+    render(<ViewControls onTurn={() => {}} zoom={{ canIn: true, canOut: true, step }} />)
+    await userEvent.click(screen.getByRole('button', { name: 'Zoom in' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Zoom out' }))
+    expect(step.mock.calls).toEqual([[1], [-1]])
+  })
+
+  it('says when it can zoom no further, and keeps the button where the keyboard can find it', async () => {
+    const step = vi.fn()
+    render(<ViewControls onTurn={() => {}} zoom={{ canIn: false, canOut: true, step }} />)
+    const zoomIn = screen.getByRole('button', { name: 'Zoom in' })
+    expect(zoomIn).toHaveAttribute('aria-disabled', 'true')
+    expect(zoomIn).not.toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Zoom out' })).not.toHaveAttribute('aria-disabled')
+    await userEvent.click(zoomIn)
+    expect(step).not.toHaveBeenCalled()
+  })
+
   it('turns the view one step each way', async () => {
     const onTurn = vi.fn()
     render(<ViewControls onTurn={onTurn} />)
