@@ -22,3 +22,10 @@ export const EXAMPLE: LoadDoc = {
     { id: 'ex-towels', name: 'Bath towels, set of four', volume: 11_300_000, weight: 2256, qty: 1, source: 'guess' },
   ],
 }
+
+/** Whether a list is still the example, untouched or only trimmed: every line on it came from there. */
+export function isExample(doc: Pick<LoadDoc, 'rigid' | 'soft'>): boolean {
+  const lines = [...doc.rigid, ...doc.soft]
+  const ids = new Set([...EXAMPLE.rigid, ...EXAMPLE.soft].map((item) => item.id))
+  return lines.length > 0 && lines.every((item) => ids.has(item.id))
+}

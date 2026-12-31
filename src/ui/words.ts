@@ -10,7 +10,8 @@ const ANSWERS: Record<Verdict, string> = {
   over: "Doesn't all fit",
 }
 
-export const answerText = (verdict: Verdict) => ANSWERS[verdict]
+/** The answer, or that there is nothing to answer about yet. */
+export const answerText = (verdict: Verdict, empty = false) => (empty ? 'Nothing packed yet' : ANSWERS[verdict])
 
 /** One plain line per item that is left out: how many, what, and why. */
 export function leftOutLines(rigid: RigidItem[], soft: SoftItem[], leftOut: LeftOut[]): string[] {

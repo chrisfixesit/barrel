@@ -12,12 +12,39 @@ import { QuickAdd } from './QuickAdd'
 import type { Picked } from './QuickAdd'
 import { ReadButtons } from './ReadButtons'
 import { ShareBar } from './ShareBar'
+import { isExample } from '../state/example'
 import { UndoBar } from './UndoBar'
 import { Verdict } from './Verdict'
 import { VesselPicker } from './VesselPicker'
-import { totalsText } from './words'
+import { answerText, totalsText } from './words'
 
 const PackView = lazy(() => import('./PackView'))
+
+/**
+ * The answer again, held at the top of a phone's screen while the list is changed.
+ * Screen readers hear every change from the verdict itself, so this copy is hidden from them.
+ */
+function PinnedAnswer({ words, percent, verdict }: { words: string; percent: number; verdict: string }) {
+  return (
+    <div className="pin" aria-hidden="true">
+      <p><strong>{words}</strong> <span>{percent}% full</span></p>
+      <div className={`pin-fill fill-${verdict}`} style={{ width: `${Math.min(100, percent)}%` }} />
+    </div>
+  )
+}
+
+/** Whether the element has scrolled off the top of the screen. */
+function usePassed(shown: boolean) {
+  const target = useRef<HTMLDivElement>(null)
+  const [passed, setPassed] = useState(false)
+  useEffect(() => {
+    if (!shown || !target.current) return
+    const watch = new IntersectionObserver(([entry]) => setPassed(!entry.isIntersecting && entry.boundingClientRect.top < 0))
+    watch.observe(target.current)
+    return () => watch.disconnect()
+  }, [shown])
+  return { target, passed }
+}
 
 export function Home() {
   const { doc, result, suggestion, busy, setDoc, addSuggested } = useLoad()
@@ -26,6 +53,8 @@ export function Home() {
   const index = Math.min(selected, doc.vessels.length - 1)
   const vessel = doc.vessels[index]
   const packed = result?.perVessel[index]
+  const { target: answer, passed } = usePassed(!!packed)
+  const count = doc.rigid.length + doc.soft.length
   const colourOf = (itemId: string) => colourFor(doc.rigid.findIndex((item) => item.id === itemId))
   const inkOf = (itemId: string) => inkFor(doc.rigid.findIndex((item) => item.id === itemId))
   const letterOf = (itemId: string) => letterFor(doc.rigid.findIndex((item) => item.id === itemId))
@@ -65,7 +94,8 @@ export function Home() {
 
   return (
     <>
-      <main className="layout">
+      <main className="layout" tabIndex={-1}>
+        <h1 className="visually-hidden">Pack your barrel</h1>
         <section className="stage" aria-label="Packed result">
           {doc.vessels.length > 1 && (
             <div className="tabs" role="group" aria-label="Barrels and boxes in this list">
@@ -76,7 +106,21 @@ export function Home() {
               ))}
             </div>
           )}
-          {packed && result && <Verdict verdict={result.verdict} vessel={vessel} packed={packed} units={doc.units} />}
+          {packed && result && (
+            <>
+              <div ref={answer}>
+                <Verdict verdict={result.verdict} vessel={vessel} packed={packed} units={doc.units} empty={count === 0} />
+              </div>
+              {passed && <PinnedAnswer verdict={result.verdict} words={answerText(result.verdict, count === 0)} percent={Math.round(packed.fillRatio * 100)} />}
+            </>
+          )}
+          {packed && result ? (
+            <Suspense fallback={<div className="view view-loading">Drawing the barrel…</div>}>
+              <PackView vessel={vessel} placed={packed.placed} colourOf={colourOf} letterOf={letterOf} inkOf={inkOf} />
+            </Suspense>
+          ) : (
+            <div className="view view-loading">Packing…</div>
+          )}
           <VesselPicker
             vessel={vessel}
             units={doc.units}
@@ -84,46 +128,51 @@ export function Home() {
             onChange={(next) => update({ vessels: doc.vessels.map((v, i) => (i === index ? next : v)) })}
             onRemove={doc.vessels.length > 1 ? () => { update({ vessels: doc.vessels.filter((_, i) => i !== index) }); setSelected(0) } : undefined}
           />
-          {packed && result ? (
-            <>
-              <Suspense fallback={<div className="view view-loading">Drawing the barrel…</div>}>
-                <PackView vessel={vessel} placed={packed.placed} colourOf={colourOf} letterOf={letterOf} inkOf={inkOf} />
-              </Suspense>
-              <Answer doc={doc} result={result} suggestion={suggestion} selected={index} onAddSuggested={addSuggested} />
-            </>
-          ) : (
-            <div className="view view-loading">Packing…</div>
-          )}
+          {packed && result && <Answer doc={doc} result={result} suggestion={suggestion} selected={index} onAddSuggested={addSuggested} />}
           {busy && result && <p className="hint" role="status">Repacking…</p>}
         </section>
 
         <section className="list" aria-label="What you are sending">
-          <h2>What you're sending</h2>
+          {isExample(doc) && (
+            <div className="suggestion">
+              <p>This is an example, so you can see how it works.</p>
+              <button type="button" id="start-own" className="button button-solid" onClick={() => takeAway({ rigid: [], soft: [] }, 'Example cleared.', 'start-own')}>
+                Start my own list
+              </button>
+            </div>
+          )}
+          <h2>Add what you're sending</h2>
           <ReadButtons
             onItems={(items) => {
               const lines = toLines(items)
               update({ rigid: [...doc.rigid, ...lines.rigid], soft: [...doc.soft, ...lines.soft] })
             }}
           />
-          <QuickAdd onPick={pick} />
-          <div className="by-hand">
-            <button type="button" className="button button-link" aria-expanded={typing} onClick={() => setTyping(!typing)}>
-              {typing ? 'Close' : 'Add one item with its exact size'}
-            </button>
-            {!typing && <p className="hint">For something you've measured yourself.</p>}
+          <div className="ways">
+            <QuickAdd onPick={pick} />
+            <div className="by-hand">
+              <button type="button" className="button button-link" aria-expanded={typing} onClick={() => setTyping(!typing)}>
+                {typing ? 'Close' : 'Add one item with its exact size'}
+              </button>
+              {!typing && <p className="hint">For something you've measured yourself.</p>}
+            </div>
+            {typing && (
+              <ItemForm
+                units={doc.units}
+                onSubmit={(item) => ('volume' in item ? update({ soft: [...doc.soft, item] }) : update({ rigid: [...doc.rigid, item] }))}
+              />
+            )}
           </div>
-          {typing && (
-            <ItemForm
-              units={doc.units}
-              onSubmit={(item) => ('volume' in item ? update({ soft: [...doc.soft, item] }) : update({ rigid: [...doc.rigid, item] }))}
-            />
-          )}
+          <div className="list-head">
+            <h2>Your list</h2>
+            {count > 0 && <p>{totalsText(doc.rigid, doc.soft, doc.units)}</p>}
+          </div>
           <p className="print-only">Packing list for {doc.vessels.map((v) => v.name).join(', ')}. {totalsText(doc.rigid, doc.soft, doc.units)}.</p>
           <ItemList rigid={doc.rigid} soft={doc.soft} units={doc.units} colourOf={colourOf} inkOf={inkOf} letterOf={letterOf} onChange={changeList} />
-          {doc.rigid.length + doc.soft.length > 0 && <ShareBar doc={doc} />}
-          {doc.rigid.length + doc.soft.length > 0 && (
+          {count > 0 && <ShareBar doc={doc} />}
+          {count > 0 && !isExample(doc) && (
             <button type="button" id="clear-list" className="button button-quiet button-danger" onClick={() => takeAway({ rigid: [], soft: [] }, 'List cleared.', 'clear-list')}>
-              Clear the list and start my own
+              Clear the list
             </button>
           )}
           <UndoBar

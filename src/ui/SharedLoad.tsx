@@ -22,9 +22,9 @@ export function SharedLoad({ hash, onCopy, View }: Props) {
 
   if (!doc || !computed) {
     return (
-      <main className="layout layout-single">
+      <main className="layout layout-single" tabIndex={-1}>
         <section className="stage">
-          <h2 className="answer">We couldn't find that barrel</h2>
+          <h1 className="answer">We couldn't find that barrel</h1>
           <p>The link may have been cut short when it was sent. Ask for it again, or start your own.</p>
           <p><a className="button button-solid" href="/">Pack your own</a></p>
         </section>
@@ -42,9 +42,9 @@ export function SharedLoad({ hash, onCopy, View }: Props) {
   const index = (itemId: string) => doc.rigid.findIndex((item) => item.id === itemId)
 
   return (
-    <main className="layout">
+    <main className="layout" tabIndex={-1}>
       <section className="stage" aria-label="Packed result">
-        <p className="hint">Someone shared what they're packing with you.</p>
+        <h1 className="shared-title">Someone shared what they're packing with you</h1>
         {doc.vessels.length > 1 && (
           <div className="tabs" role="group" aria-label="Barrels and boxes in this list">
             {doc.vessels.map((v, i) => (

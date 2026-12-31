@@ -3,6 +3,13 @@ import { answerText, closeFitLines, heavyText, leftOutLines, sizeText, suggestio
 import { vesselById } from '../catalogue/vessels'
 import { rigid, soft } from '../packing/testkit'
 
+describe('answerText', () => {
+  it('does not call an empty barrel a fit', () => {
+    expect(answerText('fits', true)).toBe('Nothing packed yet')
+    expect(answerText('fits')).toBe('Fits, with room to spare')
+  })
+})
+
 describe('the answer in words', () => {
   it('has one plain sentence for each verdict', () => {
     expect(answerText('fits')).toBe('Fits, with room to spare')

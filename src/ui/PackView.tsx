@@ -1,8 +1,9 @@
-import { Canvas } from '@react-three/fiber'
+import { Canvas, useFrame } from '@react-three/fiber'
 import { Edges, OrbitControls } from '@react-three/drei'
-import { Component, useRef } from 'react'
+import { Component, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import { CanvasTexture, DoubleSide, SRGBColorSpace } from 'three'
+import { CanvasTexture, DoubleSide, MathUtils, SRGBColorSpace } from 'three'
+import type { Mesh } from 'three'
 import type { Placement, Vessel } from '../packing/types'
 
 const M = 0.001 // millimetres to scene units
@@ -14,7 +15,7 @@ class Fallback extends Component<{ children: ReactNode }, { failed: boolean }> {
   }
   render() {
     return this.state.failed ? (
-      <p className="view-fallback">The 3D view isn't available on this device. The answer below is the same.</p>
+      <p className="view-fallback">The 3D view isn't available on this device. The answer is the same without it.</p>
     ) : (
       this.props.children
     )
@@ -29,12 +30,12 @@ function Shell({ vessel }: { vessel: Vessel }) {
       <group>
         <mesh position={[0, h / 2, 0]}>
           <cylinderGeometry args={[r, r, h, 48, 1, true]} />
-          <meshStandardMaterial color="#F3D9A4" transparent opacity={0.28} side={DoubleSide} depthWrite={false} />
+          <meshStandardMaterial color="#5B82F0" transparent opacity={0.14} side={DoubleSide} depthWrite={false} />
         </mesh>
         {[0, h].map((y) => (
           <mesh key={y} position={[0, y, 0]} rotation={[Math.PI / 2, 0, 0]}>
             <torusGeometry args={[r, 0.006, 8, 64]} />
-            <meshStandardMaterial color="#2B1A12" />
+            <meshStandardMaterial color="#101B3D" />
           </mesh>
         ))}
       </group>
@@ -44,8 +45,8 @@ function Shell({ vessel }: { vessel: Vessel }) {
   return (
     <mesh position={[0, h / 2, 0]}>
       <boxGeometry args={[w, h, d]} />
-      <meshStandardMaterial color="#B98A4E" transparent opacity={0.1} side={DoubleSide} depthWrite={false} />
-      <Edges color="#8A6233" />
+      <meshStandardMaterial color="#5B82F0" transparent opacity={0.1} side={DoubleSide} depthWrite={false} />
+      <Edges color="#1D3FBB" />
     </mesh>
   )
 }
@@ -57,6 +58,8 @@ type Props = {
   /** The letter a list line and its boxes share, so a box is never told apart by colour alone. */
   letterOf?: (itemId: string) => string
   inkOf?: (itemId: string) => string
+  /** Let the boxes drop in one after another. Left still for anyone who asks for less motion. */
+  drop?: boolean
 }
 
 const faces = new Map<string, CanvasTexture | null>()
@@ -87,17 +90,51 @@ function face(letter: string, fill: string, ink: string, w: number, h: number): 
   return texture
 }
 
+type BoxProps = { at: [number, number, number]; size: [number, number, number]; from: number | null; delay: number; children: ReactNode }
+
+/** One packed box. With somewhere to drop from, it falls into place, and slides if a repack moves it. */
+function PackedBox({ at, size, from, delay, children }: BoxProps) {
+  const mesh = useRef<Mesh>(null)
+  const [start] = useState<[number, number, number]>(from === null ? at : [at[0], at[1] + from, at[2]])
+  const waited = useRef(0)
+  useFrame((_, delta) => {
+    const m = mesh.current
+    if (!m) return
+    if (from === null) return void m.position.set(...at)
+    waited.current += delta
+    if (waited.current < delay) return void (m.visible = false)
+    m.visible = true
+    const step = Math.min(delta, 0.05)
+    m.position.set(MathUtils.damp(m.position.x, at[0], 9, step), MathUtils.damp(m.position.y, at[1], 9, step), MathUtils.damp(m.position.z, at[2], 9, step))
+  })
+  return (
+    <mesh ref={mesh} position={start} visible={from === null}>
+      <boxGeometry args={size} />
+      {children}
+    </mesh>
+  )
+}
+
 const TURN = Math.PI / 4
+
+const TurnIcon = () => (
+  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="square">
+    <path d="M9 5 4 10l5 5" />
+    <path d="M5 10h9a5.5 5.5 0 0 1 0 11h-3" />
+  </svg>
+)
+
 type Turnable = { getAzimuthalAngle(): number; setAzimuthalAngle(angle: number): void; update(): void }
 
 /** The packed barrel or box. Drag to turn it. Packing z is up; the scene's y is up. */
-export default function PackView({ vessel, placed, colourOf, letterOf, inkOf }: Props) {
+export default function PackView({ vessel, placed, colourOf, letterOf, inkOf, drop = false }: Props) {
   const height = (vessel.shape === 'barrel' ? vessel.innerHeight : vessel.h) * M
   const across = (vessel.shape === 'barrel' ? vessel.innerDiameter : Math.max(vessel.w, vessel.d)) * M
   // A box's origin is a floor corner; centre it on the scene like the barrel.
   const [ox, oy] = vessel.shape === 'box' ? [vessel.w / 2, vessel.d / 2] : [0, 0]
-  const distance = Math.max(height, across) * 2.6
+  const distance = Math.max(height, across) * 2.75
   const controls = useRef<Turnable | null>(null)
+  const [falls] = useState(() => drop && !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const turn = (by: number) => {
     const c = controls.current
     if (!c) return
@@ -109,11 +146,11 @@ export default function PackView({ vessel, placed, colourOf, letterOf, inkOf }: 
     <Fallback>
       <div className="view-wrap">
         <div className="view" role="img" aria-label={`3D view of the packed ${vessel.name}. Each box carries the letter of its line on the list.`}>
-          <Canvas camera={{ position: [distance * 0.72, height / 2 + distance * 0.42, distance * 0.72], fov: 24 }} dpr={[1, 2]}>
-            <ambientLight intensity={1.5} />
-            <directionalLight position={[2, 4, 3]} intensity={1.6} />
+          <Canvas camera={{ position: [distance * 0.72, height / 2 + distance * 0.42, distance * 0.72], fov: 24 }} flat dpr={[1, 2]}>
+            <ambientLight intensity={2.1} />
+            <directionalLight position={[2, 5, 3]} intensity={1.3} />
             <Shell vessel={vessel} />
-            {placed.map((p) => {
+            {placed.map((p, order) => {
               const fill = colourOf(p.itemId)
               const letter = letterOf?.(p.itemId)
               const ink = inkOf?.(p.itemId) ?? '#FFFFFF'
@@ -121,22 +158,26 @@ export default function PackView({ vessel, placed, colourOf, letterOf, inkOf }: 
               const sides = letter ? [face(letter, fill, ink, p.d, p.h), face(letter, fill, ink, p.w, p.d), face(letter, fill, ink, p.w, p.h)] : []
               const lettered = sides.length === 3 && sides.every(Boolean)
               return (
-                <mesh key={`${p.itemId}-${p.unit}`} position={[(p.x - ox + p.w / 2) * M, (p.z + p.h / 2) * M, (p.y - oy + p.d / 2) * M]}>
-                  <boxGeometry args={[p.w * M, p.h * M, p.d * M]} />
+                <PackedBox
+                  key={`${p.itemId}-${p.unit}`}
+                  at={[(p.x - ox + p.w / 2) * M, (p.z + p.h / 2) * M, (p.y - oy + p.d / 2) * M]}
+                  size={[p.w * M, p.h * M, p.d * M]}
+                  from={falls ? height * 0.9 : null}
+                  delay={order * 0.09}
+                >
                   {lettered
                     ? [0, 1, 2, 3, 4, 5].map((i) => <meshStandardMaterial key={i} attach={`material-${i}`} map={sides[Math.floor(i / 2)]} />)
                     : <meshStandardMaterial color={fill} />}
-                  <Edges color="#2B1A12" />
-                </mesh>
+                  <Edges color="#101B3D" />
+                </PackedBox>
               )
             })}
             <OrbitControls ref={controls as never} target={[0, height / 2, 0]} enablePan={false} enableZoom={false} minDistance={distance * 0.5} maxDistance={distance * 1.8} />
           </Canvas>
         </div>
         <div className="view-turn">
-          <p className="hint">Drag to turn it, or use the buttons.</p>
-          <button type="button" className="button button-chip" onClick={() => turn(-TURN)}>Turn left</button>
-          <button type="button" className="button button-chip" onClick={() => turn(TURN)}>Turn right</button>
+          <button type="button" className="turn" aria-label="Turn left" onClick={() => turn(-TURN)}><TurnIcon /></button>
+          <button type="button" className="turn turn-right" aria-label="Turn right" onClick={() => turn(TURN)}><TurnIcon /></button>
         </div>
       </div>
     </Fallback>

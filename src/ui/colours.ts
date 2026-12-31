@@ -1,5 +1,4 @@
 // One colour per rigid line of the list, shared by the list's badges and the 3D view.
-// The first four are the madras colours of the masthead.
 const ITEMS: { fill: string; ink: string }[] = [
   { fill: '#C8102E', ink: '#FFFFFF' },
   { fill: '#FFD23F', ink: '#2B1A12' },
