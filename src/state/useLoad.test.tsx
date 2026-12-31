@@ -12,7 +12,7 @@ describe('useLoad', () => {
     expect(window.localStorage.length).toBe(0)
 
     const first = result.current.doc
-    act(() => result.current.setDoc({ ...first, rigid: [] }))
+    act(() => result.current.setDoc({ ...first, units: 'metric' }))
     expect(window.localStorage.length).toBe(1)
     const changed = window.localStorage.getItem(window.localStorage.key(0)!)
 

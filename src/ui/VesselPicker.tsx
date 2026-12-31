@@ -5,12 +5,20 @@ import { fromMm, toGrams, toMm } from '../units'
 import type { UnitSystem } from '../units'
 import { sizeText } from './words'
 
-type Props = { vessel: Vessel; units: UnitSystem; onUnits(next: UnitSystem): void; onChange(next: Vessel): void; onRemove?(): void }
+type Props = {
+  vessel: Vessel
+  units: UnitSystem
+  /** False until the person has said what they are packing into: the choice then stands out and asks. */
+  chosen?: boolean
+  onUnits(next: UnitSystem): void
+  onChange(next: Vessel): void
+  onRemove?(): void
+}
 
 const catalogueId = (v: Vessel) => VESSELS.find((c) => c.name === v.name)?.id ?? (v.shape === 'barrel' ? 'own-barrel' : 'own-box')
 
 /** Choose what you are packing into: a listed size, or your own. Every size can be edited. */
-export function VesselPicker({ vessel, units, onUnits, onChange, onRemove }: Props) {
+export function VesselPicker({ vessel, units, chosen = true, onUnits, onChange, onRemove }: Props) {
   const id = useId()
   const lengthUnit = units === 'imperial' ? 'in' : 'cm'
   const weightUnit = units === 'imperial' ? 'lb' : 'kg'
@@ -38,10 +46,11 @@ export function VesselPicker({ vessel, units, onUnits, onChange, onRemove }: Pro
   )
 
   return (
-    <div className="vessel">
+    <div className={chosen ? 'vessel' : 'vessel vessel-choose'}>
       <label className="field field-wide" htmlFor={`${id}-size`}>
         <span>What are you packing into?</span>
-        <select id={`${id}-size`} value={catalogueId(vessel)} onChange={(e) => choose(e.target.value)}>
+        <select id={`${id}-size`} value={chosen ? catalogueId(vessel) : ''} aria-describedby={`${id}-inside`} onChange={(e) => choose(e.target.value)}>
+          {!chosen && <option value="" disabled>Choose a barrel or box</option>}
           {VESSELS.map((v) => (
             <option key={v.id} value={v.id}>{v.name}</option>
           ))}
@@ -50,7 +59,9 @@ export function VesselPicker({ vessel, units, onUnits, onChange, onRemove }: Pro
         </select>
       </label>
       <div className="vessel-inside">
-        <p className="hint">Inside it is {sizeText(vessel, units)}.</p>
+        <p className="hint" id={`${id}-inside`}>
+          {chosen ? `Inside it is ${sizeText(vessel, units)}.` : `Choose one to start. A 55 gallon barrel is shown until you do.`}
+        </p>
         <div className="units" role="group" aria-label="Units">
           <button type="button" aria-pressed={units === 'imperial'} onClick={() => onUnits('imperial')}>in, lb</button>
           <button type="button" aria-pressed={units === 'metric'} onClick={() => onUnits('metric')}>cm, kg</button>

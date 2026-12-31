@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { STORAGE_KEY, addVessel, hasOwnList, loadSaved, saveLoad } from './storage'
+import { EMPTY, STORAGE_KEY, addVessel, hasOwnList, hasSaved, loadSaved, saveLoad } from './storage'
 import { EXAMPLE } from './example'
 import { encodeLoad } from '../share/codec'
 import { vesselById } from '../catalogue/vessels'
@@ -32,7 +32,9 @@ describe('knowing whether someone has started a list', () => {
 
 describe('saving on the phone', () => {
   it('opens on the packed example on a first visit', () => {
-    expect(loadSaved(fakeStorage())).toEqual(EXAMPLE)
+    expect(loadSaved(fakeStorage())).toEqual(EMPTY)
+    expect(EMPTY.rigid.length + EMPTY.soft.length).toBe(0)
+    expect(EMPTY.vessels).toHaveLength(1)
   })
 
   it('restores a saved load', () => {
@@ -40,12 +42,12 @@ describe('saving on the phone', () => {
   })
 
   it('falls back to the example when the saved text is unreadable', () => {
-    expect(loadSaved(fakeStorage({ [STORAGE_KEY]: '{{{' }))).toEqual(EXAMPLE)
+    expect(loadSaved(fakeStorage({ [STORAGE_KEY]: '{{{' }))).toEqual(EMPTY)
   })
 
   it('falls back to the example when storage itself throws', () => {
     const broken = { getItem: () => { throw new Error('blocked') }, setItem: () => { throw new Error('blocked') } }
-    expect(loadSaved(broken)).toEqual(EXAMPLE)
+    expect(loadSaved(broken)).toEqual(EMPTY)
     expect(() => saveLoad(broken, mine)).not.toThrow()
   })
 
@@ -68,5 +70,13 @@ describe('addVessel', () => {
     const v = vesselById('barrel-55')
     const full: LoadDoc = { ...EXAMPLE, vessels: [1, 2, 3, 4].map((n) => ({ ...v, id: `b${n}` })) }
     expect(addVessel(full, vesselById('box-eh'))).toBe(full)
+  })
+})
+
+describe('hasSaved', () => {
+  it('is true only when this phone holds a list that can be read', () => {
+    expect(hasSaved(fakeStorage())).toBe(false)
+    expect(hasSaved(fakeStorage({ [STORAGE_KEY]: '{{{' }))).toBe(false)
+    expect(hasSaved(fakeStorage({ [STORAGE_KEY]: encodeLoad(mine) }))).toBe(true)
   })
 })

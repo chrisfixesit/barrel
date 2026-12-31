@@ -191,6 +191,9 @@ a.button { display: inline-block; text-decoration: none; }
 .vessel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem; }
 .vessel-inside { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 0.75rem; }
 .vessel-inside .hint { flex: 1 1 9rem; }
+/* Until a barrel or box is chosen, the choice is the one thing on the page asking for a tap. */
+.vessel-choose { padding: 0.9rem; background: var(--note); border-radius: var(--r); box-shadow: 0 0 0 4px var(--mango); }
+.vessel-choose .hint { color: var(--ink); font-weight: 700; }
 
 .item-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; padding: 1rem; background: var(--tint); border-radius: var(--r); }
 .item-form .field-wide, .item-form .sides, .item-form .check, .item-form .form-error, .item-form .form-actions { grid-column: 1 / -1; }
@@ -290,6 +293,8 @@ main:has(.last) + .foot { margin-top: 0; padding-top: 1.75rem; }
 
 @media (prefers-reduced-motion: no-preference) {
   .gauge-bar span { transition: width 200ms ease-out; }
+  .vessel-choose { animation: choose 1.6s ease-in-out infinite; }
+  @keyframes choose { 50% { box-shadow: 0 0 0 9px color-mix(in srgb, var(--mango) 35%, transparent); } }
 }
 
 @media (max-width: 55.99rem) {
