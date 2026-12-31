@@ -77,7 +77,7 @@ export function VesselPicker({ vessel, units, onChange, onRemove }: Props) {
             />
           </label>
         </div>
-        {onRemove && <button type="button" className="button button-quiet" onClick={onRemove}>Remove this one</button>}
+        {onRemove && <button type="button" className="button button-quiet button-danger" onClick={onRemove}>Remove this one</button>}
       </details>
     </div>
   )

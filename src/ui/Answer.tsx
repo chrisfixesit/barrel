@@ -21,17 +21,20 @@ export function Answer({ doc, result, suggestion, selected, onAddSuggested }: Pr
   const full = doc.vessels.length >= MAX_VESSELS
 
   return (
-    <section className="answer-block" aria-live="polite">
-      <p className={`answer answer-${result.verdict}`}>{answerText(result.verdict)}</p>
+    <section className="answer-block">
+      {/* Only the verdict and how full it is are read out when the list changes, not every note below. */}
+      <div className="answer-live" aria-live="polite" aria-atomic="true">
+        <p className={`answer answer-${result.verdict}`}>{answerText(result.verdict)}</p>
 
-      <div className="gauge">
-        <div className="gauge-bar" role="img" aria-label={`${vessel.name} is ${percent}% full`}>
-          <span style={{ width: `${Math.min(100, percent)}%` }} />
+        <div className="gauge">
+          <div className="gauge-bar" role="img" aria-label={`${vessel.name} is ${percent}% full`}>
+            <span style={{ width: `${Math.min(100, percent)}%` }} />
+          </div>
+          <p className="gauge-words">
+            {percent}% full, about {formatWeight(packed.weight, doc.units)}
+            {vessel.maxWeight ? ` of a ${formatWeight(vessel.maxWeight, doc.units)} limit` : ''}
+          </p>
         </div>
-        <p className="gauge-words">
-          {percent}% full, about {formatWeight(packed.weight, doc.units)}
-          {vessel.maxWeight ? ` of a ${formatWeight(vessel.maxWeight, doc.units)} limit` : ''}
-        </p>
       </div>
 
       {left.length > 0 && (

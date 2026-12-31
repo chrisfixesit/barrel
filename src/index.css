@@ -10,11 +10,35 @@
   --green: #1e7b4b;
   --green-deep: #176039;
   --rule: #f1e6de;
+  --panel: #fffaf0;
+  --on-gold: #2b1a12;
+  --placeholder: #6f5e54;
+  --fill-fits: #1e7b4b;
+  --fill-tight: #8a5a00;
+  --fill-over: #c8102e;
+  color-scheme: light dark;
   --font: 'Rubik', system-ui, sans-serif;
   --madras:
     repeating-linear-gradient(90deg, transparent 0 22px, rgba(255, 210, 63, 0.95) 22px 27px, transparent 27px 52px, rgba(30, 123, 75, 0.9) 52px 62px, transparent 62px 70px, rgba(255, 255, 255, 0.9) 70px 72px),
     repeating-linear-gradient(0deg, transparent 0 22px, rgba(255, 210, 63, 0.95) 22px 27px, transparent 27px 52px, rgba(30, 123, 75, 0.9) 52px 62px, transparent 62px 70px, rgba(255, 255, 255, 0.9) 70px 72px),
     var(--red);
+}
+
+/* Dark appearance follows the phone's own setting. The madras band and the
+   3D stage keep their own colours; everything else swaps ink and sheet. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sheet: #1a120d;
+    --ink: #f6ede6;
+    --ink-soft: #cdbbae;
+    --red-deep: #ff8f9f;
+    --rule: #3d2e24;
+    --panel: #2a1e16;
+    --placeholder: #b3a093;
+    --fill-fits: #3fae78;
+    --fill-tight: #e0a030;
+    --fill-over: #ff6b7f;
+  }
 }
 
 * { box-sizing: border-box; }
@@ -30,11 +54,12 @@ fieldset { border: 0; min-width: 0; }
 /* Masthead: the madras band, with the name on a white plate. */
 .masthead {
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-  min-height: 6.5rem; padding: 1.1rem max(1.25rem, calc((100vw - 68rem) / 2 + 1.25rem));
+  min-height: 4rem; padding: 0.6rem max(1.25rem, calc((100vw - 68rem) / 2 + 1.25rem));
   background: var(--madras);
 }
-.plate { display: block; padding: 0.5rem 0.9rem; background: var(--sheet); border-radius: 4px; color: var(--ink); text-decoration: none; }
-.masthead h1 { font: 800 1.75rem/1 var(--font); }
+/* On a phone the name and the question share one line, so the answer starts higher up the screen. */
+.plate { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.6rem; min-height: 2.75rem; padding: 0.5rem 0.9rem; background: var(--sheet); border-radius: 4px; color: var(--ink); text-decoration: none; }
+.masthead h1 { font: 800 1.6rem/1 var(--font); }
 .tagline { font: 500 0.875rem/1.2 var(--font); margin-top: 0.15rem; }
 
 .units { display: flex; justify-self: start; background: var(--sheet); border: 2px solid var(--ink); border-radius: 4px; overflow: hidden; }
@@ -51,28 +76,35 @@ a.button { display: inline-block; text-decoration: none; }
 
 .tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .tabs button { font: 700 0.95rem/1 var(--font); padding: 0.6rem 0.75rem; min-height: 44px; cursor: pointer; background: var(--sheet); color: var(--ink); border: 2px solid var(--ink); border-radius: 4px; }
-.tabs button[aria-selected='true'] { background: var(--ink); color: var(--sheet); }
+.tabs button[aria-pressed='true'] { background: var(--ink); color: var(--sheet); }
 
-.view { height: min(64vw, 22rem); min-height: 15rem; background: #fffaf0; border: 2px solid var(--ink); border-radius: 4px; touch-action: none; }
-.view canvas { display: block; }
-.view-loading { display: grid; place-items: center; color: var(--ink-soft); }
+.view { height: min(64vw, 22rem); min-height: 15rem; background: #fffaf0; border: 2px solid var(--ink); border-radius: 4px; touch-action: pan-y; }
+/* A sideways drag turns the barrel; an up-and-down swipe still scrolls the page. */
+.view canvas { display: block; touch-action: pan-y !important; }
+.view-loading { display: grid; place-items: center; color: #5a463a; }
+.view-wrap { display: grid; gap: 0.5rem; }
+.view-turn { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.view-turn .hint { flex: 1 1 100%; }
+.view-turn .button { flex: 1 1 8rem; }
 .view-fallback { padding: 1rem; border: 2px dashed var(--ink); border-radius: 4px; }
 
 /* The answer is the loudest thing below the band. */
-.answer-block { display: grid; gap: 0.85rem; }
+.answer-block, .answer-live { display: grid; gap: 0.85rem; }
 .answer { font: 800 1.9rem/1.08 var(--font); }
 .answer-over { color: var(--red-deep); }
 
-.gauge-bar { height: 0.75rem; background: var(--rule); border-radius: 2px; overflow: hidden; }
-.gauge-bar span { display: block; height: 100%; background: var(--green); }
-.answer-block:has(.answer-tight) .gauge-bar span { background: #b97a00; }
-.answer-block:has(.answer-over) .gauge-bar span { background: var(--red); }
+.gauge-bar { height: 0.875rem; background: var(--rule); border: 1.5px solid var(--ink-soft); border-radius: 2px; overflow: hidden; }
+.gauge-bar span { display: block; height: 100%; background: var(--fill-fits); }
+.answer-block:has(.answer-tight) .gauge-bar span { background: var(--fill-tight); }
+.answer-block:has(.answer-over) .gauge-bar span { background: var(--fill-over); }
 .gauge-words { font-size: 0.925rem; color: var(--ink-soft); margin-top: 0.35rem; }
 
 .left-out h2, .close-fit h2 { font: 800 1.1rem/1.2 var(--font); }
 .left-out li, .close-fit li { padding: 0.2rem 0; }
 
-.suggestion { display: grid; gap: 0.6rem; justify-items: start; padding: 0.9rem 1rem; background: var(--gold); border-radius: 4px; font-weight: 700; }
+.suggestion { display: grid; gap: 0.6rem; justify-items: start; padding: 0.9rem 1rem; background: var(--gold); color: var(--on-gold); border-radius: 4px; font-weight: 700; }
+.suggestion .hint { color: #5a463a; }
+.suggestion .button-solid, .suggestion .button-solid:hover:not(:disabled) { background: #2b1a12; color: #ffffff; }
 
 .list { display: grid; gap: 0.9rem; align-content: start; }
 .list > h2 { font: 800 1.35rem/1.15 var(--font); }
@@ -82,7 +114,8 @@ a.button { display: inline-block; text-decoration: none; }
 
 .manifest { border-bottom: 2px solid var(--rule); }
 .line { display: grid; grid-template-columns: auto 1fr; gap: 0.3rem 0.75rem; align-items: start; padding: 0.7rem 0; border-top: 2px solid var(--rule); }
-.badge { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; font: 800 1rem/1 var(--font); background: var(--rule); color: var(--ink); }
+.badge { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; border: 2px solid var(--ink); font: 800 1rem/1 var(--font); background: var(--rule); color: var(--ink); }
+.line-qty { font-weight: 500; }
 .badge-soft { background: repeating-linear-gradient(45deg, var(--rule) 0 4px, var(--sheet) 4px 8px); border: 2px solid var(--ink); }
 .line-name { font-weight: 700; line-height: 1.3; }
 .line-size { font-size: 0.9rem; color: var(--ink-soft); }
@@ -102,38 +135,45 @@ a.button { display: inline-block; text-decoration: none; }
 .field .hint { font-weight: 500; }
 .field input, .field select, .field textarea { font: 500 1.0625rem/1.3 var(--font); color: var(--ink); background: var(--sheet); border: 2px solid var(--ink); border-radius: 4px; padding: 0.6rem 0.65rem; min-height: 44px; width: 100%; }
 .field textarea { resize: vertical; }
-.field ::placeholder { color: #86746a; }
+.field ::placeholder { color: var(--placeholder); opacity: 1; }
 
 .sides { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
 .sides legend { font-size: 0.925rem; font-weight: 700; margin-bottom: 0.25rem; }
 .vessel-edit .sides { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0.75rem 0; }
-.vessel-edit summary { cursor: pointer; padding: 0.6rem 0; color: var(--red-deep); font-weight: 700; }
+.vessel-edit summary { cursor: pointer; padding: 0.6rem 0; color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; }
 .vessel { display: grid; gap: 0.2rem; }
 
-.item-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; padding: 1rem; background: #fffaf0; border: 2px solid var(--ink); border-radius: 4px; }
+.item-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; padding: 1rem; background: var(--panel); border: 2px solid var(--ink); border-radius: 4px; }
 .item-form .field-wide, .item-form .sides, .item-form .check, .item-form .form-error, .item-form .form-actions { grid-column: 1 / -1; }
 .check { display: flex; gap: 0.6rem; align-items: center; min-height: 44px; }
 .check input { width: 1.35rem; height: 1.35rem; accent-color: var(--green); }
 .form-actions { display: flex; gap: 0.5rem; }
 
-.button { font: 700 0.95rem/1.2 var(--font); padding: 0.7rem 1rem; min-height: 46px; cursor: pointer; color: var(--ink); background: var(--gold); border: 0; border-radius: 4px; }
+.button { font: 700 0.95rem/1.2 var(--font); padding: 0.7rem 1rem; min-height: 46px; cursor: pointer; color: var(--on-gold); background: var(--gold); border: 0; border-radius: 4px; }
 .button:disabled { opacity: 0.55; cursor: default; }
-.button-solid { background: var(--green); color: var(--sheet); }
+.button-solid { background: var(--green); color: #ffffff; }
 .button-solid:hover:not(:disabled) { background: var(--green-deep); }
 .button-big { font: 800 1.125rem/1.1 var(--font); min-height: 56px; }
-.button-quiet { background: transparent; color: var(--red-deep); padding: 0.5rem 0.55rem; }
-.suggestion .button-solid { background: var(--ink); }
-.button-link { background: transparent; padding-left: 0; padding-right: 0; text-decoration: underline; text-underline-offset: 0.2em; text-align: left; }
+/* Quiet buttons are ink; only the ones that take something away are red. */
+.button-quiet { background: transparent; color: var(--ink); padding: 0.5rem 0.55rem; text-decoration: underline; text-underline-offset: 0.2em; }
+.button-danger { color: var(--red-deep); }
+.button-link { background: transparent; color: var(--ink); padding-left: 0; padding-right: 0; text-decoration: underline; text-underline-offset: 0.2em; text-align: left; }
 .by-hand { display: grid; justify-items: start; }
 .quick { list-style: none; padding: 0; margin: 0 0 0.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.button-chip { background: transparent; border: 2px solid var(--ink); font-weight: 700; padding: 0.55rem 0.8rem; }
-.button-chip:hover { background: var(--gold); }
+.button-chip { background: transparent; color: var(--ink); border: 2px solid var(--ink); font-weight: 700; padding: 0.55rem 0.8rem; }
+.button-chip:hover { background: var(--gold); color: var(--on-gold); }
 .by-hand [role='status']:empty { display: none; }
 .by-hand .hint { margin-top: -0.35rem; }
 
 .hint { font-size: 0.9rem; color: var(--ink-soft); }
 .form-error { color: var(--red-deep); font-weight: 700; }
 .notes { font-size: 0.9rem; color: var(--ink-soft); list-style: disc; padding-left: 1.2rem; }
+/* Undo stays at the bottom of the screen while the list is in view. */
+.undo { position: sticky; bottom: 0.75rem; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.5rem 0.6rem 0.5rem 1rem; background: var(--panel); border: 2px solid var(--ink); border-radius: 4px; font-weight: 700; }
+.undo p { margin: 0; overflow-wrap: anywhere; }
+.undo .button { flex: none; }
+/* Kept in the page, though out of sight, so a screen reader hears the words when they arrive. */
+.undo-empty { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); padding: 0; border: 0; }
 .empty { padding: 1rem 0; border-top: 2px solid var(--rule); color: var(--ink-soft); }
 
 .foot { max-width: 68rem; margin: 2.5rem auto 0; padding: 1rem 1.25rem 3rem; border-top: 2px solid var(--rule); font-size: 0.9rem; color: var(--ink-soft); }
@@ -142,6 +182,8 @@ a.button { display: inline-block; text-decoration: none; }
   .layout { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 3rem; padding-top: 1.75rem; }
   .stage { position: sticky; top: 1rem; }
   .view { height: 24rem; }
+  .masthead { min-height: 6.5rem; padding-block: 1.1rem; }
+  .plate { display: block; }
   .masthead h1 { font-size: 2.25rem; }
   .tagline { font-size: 1rem; }
 }
@@ -151,6 +193,8 @@ a.button { display: inline-block; text-decoration: none; }
 }
 
 @media print {
+  :root { --sheet: #ffffff; --ink: #2b1a12; --ink-soft: #5a463a; --red-deep: #a30d25; --rule: #f1e6de; --panel: #fffaf0; }
+  .view-wrap, .undo { display: none !important; }
   .view, .read, .units, .line-actions, .button, .suggestion, .vessel-edit, .tabs, .share, .foot, .hint { display: none !important; }
   .print-only { display: block; font-weight: 700; }
   .layout { display: block; }

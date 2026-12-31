@@ -12,6 +12,8 @@ type Props = {
   units: UnitSystem
   colourOf(itemId: string): string
   inkOf(itemId: string): string
+  /** The letter this line shares with its boxes in the 3D view. */
+  letterOf(itemId: string): string
   /** Leave out to show the list with nothing to edit. */
   onChange?(next: { rigid: RigidItem[]; soft: SoftItem[] }): void
 }
@@ -29,7 +31,7 @@ function sizeOf(item: Item, units: UnitSystem): string {
 }
 
 /** The packing list. Each line says where its size came from; guesses look different from facts. */
-export function ItemList({ rigid, soft, units, colourOf, inkOf, onChange }: Props) {
+export function ItemList({ rigid, soft, units, colourOf, inkOf, letterOf, onChange }: Props) {
   const [editing, setEditing] = useState<string | null>(null)
   const items: Item[] = [...rigid, ...soft]
 
@@ -51,14 +53,15 @@ export function ItemList({ rigid, soft, units, colourOf, inkOf, onChange }: Prop
     <ul className="manifest">
       {items.map((item) => (
         <li key={item.id} className="line">
-          <span
-            className={isSoft(item) ? 'badge badge-soft' : 'badge'}
-            style={isSoft(item) ? undefined : { background: colourOf(item.id), color: inkOf(item.id) }}
-          >
-            {item.qty}<span className="visually-hidden"> of</span>
-          </span>
+          {isSoft(item) ? (
+            <span className="badge badge-soft" aria-hidden="true" />
+          ) : (
+            <span className="badge" style={{ background: colourOf(item.id), color: inkOf(item.id) }}>
+              <span className="visually-hidden">Box </span>{letterOf(item.id)}
+            </span>
+          )}
           <div className="line-main">
-            <p className="line-name">{item.name}</p>
+            <p className="line-name"><span className="line-qty">{item.qty} × </span><span>{item.name}</span></p>
             {checkTier(item) && <p className="line-check">{CHECK_WORDS[checkTier(item)!]}</p>}
             <p className="line-size">
               {sizeOf(item, units)}
@@ -72,7 +75,7 @@ export function ItemList({ rigid, soft, units, colourOf, inkOf, onChange }: Prop
               <button type="button" className="button button-quiet" onClick={() => setEditing(editing === item.id ? null : item.id)} aria-expanded={editing === item.id}>
                 Edit<span className="visually-hidden"> {item.name}</span>
               </button>
-              <button type="button" className="button button-quiet" onClick={() => remove(item.id)}>
+              <button type="button" className="button button-quiet button-danger" onClick={() => remove(item.id)}>
                 Remove<span className="visually-hidden"> {item.name}</span>
               </button>
               </>
