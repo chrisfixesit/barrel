@@ -43,7 +43,7 @@ export async function shareLoad(doc: LoadDoc, env: ShareEnv): Promise<'shared' |
   const url = `${env.origin}/l${toShareHash(doc)}`
   if (env.share) {
     try {
-      await env.share({ title: 'Barrel', text: "Here's what I'm packing.", url })
+      await env.share({ title: 'Will it fit?', text: "Here's what I'm packing.", url })
       return 'shared'
     } catch (error) {
       if (error instanceof Error && error.name === 'AbortError') return 'cancelled'

@@ -90,12 +90,12 @@ export function Landing() {
   return (
     <main tabIndex={-1}>
       <div className="hero sea">
-        <Masthead ask={false} />
+        <Masthead sea={false} />
         <div className="hero-plate">
           <div className="pitch">
             <h1>Will it all fit?</h1>
             <p className="lead">
-              Barrel packs what you're sending home into a shipping barrel or box, in 3D, and gives you the answer before packing day.
+              See what you're sending home packed into a shipping barrel or box, in 3D, and get the answer before packing day.
             </p>
             <Link to="/pack" className="button button-solid button-big">{start}</Link>
             <p className="hint">No account needed. Your list stays on your phone.</p>
@@ -108,7 +108,7 @@ export function Landing() {
         <div className="band-words">
           <h2>Say it the way you'd say it</h2>
           <p>
-            Type your list, or add a screenshot of an order. Barrel works out each item and its size. Anything it had to guess is marked, so you can change it.
+            Type your list, or add a screenshot of an order. We work out each item and its size. Anything we had to guess is marked, so you can change it.
           </p>
         </div>
         <div className="said">

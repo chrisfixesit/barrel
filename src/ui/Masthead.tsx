@@ -1,12 +1,13 @@
 import { Link } from 'react-router-dom'
+import { Logo } from './Logo'
 
-/** The name. On the landing page the headline asks the question, so it is left out here. */
-export function Masthead({ ask = true }: { ask?: boolean }) {
+/** The mark and the name, which is also the question. The landing page already sits on the blue, so it passes sea={false}. */
+export function Masthead({ sea = true }: { sea?: boolean }) {
   return (
-    <header className={ask ? 'masthead sea' : 'masthead'}>
+    <header className={sea ? 'masthead sea' : 'masthead'}>
       <Link to="/" className="plate">
-        <span className="brand">Barrel</span>
-        {ask && <span className="tagline">Will it all fit?</span>}
+        <Logo />
+        <span className="brand">Will it fit<span className="brand-ask">?</span></span>
       </Link>
     </header>
   )

@@ -79,10 +79,11 @@ main:focus { outline: none; }
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
   min-height: 4rem; padding: 0.6rem max(1.25rem, calc((100vw - 68rem) / 2 + 1.25rem));
 }
-/* On a phone the name and the question share one line, so the answer starts higher up the screen. */
-.plate { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.6rem; align-content: center; min-height: 2.75rem; color: var(--ink); text-decoration: none; }
-.brand { font: 800 1.6rem/1 var(--font); }
-.tagline { font: 500 0.875rem/1.2 var(--font); margin-top: 0.15rem; }
+/* The mark sits beside the name. The question mark is mango wherever the ground is blue. */
+.plate { display: flex; align-items: center; gap: 0.55rem; min-height: 2.75rem; color: var(--ink); text-decoration: none; }
+.logo { flex: none; width: 2.6rem; height: 2.4rem; }
+.brand { font: 800 1.6rem/1 var(--font); white-space: nowrap; }
+.brand-ask { color: var(--mango); }
 
 .units { display: flex; flex: none; padding: 3px; gap: 3px; background: var(--tint); border-radius: var(--r); }
 .units button { font: 700 0.9rem/1 var(--font); padding: 0 0.8rem; min-height: 44px; background: transparent; color: var(--ink); border: 0; border-radius: calc(var(--r) - 3px); cursor: pointer; }
@@ -328,4 +329,5 @@ main:has(.last) + .foot { margin-top: 0; padding-top: 1.75rem; }
   .print-only-inline { display: inline; }
   .layout { display: block; }
   .masthead.sea { --ink: #101b3d; background: none; padding: 0; min-height: 0; }
+  .brand-ask { color: inherit; }
 }
