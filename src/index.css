@@ -169,6 +169,13 @@ a.button { display: inline-block; text-decoration: none; }
 .line:not(:has(button)) { grid-template-columns: auto minmax(0, 1fr) auto; }
 .line:not(:has(button)) .line-actions { grid-column: 3; }
 .line .item-form { grid-column: 1 / -1; }
+/* The buttons sit beside the name only when the list is wide for the size of its text.
+   Measured in rem against the list itself, so larger text moves them underneath. */
+.manifest { container-type: inline-size; }
+@container (min-width: 30rem) {
+  .line { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .line .line-actions { grid-column: 3; }
+}
 
 /* Where a size came from. A guess is in mango, because it is worth a look. */
 .tag { display: inline-block; padding: 0.2rem 0.65rem; font-size: 0.825rem; font-weight: 700; border-radius: 999px; color: var(--ink); }
@@ -316,8 +323,6 @@ main:has(.last) + .foot { margin-top: 0; padding-top: 1.75rem; }
   .masthead { min-height: 5rem; }
   .answer { font-size: 2.75rem; }
   .pin { display: none; }
-  .line { grid-template-columns: auto minmax(0, 1fr) auto; }
-  .line .line-actions { grid-column: 3; }
   .ways { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ways .by-hand { align-content: start; }
   .ways .by-hand:has([aria-expanded='true']), .ways > .item-form { grid-column: 1 / -1; }

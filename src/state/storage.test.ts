@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { EMPTY, STORAGE_KEY, addVessel, hasOwnList, hasSaved, loadSaved, saveLoad } from './storage'
+import { EMPTY, STORAGE_KEY, addVessel, hasOwnList, loadSaved, saveLoad } from './storage'
 import { EXAMPLE } from './example'
 import { encodeLoad } from '../share/codec'
 import { vesselById } from '../catalogue/vessels'
@@ -70,13 +70,5 @@ describe('addVessel', () => {
     const v = vesselById('barrel-55')
     const full: LoadDoc = { ...EXAMPLE, vessels: [1, 2, 3, 4].map((n) => ({ ...v, id: `b${n}` })) }
     expect(addVessel(full, vesselById('box-eh'))).toBe(full)
-  })
-})
-
-describe('hasSaved', () => {
-  it('is true only when this phone holds a list that can be read', () => {
-    expect(hasSaved(fakeStorage())).toBe(false)
-    expect(hasSaved(fakeStorage({ [STORAGE_KEY]: '{{{' }))).toBe(false)
-    expect(hasSaved(fakeStorage({ [STORAGE_KEY]: encodeLoad(mine) }))).toBe(true)
   })
 })

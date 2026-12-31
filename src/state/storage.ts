@@ -9,7 +9,7 @@ export const STORAGE_KEY = 'barrel.load.v1'
 type Storage = { getItem(key: string): string | null; setItem(key: string, value: string): void }
 
 /** What a new list starts as: nothing in it, and a 55 gallon barrel shown until one is chosen. */
-export const EMPTY: LoadDoc = { v: 1, units: 'imperial', vessels: [vesselById('barrel-55')], rigid: [], soft: [] }
+export const EMPTY: LoadDoc = { v: 1, units: 'imperial', vessels: [vesselById('barrel-55')], rigid: [], soft: [], choosing: true }
 
 /** The load saved on this phone, or an empty one. Never throws. */
 export function loadSaved(storage: Storage): LoadDoc {
@@ -18,16 +18,6 @@ export function loadSaved(storage: Storage): LoadDoc {
     return (saved && decodeLoad(saved)) || EMPTY
   } catch {
     return EMPTY
-  }
-}
-
-/** Whether this phone holds any list that can be read, so what to pack into has been settled. Never throws. */
-export function hasSaved(storage: Pick<Storage, 'getItem'>): boolean {
-  try {
-    const saved = storage.getItem(STORAGE_KEY)
-    return !!saved && !!decodeLoad(saved)
-  } catch {
-    return false
   }
 }
 

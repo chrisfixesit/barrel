@@ -61,5 +61,6 @@ export function decodeLoad(json: string): LoadDoc | null {
   if (!Array.isArray(vessels) || vessels.length < 1 || vessels.length > MAX_VESSELS || !vessels.every(vesselOk)) return null
   if (!Array.isArray(rigid) || rigid.length > MAX_LINES || !rigid.every(rigidOk)) return null
   if (!Array.isArray(soft) || soft.length > MAX_LINES || !soft.every(softOk)) return null
+  if (doc.choosing !== undefined && doc.choosing !== true) return null
   return doc as unknown as LoadDoc
 }
