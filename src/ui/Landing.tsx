@@ -118,12 +118,20 @@ export function Landing() {
         <Masthead sea={false} />
         <div className="hero-plate">
           <div className="pitch">
-            <h1>Will it all fit?</h1>
+            <p className="pill">For barrels and boxes going home</p>
+            <h1>Will it all <span className="h1-ask">fit?</span></h1>
             <p className="lead">
               See what you're sending home packed into a shipping barrel or box, in 3D, and get the answer before packing day.
             </p>
-            <Link to="/pack" className="button button-solid button-big">{start}</Link>
-            <p className="hint">No account needed. Your list stays on your phone.</p>
+            <div className="pitch-go">
+              <Link to="/pack" className="button button-solid button-big">{start}</Link>
+              <a href="#how" className="button button-big button-second">See how it works</a>
+            </div>
+            <ul className="ticks">
+              <li>No account needed</li>
+              <li>Your list stays on your phone</li>
+              <li>See it packed in 3D</li>
+            </ul>
           </div>
           <Demo />
         </div>
@@ -137,7 +145,7 @@ export function Landing() {
         />
       </div>
 
-      <section className="band">
+      <section className="band" id="how">
         <div className="band-words">
           <h2>Say it the way you'd say it</h2>
           <p>

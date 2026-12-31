@@ -249,6 +249,20 @@ a.button { display: inline-block; text-decoration: none; }
 
 /* Landing page. The question sits straight on the blue, beside a barrel that answers it. */
 .hero { padding-bottom: 1.25rem; }
+/* The hero is night-navy with the barrel blue glowing behind the example, so the white card and the mango stand out. */
+.hero.sea {
+  --sheet: #0a1230; --ink-soft: #c3cdef; --tint: rgb(255 255 255 / 0.1); --tint-more: rgb(255 255 255 / 0.18);
+  background:
+    radial-gradient(46rem 30rem at 78% 38%, rgb(29 63 187 / 0.85), transparent 70%),
+    radial-gradient(30rem 22rem at 8% 0%, rgb(29 63 187 / 0.4), transparent 70%),
+    #0a1230;
+}
+.pill { display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.4rem 0.9rem; border-radius: 999px; background: var(--tint); font-size: 0.9rem; font-weight: 700; }
+.pill::before { content: ''; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--mango); }
+.h1-ask { color: var(--mango); }
+.pitch-go { display: grid; gap: 0.75rem; width: 100%; }
+.ticks { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-size: 0.95rem; color: var(--ink-soft); }
+.ticks li::before { content: '✓' / ''; margin-right: 0.5rem; color: var(--mango); font-weight: 800; }
 .hero-plate { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; padding: 1rem min(1.25rem, 5vw); }
 .pitch { display: grid; gap: 1.1rem; align-content: center; justify-items: start; }
 .pitch h1 { font: 800 min(17vw, 4.5rem)/0.94 var(--font); letter-spacing: -0.025em; text-wrap: balance; }
@@ -258,10 +272,11 @@ a.button-big { display: inline-grid; place-items: center; padding-inline: 1.75re
 /* The example is the loudest thing on the blue: one pale card holding the barrel, its answer and the things to try.
    It renames the colours back to dark-on-pale, in light and dark appearance alike. */
 .demo {
-  --sheet: #e3ebfd; --ink: #101b3d; --ink-soft: #46527a; --alert: #b3123f;
-  --tint: #cddbfb; --tint-more: #b7c9f6; --action: #1d3fbb; --action-more: #16318f; --on-action: #ffffff;
+  --sheet: #ffffff; --ink: #101b3d; --ink-soft: #46527a; --alert: #b3123f;
+  --tint: #e3ebfd; --tint-more: #cddbfb; --action: #1d3fbb; --action-more: #16318f; --on-action: #ffffff;
   display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-content: start;
-  padding: 0.75rem 0.75rem 1rem; border-radius: calc(var(--r) + 6px); background: var(--stage); color: var(--ink);
+  padding: 0.75rem 0.75rem 1rem; border-radius: calc(var(--r) + 6px); background: #ffffff; color: var(--ink);
+  box-shadow: 0 1.5rem 4rem rgb(3 8 30 / 0.55);
 }
 .demo .answer { font-size: 1.45rem; }
 .demo .verdict { gap: 0.5rem; }
@@ -313,6 +328,7 @@ main:has(.last) + .foot { margin-top: 0; padding-top: 1.75rem; }
   .demo .answer { font-size: 1.6rem; }
   .demo { padding: 1.25rem 1.25rem 1.5rem; }
   .pitch .button-big { width: auto; }
+  .pitch-go { display: flex; flex-wrap: wrap; width: auto; }
   .band { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 3.5rem; padding-top: 6rem; }
   /* The photo takes the whole left side; the heading and the four answers sit together beside its middle. */
   .band-pic { column-gap: 3.5rem; row-gap: 1.75rem; }
