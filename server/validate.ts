@@ -1,3 +1,6 @@
+import { knownChecks } from './checks.ts'
+import type { Check } from './checks.ts'
+
 /** One item as read from a screenshot or plain words. Millimetres, grams, cubic millimetres. */
 export type ReadItem = {
   name: string
@@ -10,6 +13,8 @@ export type ReadItem = {
   weight?: number
   /** 'order' only when the size was printed in what the user gave us. */
   source: 'order' | 'guess'
+  /** What a shipper may ask about. Only tags on the fixed list. */
+  check?: Check[]
 }
 
 const MAX_ITEMS = 60
@@ -72,6 +77,8 @@ export function validateItems(raw: unknown): { items: ReadItem[]; notes: string[
     }
 
     if (positive(e.weight)) item.weight = Math.round(e.weight)
+    const check = knownChecks(e.check)
+    if (check.length > 0) item.check = check
     items.push(item)
   }
 

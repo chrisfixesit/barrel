@@ -5,13 +5,15 @@ import type { ReadItem } from '../../server/validate'
 
 type Props = { onItems(items: ReadItem[]): void; read?: typeof readItems }
 
-const CAP = "Today's reading limit is reached. You can still type items in."
-const OFFLINE = "Couldn't read that just now. You can still type items in."
-const NOTHING = "We couldn't find any items in that. Try typing them in."
+const CAP = "Today's reading limit is reached. You can still add items one at a time below."
+const OFFLINE = "Couldn't read that just now. You can still add items one at a time below."
+const NOTHING = "We couldn't find any items in that. Try adding them one at a time below."
+const EMPTY = "Type what you're sending first."
 
 export function ReadButtons({ onItems, read = readItems }: Props) {
   const id = useId()
   const fileInput = useRef<HTMLInputElement>(null)
+  const textInput = useRef<HTMLTextAreaElement>(null)
   const [text, setText] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -51,21 +53,36 @@ export function ReadButtons({ onItems, read = readItems }: Props) {
       <p className="hint">We read the screenshot once and don't keep it.</p>
       <p className="hint">Up to four at a time.</p>
 
-      <label className="field field-wide" htmlFor={`${id}-text`}>
-        <span>Or say what you are sending</span>
+      <div className="field field-wide">
+        <label htmlFor={`${id}-text`}>Or type what you're sending</label>
+        <p className="hint" id={`${id}-text-hint`}>
+          Write it the way you'd say it. We work out each item and its size, and add them to your list below.
+        </p>
         <textarea
+          ref={textInput}
           id={`${id}-text`}
+          aria-describedby={`${id}-text-hint`}
           rows={3}
           value={text}
-          placeholder="4 bags of rice 10 lb, a box 18 x 12 x 10 in, clothes for three children"
+          placeholder="For example: 4 bags of rice 10 lb, a box 18 x 12 x 10 in, clothes for three children"
           onChange={(e) => setText(e.target.value)}
         />
-      </label>
-      <button type="button" className="button" disabled={busy || !text.trim()} onClick={() => void run({ text: text.trim() })}>
-        Read my list
+      </div>
+      <button
+        type="button"
+        className="button"
+        disabled={busy}
+        onClick={() => {
+          if (text.trim()) return void run({ text: text.trim() })
+          setNotes([])
+          setError(EMPTY)
+          textInput.current?.focus()
+        }}
+      >
+        Add these to my list
       </button>
 
-      {busy && <p className="hint" role="status">Reading…</p>}
+      {busy && <p className="hint" role="status">Working out your items…</p>}
       {error && <p className="form-error" role="alert">{error}</p>}
       {notes.length > 0 && (
         <ul className="notes">

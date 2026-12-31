@@ -8,8 +8,8 @@ import type { ReadReply } from '../read/client'
 async function readWith(reply: ReadReply) {
   const onItems = vi.fn()
   render(<ReadButtons onItems={onItems} read={async () => reply} />)
-  await userEvent.type(screen.getByLabelText('Or say what you are sending'), '4 bags of rice')
-  await userEvent.click(screen.getByRole('button', { name: 'Read my list' }))
+  await userEvent.type(screen.getByLabelText("Or type what you're sending"), '4 bags of rice')
+  await userEvent.click(screen.getByRole('button', { name: 'Add these to my list' }))
   return onItems
 }
 
@@ -19,21 +19,38 @@ describe('ReadButtons', () => {
     expect(screen.getByText("We read the screenshot once and don't keep it.")).toBeInTheDocument()
   })
 
+  it('says what typing a list does', () => {
+    render(<ReadButtons onItems={() => {}} read={async () => ({ items: [], notes: [] })} />)
+    expect(screen.getByLabelText("Or type what you're sending")).toHaveAccessibleDescription(
+      "Write it the way you'd say it. We work out each item and its size, and add them to your list below.",
+    )
+    expect(screen.getByPlaceholderText(/^For example: /)).toBeInTheDocument()
+  })
+
+  it('asks for some words when the button is pressed with nothing typed', async () => {
+    const read = vi.fn()
+    render(<ReadButtons onItems={() => {}} read={read} />)
+    await userEvent.click(screen.getByRole('button', { name: 'Add these to my list' }))
+    expect(screen.getByRole('alert')).toHaveTextContent("Type what you're sending first.")
+    expect(read).not.toHaveBeenCalled()
+    expect(screen.getByLabelText("Or type what you're sending")).toHaveFocus()
+  })
+
   it('explains the daily limit and stays usable', async () => {
     const onItems = await readWith({ error: 'daily-cap' })
-    expect(screen.getByRole('alert')).toHaveTextContent("Today's reading limit is reached. You can still type items in.")
-    expect(screen.getByLabelText('Or say what you are sending')).toBeEnabled()
+    expect(screen.getByRole('alert')).toHaveTextContent("Today's reading limit is reached. You can still add items one at a time below.")
+    expect(screen.getByLabelText("Or type what you're sending")).toBeEnabled()
     expect(onItems).not.toHaveBeenCalled()
   })
 
   it('explains the per-phone limit the same way', async () => {
     await readWith({ error: 'device-cap' })
-    expect(screen.getByRole('alert')).toHaveTextContent("Today's reading limit is reached. You can still type items in.")
+    expect(screen.getByRole('alert')).toHaveTextContent("Today's reading limit is reached. You can still add items one at a time below.")
   })
 
   it('says so when the reader cannot be reached', async () => {
     await readWith({ error: 'offline' })
-    expect(screen.getByRole('alert')).toHaveTextContent("Couldn't read that just now. You can still type items in.")
+    expect(screen.getByRole('alert')).toHaveTextContent("Couldn't read that just now. You can still add items one at a time below.")
   })
 
   it('hands back what was read and shows each note', async () => {
@@ -41,12 +58,12 @@ describe('ReadButtons', () => {
     const onItems = await readWith({ items, notes: ['"Beans" was cut to 200, the most per line.'] })
     expect(onItems).toHaveBeenCalledWith(items)
     expect(screen.getByText('"Beans" was cut to 200, the most per line.')).toBeInTheDocument()
-    expect(screen.getByLabelText('Or say what you are sending')).toHaveValue('')
+    expect(screen.getByLabelText("Or type what you're sending")).toHaveValue('')
   })
 
   it('says when nothing could be read', async () => {
     const onItems = await readWith({ items: [], notes: [] })
-    expect(screen.getByRole('alert')).toHaveTextContent("We couldn't find any items in that. Try typing them in.")
+    expect(screen.getByRole('alert')).toHaveTextContent("We couldn't find any items in that. Try adding them one at a time below.")
     expect(onItems).not.toHaveBeenCalled()
   })
 })

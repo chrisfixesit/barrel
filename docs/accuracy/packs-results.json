@@ -1,0 +1,204 @@
+{
+  "model": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+  "ran": "2026-12-30",
+  "results": [
+    {
+      "ask": "a 40-pack of 16.9 oz bottled water",
+      "real": {
+        "mm": [
+          520,
+          325,
+          205
+        ],
+        "g": 20800
+      },
+      "got": [
+        {
+          "name": "40-pack of 16.9 oz bottled water",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            328,
+            264,
+            416
+          ],
+          "litres": null,
+          "g": 19958,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 1.0397538461538463,
+      "weightRatio": 0.9595192307692307,
+      "sideRatios": [
+        1.2878048780487805,
+        1.0092307692307692,
+        0.8
+      ]
+    },
+    {
+      "ask": "a 6-pack of 2 litre soda bottles",
+      "real": {
+        "mm": [
+          330,
+          220,
+          315
+        ],
+        "g": 12600
+      },
+      "got": [
+        {
+          "name": "6-pack of 2 litre soda bottles",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            213,
+            315,
+            300
+          ],
+          "litres": null,
+          "g": 11975,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.8801652892561983,
+      "weightRatio": 0.9503968253968254,
+      "sideRatios": [
+        0.9681818181818181,
+        0.9523809523809523,
+        0.9545454545454546
+      ]
+    },
+    {
+      "ask": "a 36-pack of 12 oz soda cans",
+      "real": {
+        "mm": [
+          396,
+          198,
+          244
+        ],
+        "g": 13500
+      },
+      "got": [
+        {
+          "name": "36-pack of 12 oz soda cans",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            408,
+            209,
+            252
+          ],
+          "litres": null,
+          "g": 6123,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 1.1231992051664184,
+      "weightRatio": 0.45355555555555555,
+      "sideRatios": [
+        1.0555555555555556,
+        1.0327868852459017,
+        1.0303030303030303
+      ]
+    },
+    {
+      "ask": "a case of 48 cans of condensed soup, 10.75 oz each",
+      "real": {
+        "mm": [
+          396,
+          264,
+          202
+        ],
+        "g": 16800
+      },
+      "got": [
+        {
+          "name": "Case of 48 cans of condensed soup",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            423,
+            285,
+            211
+          ],
+          "litres": null,
+          "g": 14628,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 1.2045288335651747,
+      "weightRatio": 0.8707142857142857,
+      "sideRatios": [
+        1.0445544554455446,
+        1.0795454545454546,
+        1.0681818181818181
+      ]
+    },
+    {
+      "ask": "a case of 12 bottles of wine",
+      "real": {
+        "mm": [
+          340,
+          255,
+          310
+        ],
+        "g": 15500
+      },
+      "got": [
+        {
+          "name": "Case of 12 bottles of wine",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            239,
+            162,
+            620
+          ],
+          "litres": null,
+          "g": 8165,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.8931487889273356,
+      "weightRatio": 0.5267741935483871,
+      "sideRatios": [
+        0.6352941176470588,
+        0.7709677419354839,
+        1.8235294117647058
+      ]
+    },
+    {
+      "ask": "a box of 6 one-gallon jugs of water",
+      "real": {
+        "mm": [
+          450,
+          300,
+          255
+        ],
+        "g": 23100
+      },
+      "got": [
+        {
+          "name": "Box of 6 one-gallon jugs of water",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            293,
+            435,
+            293
+          ],
+          "litres": null,
+          "g": 23405,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 1.0848021786492374,
+      "weightRatio": 1.0132034632034632,
+      "sideRatios": [
+        1.1490196078431372,
+        0.9766666666666667,
+        0.9666666666666667
+      ]
+    }
+  ]
+}

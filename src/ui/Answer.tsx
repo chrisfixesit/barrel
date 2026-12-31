@@ -3,7 +3,9 @@ import type { LoadDoc } from '../packing/types'
 import type { Suggestion } from '../state/compute'
 import { MAX_VESSELS } from '../packing/types'
 import { formatWeight } from '../units'
-import { answerText, leftOutLines, suggestionText } from './words'
+import { checkLines } from '../checks'
+import { closeFits } from '../packing/closeFit'
+import { answerText, closeFitLines, leftOutLines, suggestionText } from './words'
 
 type Props = { doc: LoadDoc; result: LoadResult; suggestion: Suggestion; selected: number; onAddSuggested(): void }
 
@@ -13,6 +15,8 @@ export function Answer({ doc, result, suggestion, selected, onAddSuggested }: Pr
   const packed = result.perVessel[selected]
   const percent = Math.round(packed.fillRatio * 100)
   const left = leftOutLines(doc.rigid, doc.soft, result.leftOut)
+  const ask = checkLines(doc.rigid, doc.soft)
+  const close = closeFitLines(doc.rigid, closeFits(doc.vessels, doc.rigid, result))
   const full = doc.vessels.length >= MAX_VESSELS
 
   return (
@@ -33,6 +37,20 @@ export function Answer({ doc, result, suggestion, selected, onAddSuggested }: Pr
         <div className="left-out">
           <h2>Left out</h2>
           <ul>{left.map((line) => <li key={line}>{line}</li>)}</ul>
+        </div>
+      )}
+
+      {close.length > 0 && (
+        <div className="close-fit">
+          <h2>Measure your barrel</h2>
+          <ul>{close.map((line) => <li key={line}>{line}</li>)}</ul>
+        </div>
+      )}
+
+      {ask.length > 0 && (
+        <div className="close-fit">
+          <h2>Check with your shipper</h2>
+          <ul>{ask.map((line) => <li key={line}>{line}</li>)}</ul>
         </div>
       )}
 

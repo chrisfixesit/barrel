@@ -1,0 +1,996 @@
+{
+  "model": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+  "ran": "2026-12-30",
+  "results": [
+    {
+      "ask": "a 12-pack of 12 oz soda cans",
+      "real": {
+        "mm": [
+          396,
+          132,
+          122
+        ],
+        "g": 4500
+      },
+      "got": [
+        {
+          "name": "12-pack of 12 oz soda cans",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            209,
+            143,
+            252
+          ],
+          "litres": null,
+          "g": 4184,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 1.1810109289617485,
+      "weightRatio": 0.9297777777777778,
+      "sideRatios": [
+        1.1721311475409837,
+        1.5833333333333333,
+        0.6363636363636364
+      ]
+    },
+    {
+      "ask": "a 24-pack of 12 oz soda cans",
+      "real": {
+        "mm": [
+          396,
+          264,
+          122
+        ],
+        "g": 9000
+      },
+      "got": [
+        {
+          "name": "24-pack of 12 oz soda cans",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            274,
+            498,
+            131
+          ],
+          "litres": null,
+          "g": 8369,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 1.401497275286396,
+      "weightRatio": 0.9298888888888889,
+      "sideRatios": [
+        1.0737704918032787,
+        1.0378787878787878,
+        1.2575757575757576
+      ]
+    },
+    {
+      "ask": "a single 12 oz soda can",
+      "real": {
+        "mm": [
+          66,
+          66,
+          122
+        ],
+        "g": 375
+      },
+      "got": [
+        {
+          "name": "12 oz soda can",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            66,
+            66,
+            121
+          ],
+          "litres": null,
+          "g": 349,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.9918032786885246,
+      "weightRatio": 0.9306666666666666,
+      "sideRatios": [
+        1,
+        1,
+        0.9918032786885246
+      ]
+    },
+    {
+      "ask": "a 24-pack of 16.9 oz bottled water",
+      "real": {
+        "mm": [
+          390,
+          260,
+          205
+        ],
+        "g": 12500
+      },
+      "got": [
+        {
+          "name": "24-pack of 16.9 oz bottled water",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            391,
+            137,
+            416
+          ],
+          "litres": null,
+          "g": 11975,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 1.0720100062539086,
+      "weightRatio": 0.958,
+      "sideRatios": [
+        0.6682926829268293,
+        1.5038461538461538,
+        1.0666666666666667
+      ]
+    },
+    {
+      "ask": "a 2 litre bottle of soda",
+      "real": {
+        "mm": [
+          110,
+          110,
+          315
+        ],
+        "g": 2100
+      },
+      "got": [
+        {
+          "name": "2 litre bottle of soda",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            102,
+            102,
+            305
+          ],
+          "litres": null,
+          "g": 1996,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.8325383707201889,
+      "weightRatio": 0.9504761904761905,
+      "sideRatios": [
+        0.9272727272727272,
+        0.9272727272727272,
+        0.9682539682539683
+      ]
+    },
+    {
+      "ask": "a 1 gallon jug of water",
+      "real": {
+        "mm": [
+          150,
+          150,
+          255
+        ],
+        "g": 3850
+      },
+      "got": [
+        {
+          "name": "1 gallon jug of water",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            149,
+            149,
+            257
+          ],
+          "litres": null,
+          "g": 3765,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.9944500217864923,
+      "weightRatio": 0.977922077922078,
+      "sideRatios": [
+        0.9933333333333333,
+        0.9933333333333333,
+        1.007843137254902
+      ]
+    },
+    {
+      "ask": "a 5 gallon water cooler jug, full",
+      "real": {
+        "mm": [
+          270,
+          270,
+          490
+        ],
+        "g": 19700
+      },
+      "got": [
+        {
+          "name": "5 gallon water cooler jug, full",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            305,
+            305,
+            356
+          ],
+          "litres": null,
+          "g": 19051,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.9270989054057837,
+      "weightRatio": 0.9670558375634518,
+      "sideRatios": [
+        1.1296296296296295,
+        1.1296296296296295,
+        0.726530612244898
+      ]
+    },
+    {
+      "ask": "an empty 5 gallon plastic bucket with lid",
+      "real": {
+        "mm": [
+          305,
+          305,
+          370
+        ],
+        "g": 1000
+      },
+      "got": [
+        {
+          "name": "5 gallon plastic bucket with lid",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            305,
+            305,
+            368
+          ],
+          "litres": null,
+          "g": 907,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.9945945945945946,
+      "weightRatio": 0.907,
+      "sideRatios": [
+        1,
+        1,
+        0.9945945945945946
+      ]
+    },
+    {
+      "ask": "a ream of letter size printer paper",
+      "real": {
+        "mm": [
+          279,
+          216,
+          51
+        ],
+        "g": 2270
+      },
+      "got": [
+        {
+          "name": "Ream of letter size printer paper",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            216,
+            279,
+            51
+          ],
+          "litres": null,
+          "g": 2268,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 1,
+      "weightRatio": 0.9991189427312775,
+      "sideRatios": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "ask": "a case of 10 reams of letter size printer paper",
+      "real": {
+        "mm": [
+          445,
+          290,
+          270
+        ],
+        "g": 23000
+      },
+      "got": [
+        {
+          "name": "Case of 10 reams of letter size printer paper",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            226,
+            289,
+            518
+          ],
+          "litres": null,
+          "g": 22680,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.9709889075437312,
+      "weightRatio": 0.9860869565217392,
+      "sideRatios": [
+        0.837037037037037,
+        0.996551724137931,
+        1.1640449438202247
+      ]
+    },
+    {
+      "ask": "a can of condensed soup, 10.75 oz",
+      "real": {
+        "mm": [
+          66,
+          66,
+          101
+        ],
+        "g": 350
+      },
+      "got": [
+        {
+          "name": "Can of condensed soup",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            66,
+            66,
+            89
+          ],
+          "litres": null,
+          "g": 305,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.8811881188118812,
+      "weightRatio": 0.8714285714285714,
+      "sideRatios": [
+        1,
+        1,
+        0.8811881188118812
+      ]
+    },
+    {
+      "ask": "a number 10 can of tomatoes",
+      "real": {
+        "mm": [
+          157,
+          157,
+          178
+        ],
+        "g": 3100
+      },
+      "got": [
+        {
+          "name": "Number 10 can of tomatoes",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            165,
+            165,
+            178
+          ],
+          "litres": null,
+          "g": 3033,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 1.1045072822426873,
+      "weightRatio": 0.9783870967741936,
+      "sideRatios": [
+        1.0509554140127388,
+        1.0509554140127388,
+        1
+      ]
+    },
+    {
+      "ask": "a 5 oz can of tuna",
+      "real": {
+        "mm": [
+          86,
+          86,
+          36
+        ],
+        "g": 175
+      },
+      "got": [
+        {
+          "name": "5 oz can of tuna",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            66,
+            66,
+            41
+          ],
+          "litres": null,
+          "g": 142,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.6707679826933478,
+      "weightRatio": 0.8114285714285714,
+      "sideRatios": [
+        1.1388888888888888,
+        0.7674418604651163,
+        0.7674418604651163
+      ]
+    },
+    {
+      "ask": "a 750 ml bottle of wine",
+      "real": {
+        "mm": [
+          76,
+          76,
+          300
+        ],
+        "g": 1250
+      },
+      "got": [
+        {
+          "name": "750 ml bottle of wine",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            89,
+            89,
+            305
+          ],
+          "litres": null,
+          "g": 680,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 1.3942203370267774,
+      "weightRatio": 0.544,
+      "sideRatios": [
+        1.1710526315789473,
+        1.1710526315789473,
+        1.0166666666666666
+      ]
+    },
+    {
+      "ask": "a 1 gallon can of paint",
+      "real": {
+        "mm": [
+          168,
+          168,
+          191
+        ],
+        "g": 5200
+      },
+      "got": [
+        {
+          "name": "1 gallon can of paint",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            165,
+            165,
+            191
+          ],
+          "litres": null,
+          "g": 4990,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.9646045918367347,
+      "weightRatio": 0.9596153846153846,
+      "sideRatios": [
+        0.9821428571428571,
+        0.9821428571428571,
+        1
+      ]
+    },
+    {
+      "ask": "a 1 quart can of paint",
+      "real": {
+        "mm": [
+          108,
+          108,
+          124
+        ],
+        "g": 1400
+      },
+      "got": [
+        {
+          "name": "1 quart can of paint",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            103,
+            103,
+            133
+          ],
+          "litres": null,
+          "g": 1588,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.9755665350236736,
+      "weightRatio": 1.1342857142857143,
+      "sideRatios": [
+        0.9537037037037037,
+        0.9537037037037037,
+        1.0725806451612903
+      ]
+    },
+    {
+      "ask": "a quart mason jar, empty",
+      "real": {
+        "mm": [
+          95,
+          95,
+          175
+        ],
+        "g": 450
+      },
+      "got": [
+        {
+          "name": "Quart mason jar, empty",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            89,
+            89,
+            165
+          ],
+          "litres": null,
+          "g": 454,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.8275203798971112,
+      "weightRatio": 1.008888888888889,
+      "sideRatios": [
+        0.9368421052631579,
+        0.9368421052631579,
+        0.9428571428571428
+      ]
+    },
+    {
+      "ask": "a DVD in its case",
+      "real": {
+        "mm": [
+          190,
+          135,
+          14
+        ],
+        "g": 100
+      },
+      "got": [
+        {
+          "name": "DVD in case",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            140,
+            19,
+            191
+          ],
+          "litres": null,
+          "g": 91,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 1.4148148148148147,
+      "weightRatio": 0.91,
+      "sideRatios": [
+        1.3571428571428572,
+        1.037037037037037,
+        1.0052631578947369
+      ]
+    },
+    {
+      "ask": "a can of 3 tennis balls",
+      "real": {
+        "mm": [
+          75,
+          75,
+          210
+        ],
+        "g": 230
+      },
+      "got": [
+        {
+          "name": "Can of 3 tennis balls",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            66,
+            66,
+            203
+          ],
+          "litres": null,
+          "g": 369,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.7485866666666666,
+      "weightRatio": 1.6043478260869566,
+      "sideRatios": [
+        0.88,
+        0.88,
+        0.9666666666666667
+      ]
+    },
+    {
+      "ask": "a size 7 basketball, inflated",
+      "real": {
+        "mm": [
+          240,
+          240,
+          240
+        ],
+        "g": 620
+      },
+      "got": [
+        {
+          "name": "Size 7 basketball, inflated",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            239,
+            239,
+            239
+          ],
+          "litres": null,
+          "g": 624,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.9875520109953704,
+      "weightRatio": 1.0064516129032257,
+      "sideRatios": [
+        0.9958333333333333,
+        0.9958333333333333,
+        0.9958333333333333
+      ]
+    },
+    {
+      "ask": "a size 5 soccer ball, inflated",
+      "real": {
+        "mm": [
+          220,
+          220,
+          220
+        ],
+        "g": 430
+      },
+      "got": [
+        {
+          "name": "Size 5 soccer ball",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            218,
+            218,
+            218
+          ],
+          "litres": null,
+          "g": 397,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.9729744552967693,
+      "weightRatio": 0.9232558139534883,
+      "sideRatios": [
+        0.990909090909091,
+        0.990909090909091,
+        0.990909090909091
+      ]
+    },
+    {
+      "ask": "a carry-on suitcase, empty",
+      "real": {
+        "mm": [
+          559,
+          356,
+          229
+        ],
+        "g": 3200
+      },
+      "got": [
+        {
+          "name": "Carry-on suitcase",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            559,
+            356,
+            229
+          ],
+          "litres": null,
+          "g": 3175,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 1,
+      "weightRatio": 0.9921875,
+      "sideRatios": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "ask": "a men's shoebox with a pair of sneakers",
+      "real": {
+        "mm": [
+          330,
+          200,
+          125
+        ],
+        "g": 1100
+      },
+      "got": [
+        {
+          "name": "Men's sneakers in shoebox",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            330,
+            127,
+            121
+          ],
+          "litres": null,
+          "g": 680,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.61468,
+      "weightRatio": 0.6181818181818182,
+      "sideRatios": [
+        0.968,
+        0.635,
+        1
+      ]
+    },
+    {
+      "ask": "a plastic milk crate, empty",
+      "real": {
+        "mm": [
+          330,
+          330,
+          280
+        ],
+        "g": 1500
+      },
+      "got": [
+        {
+          "name": "plastic milk crate",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            419,
+            292,
+            318
+          ],
+          "litres": null,
+          "g": 680,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 1.2759630066902794,
+      "weightRatio": 0.4533333333333333,
+      "sideRatios": [
+        1.042857142857143,
+        0.9636363636363636,
+        1.2696969696969698
+      ]
+    },
+    {
+      "ask": "a USPS large flat rate box",
+      "real": {
+        "mm": [
+          311,
+          311,
+          152
+        ],
+        "g": null
+      },
+      "got": [
+        {
+          "name": "USPS large flat rate box",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            305,
+            305,
+            140
+          ],
+          "litres": null,
+          "g": 73,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.8858564433021947,
+      "weightRatio": null,
+      "sideRatios": [
+        0.9210526315789473,
+        0.9807073954983923,
+        0.9807073954983923
+      ]
+    },
+    {
+      "ask": "a USPS medium flat rate box, the top-loading one",
+      "real": {
+        "mm": [
+          286,
+          222,
+          152
+        ],
+        "g": null
+      },
+      "got": [
+        {
+          "name": "USPS Medium Flat Rate Box (top-loading)",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            279,
+            216,
+            140
+          ],
+          "litres": null,
+          "g": null,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.8742253479095584,
+      "weightRatio": null,
+      "sideRatios": [
+        0.9210526315789473,
+        0.972972972972973,
+        0.9755244755244755
+      ]
+    },
+    {
+      "ask": "a small moving box from U-Haul",
+      "real": {
+        "mm": [
+          416,
+          321,
+          321
+        ],
+        "g": null
+      },
+      "got": [
+        {
+          "name": "Small moving box from U-Haul",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            406,
+            305,
+            305
+          ],
+          "litres": null,
+          "g": 272,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.8810941481098263,
+      "weightRatio": null,
+      "sideRatios": [
+        0.9501557632398754,
+        0.9501557632398754,
+        0.9759615384615384
+      ]
+    },
+    {
+      "ask": "a case of 24 longneck beer bottles, 12 oz",
+      "real": {
+        "mm": [
+          405,
+          270,
+          240
+        ],
+        "g": 14500
+      },
+      "got": [
+        {
+          "name": "Case of 24 longneck beer bottles, 12 oz",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            406,
+            274,
+            251
+          ],
+          "litres": null,
+          "g": 8165,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 1.0639477213839355,
+      "weightRatio": 0.5631034482758621,
+      "sideRatios": [
+        1.0458333333333334,
+        1.0148148148148148,
+        1.002469135802469
+      ]
+    },
+    {
+      "ask": "a 4-pack of AA batteries in the blister pack",
+      "real": {
+        "mm": [
+          115,
+          85,
+          16
+        ],
+        "g": 110
+      },
+      "got": [
+        {
+          "name": "4-pack of AA batteries in blister pack",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            64,
+            114,
+            13
+          ],
+          "litres": null,
+          "g": 9,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.6064450127877238,
+      "weightRatio": 0.08181818181818182,
+      "sideRatios": [
+        0.8125,
+        0.7529411764705882,
+        0.991304347826087
+      ]
+    },
+    {
+      "ask": "a bar of bath soap, 3.75 oz",
+      "real": {
+        "mm": [
+          95,
+          60,
+          32
+        ],
+        "g": 110
+      },
+      "got": [
+        {
+          "name": "bar of bath soap",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            89,
+            51,
+            25
+          ],
+          "litres": null,
+          "g": 106,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.6221217105263158,
+      "weightRatio": 0.9636363636363636,
+      "sideRatios": [
+        0.78125,
+        0.85,
+        0.9368421052631579
+      ]
+    }
+  ]
+}

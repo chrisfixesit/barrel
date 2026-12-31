@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { answerText, leftOutLines, sizeText, suggestionText, totalsText } from './words'
+import { answerText, closeFitLines, leftOutLines, sizeText, suggestionText, totalsText } from './words'
 import { vesselById } from '../catalogue/vessels'
 import { rigid, soft } from '../packing/testkit'
 
@@ -25,8 +25,16 @@ describe('the answer in words', () => {
   })
 
   it('describes a barrel and a box by their inside size', () => {
-    expect(sizeText(vesselById('barrel-55'), 'imperial')).toBe('22.5 in across, 33.5 in tall')
+    expect(sizeText(vesselById('barrel-55'), 'imperial')).toBe('21.5 in across, 34.5 in tall')
     expect(sizeText(vesselById('box-eo'), 'imperial')).toBe('30 × 17 × 17 in')
+  })
+
+  it('asks for a tape measure when the barrel width decides it', () => {
+    const items = [rigid('a', 1, 1, 1, 1, { name: 'Air fryer' }), rigid('b', 1, 1, 1, 1, { name: 'Box fan' })]
+    expect(closeFitLines(items, [{ itemId: 'a', kind: 'just-fits' }, { itemId: 'b', kind: 'just-misses' }])).toEqual([
+      'Air fryer only just fits across. Barrels differ by about an inch, so measure the inside of yours.',
+      'Box fan is within an inch of going in. Some barrels are wider: measure the inside of yours and change the size if it is.',
+    ])
   })
 
   it('says what would hold the rest', () => {

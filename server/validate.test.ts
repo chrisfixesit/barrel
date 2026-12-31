@@ -65,4 +65,14 @@ describe('validateItems', () => {
     const { items } = validateItems([{ ...rice, address: '12 Private Road', keepUpright: true }])
     expect(items[0]).toEqual(rice)
   })
+
+  it('keeps only the shipper warnings it knows, once each', () => {
+    const { items } = validateItems([{ ...rice, check: ['battery', 'made-up', 'battery', 7, 'glass'] }])
+    expect(items[0].check).toEqual(['battery', 'glass'])
+  })
+
+  it('leaves the warnings off when there are none, or they are not a list', () => {
+    expect(validateItems([{ ...rice, check: [] }]).items[0]).toEqual(rice)
+    expect(validateItems([{ ...rice, check: 'battery' }]).items[0]).toEqual(rice)
+  })
 })

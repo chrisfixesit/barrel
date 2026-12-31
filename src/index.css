@@ -69,8 +69,8 @@ a.button { display: inline-block; text-decoration: none; }
 .answer-block:has(.answer-over) .gauge-bar span { background: var(--red); }
 .gauge-words { font-size: 0.925rem; color: var(--ink-soft); margin-top: 0.35rem; }
 
-.left-out h2 { font: 800 1.1rem/1.2 var(--font); }
-.left-out li { padding: 0.2rem 0; }
+.left-out h2, .close-fit h2 { font: 800 1.1rem/1.2 var(--font); }
+.left-out li, .close-fit li { padding: 0.2rem 0; }
 
 .suggestion { display: grid; gap: 0.6rem; justify-items: start; padding: 0.9rem 1rem; background: var(--gold); border-radius: 4px; font-weight: 700; }
 
@@ -97,6 +97,7 @@ a.button { display: inline-block; text-decoration: none; }
 .tag-yours { border: 2px solid var(--rule); color: var(--ink-soft); }
 
 .field { display: grid; gap: 0.25rem; font-size: 0.925rem; font-weight: 700; }
+.field .hint { font-weight: 500; }
 .field input, .field select, .field textarea { font: 500 1.0625rem/1.3 var(--font); color: var(--ink); background: var(--sheet); border: 2px solid var(--ink); border-radius: 4px; padding: 0.6rem 0.65rem; min-height: 44px; width: 100%; }
 .field textarea { resize: vertical; }
 .field ::placeholder { color: #86746a; }
@@ -120,6 +121,9 @@ a.button { display: inline-block; text-decoration: none; }
 .button-big { font: 800 1.125rem/1.1 var(--font); min-height: 56px; }
 .button-quiet { background: transparent; color: var(--red-deep); padding: 0.5rem 0.55rem; }
 .suggestion .button-solid { background: var(--ink); }
+.button-link { background: transparent; padding-left: 0; padding-right: 0; text-decoration: underline; text-underline-offset: 0.2em; text-align: left; }
+.by-hand { display: grid; justify-items: start; }
+.by-hand .hint { margin-top: -0.35rem; }
 
 .hint { font-size: 0.9rem; color: var(--ink-soft); }
 .form-error { color: var(--red-deep); font-weight: 700; }

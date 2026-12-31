@@ -1,5 +1,7 @@
 // Internal units everywhere: millimetres, grams, cubic millimetres.
 
+import type { Check } from '../../server/checks'
+
 /** Where a line's size came from. A guess is never shown as a fact. */
 export type Source = 'order' | 'guess' | 'yours'
 
@@ -14,6 +16,8 @@ export type RigidItem = {
   /** Bottles and the like: never laid on a side. */
   keepUpright?: boolean
   source: Source
+  /** What the reader said a shipper may ask about. */
+  check?: Check[]
 }
 
 /** Clothes, towels, bedding: a volume that fills gaps, not a shape. */
@@ -24,6 +28,7 @@ export type SoftItem = {
   weight: number
   qty: number
   source: Source
+  check?: Check[]
 }
 
 export type Barrel = {

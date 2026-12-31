@@ -1,0 +1,8 @@
+[
+  {"ask": "a 40-pack of 16.9 oz bottled water", "mm": [520, 325, 205], "g": 20800, "basis": "5 x 8 bottles, each 65 mm across and 205 mm tall, 0.52 kg"},
+  {"ask": "a 6-pack of 2 litre soda bottles", "mm": [330, 220, 315], "g": 12600, "basis": "2 x 3 bottles, each 110 mm across and 315 mm tall, 2.1 kg"},
+  {"ask": "a 36-pack of 12 oz soda cans", "mm": [396, 198, 244], "g": 13500, "basis": "36 cans, each 66 mm across and 122 mm tall, 375 g"},
+  {"ask": "a case of 48 cans of condensed soup, 10.75 oz each", "mm": [396, 264, 202], "g": 16800, "basis": "two layers of 4 x 6 cans, each 66 mm across and 101 mm tall, 350 g"},
+  {"ask": "a case of 12 bottles of wine", "mm": [340, 255, 310], "g": 15500, "basis": "3 x 4 bottles with dividers, about 85 mm a cell; 1.25 kg a bottle plus carton"},
+  {"ask": "a box of 6 one-gallon jugs of water", "mm": [450, 300, 255], "g": 23100, "basis": "2 x 3 jugs, each 150 mm square and 255 mm tall, 3.85 kg"}
+]

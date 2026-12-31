@@ -20,7 +20,7 @@ describe('SharedLoad', () => {
     expect(await screen.findByText('Fits, with room to spare')).toBeInTheDocument()
     expect(screen.getByText('Rice, 10 lb bag')).toBeInTheDocument()
     expect(screen.getByText('Clothes for one child')).toBeInTheDocument()
-    expect(screen.getByText(/17 things, about/)).toBeInTheDocument()
+    expect(screen.getByText(/16 things, about/)).toBeInTheDocument()
     expect(screen.getByText('from an order')).toBeInTheDocument()
     expect(screen.queryByText('from your order')).not.toBeInTheDocument()
     expect(screen.queryByText('yours')).not.toBeInTheDocument()

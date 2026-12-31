@@ -1,4 +1,5 @@
 import { MAX_QTY, MAX_VESSELS } from '../packing/types'
+import { CHECKS } from '../../server/checks'
 import type { LoadDoc } from '../packing/types'
 
 const MAX_CHARS = 65536
@@ -10,6 +11,7 @@ const size = (v: unknown): v is number => typeof v === 'number' && Number.isFini
 const amount = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v) && v >= 0
 const count = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v) && v >= 1 && v <= MAX_QTY
 const source = (v: unknown) => v === 'order' || v === 'guess' || v === 'yours'
+const checks = (v: unknown) => v === undefined || (Array.isArray(v) && v.length <= CHECKS.length && v.every((c) => (CHECKS as readonly unknown[]).includes(c)))
 const record = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)
 
 function vesselOk(v: unknown): boolean {
@@ -24,7 +26,7 @@ function rigidOk(v: unknown): boolean {
   return (
     record(v) && text(v.id) && text(v.name) && size(v.w) && size(v.d) && size(v.h) &&
     amount(v.weight) && count(v.qty) && source(v.source) &&
-    (v.keepUpright === undefined || typeof v.keepUpright === 'boolean')
+    (v.keepUpright === undefined || typeof v.keepUpright === 'boolean') && checks(v.check)
   )
 }
 
@@ -32,7 +34,7 @@ function softOk(v: unknown): boolean {
   return (
     record(v) && text(v.id) && text(v.name) &&
     typeof v.volume === 'number' && Number.isFinite(v.volume) && v.volume > 0 &&
-    amount(v.weight) && count(v.qty) && source(v.source)
+    amount(v.weight) && count(v.qty) && source(v.source) && checks(v.check)
   )
 }
 

@@ -16,7 +16,7 @@ export function VesselPicker({ vessel, units, onChange, onRemove }: Props) {
   const weightUnit = units === 'imperial' ? 'lb' : 'kg'
 
   function choose(value: string) {
-    if (value === 'own-barrel') return onChange({ id: vessel.id, name: 'My own barrel', shape: 'barrel', innerDiameter: 572, innerHeight: 851 })
+    if (value === 'own-barrel') return onChange({ id: vessel.id, name: 'My own barrel', shape: 'barrel', innerDiameter: 546, innerHeight: 876 })
     if (value === 'own-box') return onChange({ id: vessel.id, name: 'My own box', shape: 'box', w: 600, d: 400, h: 400 })
     const picked = VESSELS.find((v) => v.id === value)
     if (picked) onChange({ ...picked, id: vessel.id })

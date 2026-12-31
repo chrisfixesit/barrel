@@ -67,9 +67,12 @@ export function Home() {
               update({ rigid: [...doc.rigid, ...lines.rigid], soft: [...doc.soft, ...lines.soft] })
             }}
           />
-          <button type="button" className="button" aria-expanded={typing} onClick={() => setTyping(!typing)}>
-            {typing ? 'Close' : 'Type an item in by hand'}
-          </button>
+          <div className="by-hand">
+            <button type="button" className="button button-link" aria-expanded={typing} onClick={() => setTyping(!typing)}>
+              {typing ? 'Close' : 'Add one item with its exact size'}
+            </button>
+            {!typing && <p className="hint">For something you've measured yourself.</p>}
+          </div>
           {typing && (
             <ItemForm
               units={doc.units}

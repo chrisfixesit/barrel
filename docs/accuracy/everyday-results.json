@@ -1,0 +1,1157 @@
+{
+  "model": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+  "ran": "2026-12-30",
+  "results": [
+    {
+      "ask": "a Frigidaire 0.9 cu ft countertop microwave",
+      "real": {
+        "mm": [
+          425,
+          527,
+          330
+        ],
+        "g": 12701
+      },
+      "got": [
+        {
+          "name": "Frigidaire 0.9 cu ft countertop microwave",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            492,
+            445,
+            298
+          ],
+          "litres": null,
+          "g": 10886,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.8827300124811007,
+      "weightRatio": 0.8570978663097394,
+      "sideRatios": [
+        0.9030303030303031,
+        1.0470588235294118,
+        0.9335863377609108
+      ]
+    },
+    {
+      "ask": "a Lasko 20 inch box fan",
+      "real": {
+        "mm": [
+          119,
+          532,
+          566
+        ],
+        "g": null
+      },
+      "got": [
+        {
+          "name": "Lasko 20 inch box fan",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            558,
+            238,
+            558
+          ],
+          "litres": null,
+          "g": 2495,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 2.0680942639283724,
+      "weightRatio": null,
+      "sideRatios": [
+        2,
+        1.0488721804511278,
+        0.9858657243816255
+      ]
+    },
+    {
+      "ask": "a Lasko 18 inch pedestal fan, in its box",
+      "real": {
+        "mm": [
+          157,
+          545,
+          658
+        ],
+        "g": 5557
+      },
+      "got": [
+        {
+          "name": "Lasko 18 inch pedestal fan",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            505,
+            505,
+            1092
+          ],
+          "litres": null,
+          "g": 2495,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 4.946332948324716,
+      "weightRatio": 0.4489832643512687,
+      "sideRatios": [
+        3.21656050955414,
+        0.926605504587156,
+        1.6595744680851063
+      ]
+    },
+    {
+      "ask": "a Ninja Professional 72 oz blender",
+      "real": {
+        "mm": [
+          399,
+          269,
+          211
+        ],
+        "g": 4323
+      },
+      "got": [
+        {
+          "name": "Ninja Professional 72 oz blender",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            225,
+            132,
+            452
+          ],
+          "litres": null,
+          "g": 2041,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.5927714156689669,
+      "weightRatio": 0.4721258385380523,
+      "sideRatios": [
+        0.6255924170616114,
+        0.8364312267657993,
+        1.1328320802005012
+      ]
+    },
+    {
+      "ask": "an Aroma 8-cup digital rice cooker",
+      "real": {
+        "mm": [
+          239,
+          239,
+          249
+        ],
+        "g": 2132
+      },
+      "got": [
+        {
+          "name": "Aroma 8-cup digital rice cooker",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            292,
+            292,
+            238
+          ],
+          "litres": null,
+          "g": 1814,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 1.4267487836185695,
+      "weightRatio": 0.850844277673546,
+      "sideRatios": [
+        0.99581589958159,
+        1.2217573221757323,
+        1.1726907630522088
+      ]
+    },
+    {
+      "ask": "a Hamilton Beach 1.7 litre electric kettle",
+      "real": {
+        "mm": [
+          183,
+          222,
+          219
+        ],
+        "g": 1134
+      },
+      "got": [
+        {
+          "name": "Hamilton Beach 1.7 litre electric kettle",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            212,
+            158,
+            238
+          ],
+          "litres": null,
+          "g": 907,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.8960282986781977,
+      "weightRatio": 0.7998236331569665,
+      "sideRatios": [
+        0.8633879781420765,
+        0.9680365296803652,
+        1.072072072072072
+      ]
+    },
+    {
+      "ask": "a Cuisinart 2-slice toaster",
+      "real": {
+        "mm": [
+          235,
+          356,
+          260
+        ],
+        "g": 2041
+      },
+      "got": [
+        {
+          "name": "Cuisinart 2-slice toaster",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            425,
+            238,
+            238
+          ],
+          "litres": null,
+          "g": 1814,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 1.1067553651225657,
+      "weightRatio": 0.8887800097991181,
+      "sideRatios": [
+        1.0127659574468084,
+        0.9153846153846154,
+        1.1938202247191012
+      ]
+    },
+    {
+      "ask": "a Ninja 4 qt air fryer",
+      "real": {
+        "mm": [
+          393,
+          320,
+          404
+        ],
+        "g": 6201
+      },
+      "got": [
+        {
+          "name": "Ninja 4 qt air fryer",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            292,
+            292,
+            345
+          ],
+          "litres": null,
+          "g": 3629,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.578976456805986,
+      "weightRatio": 0.5852281890017739,
+      "sideRatios": [
+        0.9125,
+        0.7430025445292621,
+        0.8539603960396039
+      ]
+    },
+    {
+      "ask": "a Crock-Pot 7 qt slow cooker",
+      "real": {
+        "mm": [
+          384,
+          381,
+          246
+        ],
+        "g": null
+      },
+      "got": [
+        {
+          "name": "Crock-Pot 7 qt slow cooker",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            425,
+            318,
+            292
+          ],
+          "litres": null,
+          "g": 2722,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 1.0964973699933849,
+      "weightRatio": null,
+      "sideRatios": [
+        1.1869918699186992,
+        0.8346456692913385,
+        1.1067708333333333
+      ]
+    },
+    {
+      "ask": "a Black+Decker steam iron",
+      "real": {
+        "mm": [
+          306,
+          148,
+          125
+        ],
+        "g": null
+      },
+      "got": [
+        {
+          "name": "Black+Decker steam iron",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            172,
+            265,
+            158
+          ],
+          "litres": null,
+          "g": 1588,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 1.2721497968556792,
+      "weightRatio": null,
+      "sideRatios": [
+        1.264,
+        1.162162162162162,
+        0.8660130718954249
+      ]
+    },
+    {
+      "ask": "a TCL 32 inch TV in its box",
+      "real": {
+        "mm": [
+          800,
+          508,
+          127
+        ],
+        "g": 4944
+      },
+      "got": [
+        {
+          "name": "TCL 32 inch TV",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            796,
+            89,
+            473
+          ],
+          "litres": null,
+          "g": 5488,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.6492422809845619,
+      "weightRatio": 1.110032362459547,
+      "sideRatios": [
+        0.7007874015748031,
+        0.9311023622047244,
+        0.995
+      ]
+    },
+    {
+      "ask": "a TCL 55 inch TV in its box",
+      "real": {
+        "mm": [
+          1397,
+          864,
+          140
+        ],
+        "g": 16329
+      },
+      "got": [
+        {
+          "name": "TCL 55 inch TV",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            1327,
+            100,
+            777
+          ],
+          "litres": null,
+          "g": 22407,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.6101740833532172,
+      "weightRatio": 1.3722212015432667,
+      "sideRatios": [
+        0.7142857142857143,
+        0.8993055555555556,
+        0.9498926270579814
+      ]
+    },
+    {
+      "ask": "a KitchenAid Artisan 5 qt stand mixer",
+      "real": {
+        "mm": [
+          419,
+          282,
+          427
+        ],
+        "g": 11544
+      },
+      "got": [
+        {
+          "name": "KitchenAid Artisan 5 qt stand mixer",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            265,
+            392,
+            405
+          ],
+          "litres": null,
+          "g": 29484,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.8338654077799135,
+      "weightRatio": 2.554054054054054,
+      "sideRatios": [
+        0.9397163120567376,
+        0.9355608591885441,
+        0.9484777517564403
+      ]
+    },
+    {
+      "ask": "a 12 oz can of Spam",
+      "real": {
+        "mm": [
+          56,
+          84,
+          97
+        ],
+        "g": 363
+      },
+      "got": [
+        {
+          "name": "12 oz can of Spam",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            89,
+            58,
+            89
+          ],
+          "litres": null,
+          "g": 340,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 1.006859702643944,
+      "weightRatio": 0.9366391184573003,
+      "sideRatios": [
+        1.0357142857142858,
+        1.0595238095238095,
+        0.9175257731958762
+      ]
+    },
+    {
+      "ask": "an 8-pack of Spam, 12 oz cans",
+      "real": {
+        "mm": [
+          229,
+          203,
+          86
+        ],
+        "g": 3016
+      },
+      "got": [
+        {
+          "name": "8-pack of Spam, 12 oz cans",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            188,
+            127,
+            188
+          ],
+          "litres": null,
+          "g": 2722,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 1.1227665048643256,
+      "weightRatio": 0.9025198938992043,
+      "sideRatios": [
+        1.4767441860465116,
+        0.9261083743842364,
+        0.8209606986899564
+      ]
+    },
+    {
+      "ask": "a case of 12 cans of Spam, 12 oz",
+      "real": {
+        "mm": [
+          330,
+          245,
+          86
+        ],
+        "g": null
+      },
+      "got": [
+        {
+          "name": "Case of 12 cans of Spam, 12 oz",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            277,
+            127,
+            188
+          ],
+          "litres": null,
+          "g": 4082,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.9511803368281774,
+      "weightRatio": null,
+      "sideRatios": [
+        1.4767441860465116,
+        0.7673469387755102,
+        0.8393939393939394
+      ]
+    },
+    {
+      "ask": "a 12 oz can of corned beef",
+      "real": {
+        "mm": [
+          64,
+          81,
+          91
+        ],
+        "g": 340
+      },
+      "got": [
+        {
+          "name": "12 oz can of corned beef",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            89,
+            58,
+            89
+          ],
+          "litres": null,
+          "g": 340,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.9738714217880885,
+      "weightRatio": 1,
+      "sideRatios": [
+        0.90625,
+        1.0987654320987654,
+        0.978021978021978
+      ]
+    },
+    {
+      "ask": "a 5 oz can of Vienna sausages",
+      "real": {
+        "mm": [
+          64,
+          64,
+          60
+        ],
+        "g": 159
+      },
+      "got": [
+        {
+          "name": "5 oz can of Vienna sausages",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            76,
+            58,
+            89
+          ],
+          "litres": null,
+          "g": 142,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 1.5963216145833334,
+      "weightRatio": 0.8930817610062893,
+      "sideRatios": [
+        0.9666666666666667,
+        1.1875,
+        1.390625
+      ]
+    },
+    {
+      "ask": "a case of 48 cans of Vienna sausages, 4.6 oz",
+      "real": {
+        "mm": [
+          384,
+          267,
+          133
+        ],
+        "g": 8459
+      },
+      "got": [
+        {
+          "name": "Case of 48 cans of Vienna sausages",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            589,
+            396,
+            76
+          ],
+          "litres": null,
+          "g": 6260,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 1.299959871589085,
+      "weightRatio": 0.7400401938763447,
+      "sideRatios": [
+        0.5714285714285714,
+        1.4831460674157304,
+        1.5338541666666667
+      ]
+    },
+    {
+      "ask": "a case of 24 cans of evaporated milk, 12 oz",
+      "real": {
+        "mm": [
+          455,
+          300,
+          102
+        ],
+        "g": 10251
+      },
+      "got": [
+        {
+          "name": "Case of 24 cans of evaporated milk, 12 oz",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            513,
+            178,
+            251
+          ],
+          "litres": null,
+          "g": 9185,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 1.6461835811247576,
+      "weightRatio": 0.896010145351673,
+      "sideRatios": [
+        1.7450980392156863,
+        0.8366666666666667,
+        1.1274725274725275
+      ]
+    },
+    {
+      "ask": "a 14 oz can of sweetened condensed milk",
+      "real": {
+        "mm": [
+          89,
+          72,
+          70
+        ],
+        "g": 445
+      },
+      "got": [
+        {
+          "name": "14 oz can of sweetened condensed milk",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            76,
+            76,
+            112
+          ],
+          "litres": null,
+          "g": 397,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 1.4421972534332086,
+      "weightRatio": 0.8921348314606742,
+      "sideRatios": [
+        1.0857142857142856,
+        1.0555555555555556,
+        1.2584269662921348
+      ]
+    },
+    {
+      "ask": "a 7.6 oz can of Nestle table cream",
+      "real": {
+        "mm": [
+          70,
+          69,
+          68
+        ],
+        "g": 254
+      },
+      "got": [
+        {
+          "name": "Nestle table cream",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            66,
+            66,
+            81
+          ],
+          "litres": null,
+          "g": 215,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 1.07427840701498,
+      "weightRatio": 0.8464566929133859,
+      "sideRatios": [
+        0.9705882352941176,
+        0.9565217391304348,
+        1.1571428571428573
+      ]
+    },
+    {
+      "ask": "a 25 lb bag of rice",
+      "real": {
+        "mm": [
+          559,
+          279,
+          76
+        ],
+        "g": 11485
+      },
+      "got": [
+        {
+          "name": "25 lb bag of rice",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            254,
+            152,
+            356
+          ],
+          "litres": null,
+          "g": 11340,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 1.1595719442681183,
+      "weightRatio": 0.9873748367435786,
+      "sideRatios": [
+        2,
+        0.910394265232975,
+        0.6368515205724508
+      ]
+    },
+    {
+      "ask": "a 10 lb bag of flour",
+      "real": {
+        "mm": [
+          323,
+          175,
+          124
+        ],
+        "g": 4790
+      },
+      "got": [
+        {
+          "name": "10 lb bag of flour",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            203,
+            127,
+            305
+          ],
+          "litres": null,
+          "g": 4536,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 1.121856586437631,
+      "weightRatio": 0.9469728601252609,
+      "sideRatios": [
+        1.0241935483870968,
+        1.16,
+        0.9442724458204335
+      ]
+    },
+    {
+      "ask": "a 10 lb bag of sugar",
+      "real": {
+        "mm": [
+          140,
+          180,
+          284
+        ],
+        "g": 4581
+      },
+      "got": [
+        {
+          "name": "10 lb bag of sugar",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            203,
+            127,
+            305
+          ],
+          "litres": null,
+          "g": 4536,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 1.0987040297339594,
+      "weightRatio": 0.9901768172888016,
+      "sideRatios": [
+        0.9071428571428571,
+        1.1277777777777778,
+        1.073943661971831
+      ]
+    },
+    {
+      "ask": "a 1 gallon jug of vegetable oil",
+      "real": {
+        "mm": [
+          145,
+          147,
+          311
+        ],
+        "g": 3556
+      },
+      "got": [
+        {
+          "name": "1 gallon jug of vegetable oil",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            130,
+            130,
+            335
+          ],
+          "litres": null,
+          "g": 3493,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.8540548939389483,
+      "weightRatio": 0.9822834645669292,
+      "sideRatios": [
+        0.896551724137931,
+        0.8843537414965986,
+        1.0771704180064308
+      ]
+    },
+    {
+      "ask": "a twin pack of Skippy peanut butter, 40 oz jars",
+      "real": {
+        "mm": [
+          99,
+          197,
+          165
+        ],
+        "g": 2413
+      },
+      "got": [
+        {
+          "name": "Twin pack Skippy peanut butter, 40 oz jars",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            218,
+            114,
+            174
+          ],
+          "litres": null,
+          "g": 907,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 1.3437708883947923,
+      "weightRatio": 0.37588064649813513,
+      "sideRatios": [
+        1.1515151515151516,
+        1.0545454545454545,
+        1.1065989847715736
+      ]
+    },
+    {
+      "ask": "a 158 oz jug of Tide liquid laundry detergent",
+      "real": {
+        "mm": [
+          226,
+          152,
+          284
+        ],
+        "g": 5103
+      },
+      "got": [
+        {
+          "name": "Tide liquid laundry detergent",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            155,
+            116,
+            388
+          ],
+          "litres": null,
+          "g": 4763,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.7150740961839973,
+      "weightRatio": 0.9333725259651185,
+      "sideRatios": [
+        0.7631578947368421,
+        0.6858407079646017,
+        1.3661971830985915
+      ]
+    },
+    {
+      "ask": "a 121 oz bottle of Clorox bleach",
+      "real": {
+        "mm": [
+          178,
+          226,
+          229
+        ],
+        "g": 4173
+      },
+      "got": [
+        {
+          "name": "Clorox bleach",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            138,
+            103,
+            378
+          ],
+          "litres": null,
+          "g": 3856,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.5832358178470057,
+      "weightRatio": 0.9240354660915409,
+      "sideRatios": [
+        0.5786516853932584,
+        0.6106194690265486,
+        1.6506550218340612
+      ]
+    },
+    {
+      "ask": "a 30 pack of Charmin mega roll toilet paper",
+      "real": {
+        "mm": [
+          508,
+          318,
+          229
+        ],
+        "g": 3504
+      },
+      "got": [
+        {
+          "name": "Charmin Mega Roll toilet paper, 30-pack",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            709,
+            429,
+            569
+          ],
+          "litres": null,
+          "g": 6810,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 4.678315202617881,
+      "weightRatio": 1.9434931506849316,
+      "sideRatios": [
+        1.8733624454148472,
+        1.7893081761006289,
+        1.3956692913385826
+      ]
+    },
+    {
+      "ask": "a 12 pack of Bounty paper towels",
+      "real": {
+        "mm": [
+          541,
+          411,
+          282
+        ],
+        "g": 3515
+      },
+      "got": [
+        {
+          "name": "12-pack Bounty paper towels",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            429,
+            289,
+            569
+          ],
+          "litres": null,
+          "g": 1259,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 1.1250691235067576,
+      "weightRatio": 0.3581792318634424,
+      "sideRatios": [
+        1.024822695035461,
+        1.0437956204379562,
+        1.0517560073937153
+      ]
+    },
+    {
+      "ask": "a 32 oz pump bottle of Vaseline body lotion",
+      "real": {
+        "mm": [
+          69,
+          92,
+          254
+        ],
+        "g": 1043
+      },
+      "got": [
+        {
+          "name": "Vaseline body lotion, 32 oz pump bottle",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            81,
+            81,
+            216
+          ],
+          "litres": null,
+          "g": 964,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.8789277049253531,
+      "weightRatio": 0.9242569511025887,
+      "sideRatios": [
+        1.173913043478261,
+        0.8804347826086957,
+        0.8503937007874016
+      ]
+    },
+    {
+      "ask": "a 2-pack of Colgate toothpaste, 5.1 oz tubes",
+      "real": {
+        "mm": [
+          198,
+          91,
+          38
+        ],
+        "g": 322
+      },
+      "got": [
+        {
+          "name": "Colgate toothpaste 5.1 oz tube",
+          "qty": 2,
+          "soft": false,
+          "mm": [
+            31,
+            20,
+            140
+          ],
+          "litres": null,
+          "g": 145,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.2535476219686746,
+      "weightRatio": 0.9006211180124224,
+      "sideRatios": null
+    },
+    {
+      "ask": "a 12-pack of Dove bar soap",
+      "real": {
+        "mm": [
+          211,
+          188,
+          64
+        ],
+        "g": 1370
+      },
+      "got": [
+        {
+          "name": "12-pack of Dove bar soap",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            366,
+            182,
+            29
+          ],
+          "litres": null,
+          "g": 1072,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.7609045704346072,
+      "weightRatio": 0.7824817518248175,
+      "sideRatios": [
+        0.453125,
+        0.9680851063829787,
+        1.7345971563981042
+      ]
+    },
+    {
+      "ask": "a 23.6 oz bottle of Pantene shampoo",
+      "real": {
+        "mm": [
+          63,
+          88,
+          238
+        ],
+        "g": 794
+      },
+      "got": [
+        {
+          "name": "Pantene shampoo",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            66,
+            66,
+            239
+          ],
+          "litres": null,
+          "g": 726,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.789015606242497,
+      "weightRatio": 0.9143576826196473,
+      "sideRatios": [
+        1.0476190476190477,
+        0.75,
+        1.004201680672269
+      ]
+    }
+  ]
+}

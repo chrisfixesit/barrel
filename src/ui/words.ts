@@ -1,3 +1,4 @@
+import type { CloseFit } from '../packing/closeFit'
 import type { LeftOut, RigidItem, SoftItem, Verdict, Vessel } from '../packing/types'
 import type { Suggestion } from '../state/compute'
 import { formatLength, formatWeight, fromMm } from '../units'
@@ -23,6 +24,17 @@ export function leftOutLines(rigid: RigidItem[], soft: SoftItem[], leftOut: Left
   return [...groups].map(
     ([id, g]) => `${g.count} × ${names.get(id) ?? 'Item'}: ${g.reason === 'too-big' ? 'too big to go in' : 'no room left'}`,
   )
+}
+
+const CLOSE: Record<CloseFit['kind'], string> = {
+  'just-fits': 'only just fits across. Barrels differ by about an inch, so measure the inside of yours.',
+  'just-misses': 'is within an inch of going in. Some barrels are wider: measure the inside of yours and change the size if it is.',
+}
+
+/** One line per item whose place in a barrel hangs on its last inch of width. */
+export function closeFitLines(rigid: RigidItem[], close: CloseFit[]): string[] {
+  const names = new Map(rigid.map((item) => [item.id, item.name]))
+  return close.map((c) => `${names.get(c.itemId) ?? 'Item'} ${CLOSE[c.kind]}`)
 }
 
 /** A barrel or box described by its inside size. */

@@ -7,7 +7,7 @@ const barrel = vesselById('barrel-55')
 
 describe('pack', () => {
   it('lets soft items fill 70% of an empty barrel', () => {
-    // 218.7 L barrel: 70% is 153 L, so seven 20 L bundles fit and three do not.
+    // 205.1 L barrel: 70% is 143.6 L, so seven 20 L bundles fit and three do not.
     const result = pack(barrel, [], [soft('clothes', 20_000_000, 10)])
     expect(result.softPlaced).toEqual({ clothes: 7 })
     expect(result.leftOut).toEqual([
@@ -19,9 +19,9 @@ describe('pack', () => {
   })
 
   it('gives soft items only the space rigid items leave', () => {
-    // A 200 mm cube takes 8 L, leaving 210.7 L: 70% is 147.5 L, so seven 20 L bundles.
+    // A 200 mm cube takes 8 L, leaving 197.1 L: 70% is 138 L, so six 20 L bundles.
     const result = pack(barrel, [rigid('cube', 200, 200, 200)], [soft('clothes', 20_000_000, 8)])
-    expect(result.softPlaced).toEqual({ clothes: 7 })
+    expect(result.softPlaced).toEqual({ clothes: 6 })
   })
 
   it('calls a load over when it passes a set weight limit, without removing anything', () => {

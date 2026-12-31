@@ -7,6 +7,13 @@ describe('load codec', () => {
     expect(decodeLoad(encodeLoad(EXAMPLE))).toEqual(EXAMPLE)
   })
 
+  it('carries shipper warnings and refuses ones it does not know', () => {
+    const tagged = { ...EXAMPLE, rigid: [{ ...EXAMPLE.rigid[0], check: ['battery'] }] }
+    expect(decodeLoad(JSON.stringify(tagged))).toEqual(tagged)
+    const bad = { ...EXAMPLE, rigid: [{ ...EXAMPLE.rigid[0], check: ['<b>anything</b>'] }] }
+    expect(decodeLoad(JSON.stringify(bad))).toBeNull()
+  })
+
   it('refuses another version', () => {
     expect(decodeLoad(JSON.stringify({ ...EXAMPLE, v: 2 }))).toBeNull()
   })

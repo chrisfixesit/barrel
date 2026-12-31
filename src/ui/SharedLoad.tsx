@@ -7,7 +7,9 @@ import { computeLoad } from '../state/compute'
 import { formatWeight } from '../units'
 import { colourFor, inkFor } from './colours'
 import { ItemList } from './ItemList'
-import { answerText, leftOutLines, sizeText, totalsText } from './words'
+import { checkLines } from '../checks'
+import { closeFits } from '../packing/closeFit'
+import { answerText, closeFitLines, leftOutLines, sizeText, totalsText } from './words'
 
 type ViewProps = { vessel: Vessel; placed: Placement[]; colourOf: (itemId: string) => string }
 type Props = { hash: string; onCopy(doc: LoadDoc): void; View: ComponentType<ViewProps> }
@@ -35,6 +37,8 @@ export function SharedLoad({ hash, onCopy, View }: Props) {
   const packed = result.perVessel[selected]
   const percent = Math.round(packed.fillRatio * 100)
   const left = leftOutLines(doc.rigid, doc.soft, result.leftOut)
+  const ask = checkLines(doc.rigid, doc.soft)
+  const close = closeFitLines(doc.rigid, closeFits(doc.vessels, doc.rigid, result))
   const index = (itemId: string) => doc.rigid.findIndex((item) => item.id === itemId)
 
   return (
@@ -64,6 +68,18 @@ export function SharedLoad({ hash, onCopy, View }: Props) {
             <div className="left-out">
               <h2>Left out</h2>
               <ul>{left.map((line) => <li key={line}>{line}</li>)}</ul>
+            </div>
+          )}
+          {close.length > 0 && (
+            <div className="close-fit">
+              <h2>Measure your barrel</h2>
+              <ul>{close.map((line) => <li key={line}>{line}</li>)}</ul>
+            </div>
+          )}
+          {ask.length > 0 && (
+            <div className="close-fit">
+              <h2>Check with your shipper</h2>
+              <ul>{ask.map((line) => <li key={line}>{line}</li>)}</ul>
             </div>
           )}
         </div>

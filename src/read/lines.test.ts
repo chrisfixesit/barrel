@@ -15,4 +15,9 @@ describe('toLines', () => {
     expect(soft.map((s) => [s.name, s.volume, s.source])).toEqual([['Clothes', 15_000_000, 'guess']])
     expect(new Set([...rigid, ...soft].map((l) => l.id)).size).toBe(3)
   })
+
+  it('keeps what a shipper may ask about', () => {
+    const { rigid } = toLines([{ name: 'Speaker', qty: 1, soft: false, w: 200, d: 80, h: 80, source: 'guess', check: ['battery'] }])
+    expect(rigid[0].check).toEqual(['battery'])
+  })
 })
