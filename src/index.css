@@ -249,6 +249,20 @@ a.button { display: inline-block; text-decoration: none; }
 
 /* Landing page. The question sits straight on the blue, beside a barrel that answers it. */
 .hero { padding-bottom: 1.25rem; }
+/* Madras woven into the blue: broad darker bands crossing, with thin mango and hibiscus threads. Kept faint enough for white type. */
+.hero {
+  --weave: 11rem;
+  --band: rgb(16 27 61 / 0.14);
+  --pale: rgb(255 255 255 / 0.05);
+  --gold: rgb(255 196 46 / 0.32);
+  --pink: rgb(255 92 138 / 0.34);
+  background-color: var(--sea);
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0 6.5rem, var(--gold) 6.5rem calc(6.5rem + 2px), transparent calc(6.5rem + 2px) 7.1rem, var(--pink) 7.1rem calc(7.1rem + 2px), transparent calc(7.1rem + 2px) var(--weave)),
+    repeating-linear-gradient(0deg, transparent 0 6.5rem, var(--gold) 6.5rem calc(6.5rem + 2px), transparent calc(6.5rem + 2px) 7.1rem, var(--pink) 7.1rem calc(7.1rem + 2px), transparent calc(7.1rem + 2px) var(--weave)),
+    repeating-linear-gradient(90deg, var(--band) 0 3rem, transparent 3rem 4.6rem, var(--pale) 4.6rem 5.6rem, transparent 5.6rem var(--weave)),
+    repeating-linear-gradient(0deg, var(--band) 0 3rem, transparent 3rem 4.6rem, var(--pale) 4.6rem 5.6rem, transparent 5.6rem var(--weave));
+}
 .hero-plate { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; padding: 1rem min(1.25rem, 5vw); }
 .pitch { display: grid; gap: 1.1rem; align-content: center; justify-items: start; }
 .pitch h1 { font: 800 min(17vw, 4.5rem)/0.94 var(--font); letter-spacing: -0.025em; text-wrap: balance; }
