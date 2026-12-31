@@ -32,6 +32,15 @@ export function ReadButtons({ onItems, read = readItems }: Props) {
     setText('')
   }
 
+  /** Send what is typed, or ask for some words first. */
+  function send() {
+    if (busy) return
+    if (text.trim()) return void run({ text: text.trim() })
+    setNotes([])
+    setError(EMPTY)
+    textInput.current?.focus()
+  }
+
   return (
     <section className="read" aria-busy={busy}>
       <input
@@ -65,18 +74,20 @@ export function ReadButtons({ onItems, read = readItems }: Props) {
           value={text}
           placeholder="For example: 4 bags of rice 10 lb, a box 18 x 12 x 10 in, clothes for three children"
           onChange={(e) => setText(e.target.value)}
+          // Enter sends the list, as people expect of a box they type into. Shift and Enter starts a new line.
+          enterKeyHint="send"
+          onKeyDown={(e) => {
+            if (e.key !== 'Enter' || e.shiftKey || e.nativeEvent.isComposing) return
+            e.preventDefault()
+            send()
+          }}
         />
       </div>
       <button
         type="button"
         className="button"
         disabled={busy}
-        onClick={() => {
-          if (text.trim()) return void run({ text: text.trim() })
-          setNotes([])
-          setError(EMPTY)
-          textInput.current?.focus()
-        }}
+        onClick={send}
       >
         Add these to my list
       </button>

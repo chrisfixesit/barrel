@@ -66,4 +66,30 @@ describe('ReadButtons', () => {
     expect(screen.getByRole('alert')).toHaveTextContent("We couldn't find any items in that. Try adding them one at a time below.")
     expect(onItems).not.toHaveBeenCalled()
   })
+
+  it('sends the list when Enter is pressed in the box', async () => {
+    const onItems = vi.fn()
+    const read = vi.fn(async () => ({ items: [{ name: 'Rice', qty: 4, soft: false, w: 380, d: 250, h: 90, source: 'guess' as const }], notes: [] }))
+    render(<ReadButtons onItems={onItems} read={read} />)
+    await userEvent.type(screen.getByLabelText("Or type what you're sending"), '4 bags of rice{Enter}')
+    expect(read).toHaveBeenCalledWith({ text: '4 bags of rice' })
+    expect(onItems).toHaveBeenCalledTimes(1)
+  })
+
+  it('starts a new line with Shift and Enter, and sends nothing', async () => {
+    const read = vi.fn()
+    render(<ReadButtons onItems={() => {}} read={read} />)
+    const box = screen.getByLabelText("Or type what you're sending")
+    await userEvent.type(box, 'rice{Shift>}{Enter}{/Shift}oil')
+    expect(read).not.toHaveBeenCalled()
+    expect(box).toHaveValue('rice\noil')
+  })
+
+  it('asks for some words when Enter is pressed with nothing typed', async () => {
+    const read = vi.fn()
+    render(<ReadButtons onItems={() => {}} read={read} />)
+    await userEvent.type(screen.getByLabelText("Or type what you're sending"), '{Enter}')
+    expect(screen.getByRole('alert')).toHaveTextContent("Type what you're sending first.")
+    expect(read).not.toHaveBeenCalled()
+  })
 })
