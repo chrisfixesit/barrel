@@ -11,13 +11,13 @@ export const EXAMPLE: LoadDoc = {
   vessels: [vesselById('barrel-55')],
   rigid: [
     { id: 'ex-tins', name: 'Luncheon meat, case of 12 tins', w: 330, d: 245, h: 86, weight: 4808, qty: 2, source: 'yours' },
-    { id: 'ex-rice', name: 'Rice, 10 lb bag', w: 374, d: 201, h: 91, weight: 4536, qty: 3, source: 'guess' },
     { id: 'ex-oil', name: 'Cooking oil, 1 gallon', w: 147, d: 145, h: 311, weight: 3556, qty: 1, keepUpright: true, source: 'guess' },
     { id: 'ex-shoes', name: 'Sneakers, boxed', w: 356, d: 240, h: 121, weight: 748, qty: 2, source: 'order' },
     { id: 'ex-cereal', name: 'Cereal, family size box', w: 195, d: 74, h: 333, weight: 644, qty: 3, source: 'yours' },
     { id: 'ex-milk', name: 'Powdered milk, large tin', w: 160, d: 157, h: 204, weight: 1873, qty: 2, source: 'yours' },
   ],
   soft: [
+    { id: 'ex-rice', name: 'Rice, 10 lb bag', volume: 374 * 201 * 91, weight: 4536, qty: 3, source: 'guess', bag: true },
     { id: 'ex-clothes', name: 'Clothes for one child', volume: 15_000_000, weight: 3000, qty: 2, source: 'guess' },
     { id: 'ex-towels', name: 'Bath towels, set of four', volume: 11_300_000, weight: 2256, qty: 1, source: 'guess' },
   ],

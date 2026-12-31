@@ -75,4 +75,11 @@ describe('validateItems', () => {
     expect(validateItems([{ ...rice, check: [] }]).items[0]).toEqual(rice)
     expect(validateItems([{ ...rice, check: 'battery' }]).items[0]).toEqual(rice)
   })
+
+  it('keeps the bag mark on a soft item only', () => {
+    const bag = { name: 'Rice, 10 lb bag', qty: 2, soft: true, volume: 6_840_000, source: 'guess', bag: true }
+    expect(validateItems([bag]).items[0]).toEqual(bag)
+    expect(validateItems([{ ...rice, bag: true }]).items[0]).toEqual(rice)
+    expect(validateItems([{ ...bag, bag: 'yes' }]).items[0].bag).toBeUndefined()
+  })
 })

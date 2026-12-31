@@ -7,14 +7,16 @@
  */
 export type Preset =
   | { id: string; name: string; kind: 'rigid'; w: number; d: number; h: number; weight: number; keepUpright?: boolean }
-  | { id: string; name: string; kind: 'soft'; volume: number; weight: number }
+  | { id: string; name: string; kind: 'soft'; volume: number; weight: number; bag?: boolean }
 
 export const PRESETS: Preset[] = [
   { id: 'luncheon-case', name: 'Luncheon meat, case of 12 tins', kind: 'rigid', w: 330, d: 245, h: 86, weight: 4808 },
   { id: 'corned-beef', name: 'Corned beef, 12 oz tin', kind: 'rigid', w: 81, d: 64, h: 91, weight: 399 },
   { id: 'evaporated-milk', name: 'Evaporated milk, 12 oz can', kind: 'rigid', w: 75, d: 75, h: 99, weight: 417 },
-  { id: 'rice-10lb', name: 'Rice, 10 lb bag', kind: 'rigid', w: 374, d: 201, h: 91, weight: 4536 },
-  { id: 'flour-5lb', name: 'Flour, 5 lb bag', kind: 'rigid', w: 219, d: 157, h: 127, weight: 2322 },
+  // Bags squash but do not pour: they fill gaps a bag could stand in. Volume is the listed 374 x 201 x 91 and 219 x 157 x 127 mm.
+  { id: 'rice-10lb', name: 'Rice, 10 lb bag', kind: 'soft', volume: 374 * 201 * 91, weight: 4536, bag: true },
+  { id: 'flour-5lb', name: 'Flour, 5 lb bag', kind: 'soft', volume: 219 * 157 * 127, weight: 2322, bag: true },
+  // A 4 lb bag of sugar is a stiff paper brick, so it stays a box.
   { id: 'sugar-4lb', name: 'Sugar, 4 lb bag', kind: 'rigid', w: 102, d: 102, h: 190, weight: 1828 },
   { id: 'oil-gallon', name: 'Cooking oil, 1 gallon', kind: 'rigid', w: 147, d: 145, h: 311, weight: 3556, keepUpright: true },
   { id: 'cereal', name: 'Cereal, family size box', kind: 'rigid', w: 195, d: 74, h: 333, weight: 644 },

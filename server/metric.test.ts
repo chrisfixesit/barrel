@@ -141,4 +141,10 @@ describe('toMetric', () => {
   it('takes a soft size as given, whatever else comes with it', () => {
     expect(toMetric({ name: 'T-shirts, 5 pack', soft: true, litres: 5, pieces: 5, weight: 500, weightUnit: 'g' })).toEqual({ name: 'T-shirts, 5 pack', soft: true, volume: 5_000_000, weight: 500 })
   })
+
+  it('works out the space a bag takes from its three sides', () => {
+    const bag = toMetric({ name: 'Rice, 10 lb bag', qty: 1, soft: true, bag: true, w: 15, d: 8, h: 3.5, unit: 'in', weight: 10, weightUnit: 'lb', source: 'guess' }) as Record<string, number>
+    expect(bag.volume).toBe(Math.round(381 * 203.2 * 88.9))
+    expect(bag.weight).toBe(4536)
+  })
 })

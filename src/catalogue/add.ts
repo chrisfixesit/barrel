@@ -15,7 +15,7 @@ export function withPreset(rigid: RigidItem[], soft: SoftItem[], preset: Preset,
   if (preset.kind === 'soft') {
     const at = soft.findIndex((line) => line.name === preset.name && line.volume === preset.volume)
     if (at >= 0) return { rigid, soft: soft.map((line, i) => (i === at ? more(line) : line)) }
-    return { rigid, soft: [...soft, { ...base, volume: preset.volume }] }
+    return { rigid, soft: [...soft, { ...base, volume: preset.volume, ...(preset.bag ? { bag: true } : {}) }] }
   }
 
   const at = rigid.findIndex((line) => line.name === preset.name && line.w === preset.w && line.d === preset.d && line.h === preset.h)

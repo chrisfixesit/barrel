@@ -124,3 +124,39 @@ describe('placeRigid in a box', () => {
     })
   })
 })
+
+describe('placeRigid on awkward mixes', () => {
+  const barrel55 = vesselById('barrel-55')
+  const count = (placed: { itemId: string }[], id: string) => placed.filter((p) => p.itemId === id).length
+  const rice = (qty: number) => rigid('rice', 374, 201, 91, qty)
+  const oil = (qty: number) => rigid('oil', 147, 145, 311, qty)
+
+  it('finds room for tall boxes that largest-first leaves out', () => {
+    // Twelve cereal boxes, eight milk tins and four detergent jugs.
+    const items = [rigid('cereal', 195, 74, 333, 12), rigid('milk', 160, 157, 204, 8), rigid('det', 155, 206, 308, 4)]
+    const plain = placeRigid(barrel55, items, { tries: 1 })
+    const tried = placeRigid(barrel55, items)
+    expect(plain.placed).toHaveLength(13)
+    expect(tried.placed).toHaveLength(16)
+    expect(count(tried.placed, 'cereal')).toBe(12)
+  })
+
+  it('never does worse than packing largest first', () => {
+    for (const items of [[rice(10), oil(18)], [rice(20)], [oil(30)], [rigid('a', 300, 300, 300, 4), rigid('b', 100, 100, 100, 40)]]) {
+      const tried = placeRigid(barrel55, items)
+      const plain = placeRigid(barrel55, items, { tries: 1 })
+      expect(tried.leftOut.length).toBeLessThanOrEqual(plain.leftOut.length)
+    }
+  })
+
+  it('keeps everything it places inside the barrel and apart', () => {
+    const { placed } = placeRigid(barrel55, [rice(10), oil(18)])
+    for (const p of placed) expect(insideVessel(p, barrel55)).toBe(true)
+    for (let a = 0; a < placed.length; a++)
+      for (let b = a + 1; b < placed.length; b++) expect(boxesOverlap(placed[a], placed[b])).toBe(false)
+  })
+
+  it('gives the same answer every time', () => {
+    expect(placeRigid(barrel55, [rice(10), oil(18)])).toEqual(placeRigid(barrel55, [rice(10), oil(18)]))
+  })
+})

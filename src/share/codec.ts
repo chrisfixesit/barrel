@@ -34,7 +34,8 @@ function softOk(v: unknown): boolean {
   return (
     record(v) && text(v.id) && text(v.name) &&
     typeof v.volume === 'number' && Number.isFinite(v.volume) && v.volume > 0 &&
-    amount(v.weight) && count(v.qty) && source(v.source) && checks(v.check)
+    amount(v.weight) && count(v.qty) && source(v.source) && checks(v.check) &&
+    (v.bag === undefined || typeof v.bag === 'boolean')
   )
 }
 
