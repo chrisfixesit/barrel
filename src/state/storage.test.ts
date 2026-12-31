@@ -66,6 +66,11 @@ describe('addVessel', () => {
     expect(next.vessels.at(-1)?.name).toBe('EH container')
   })
 
+  it('settles the choice of what to pack into, since adding one accepts those already there', () => {
+    expect(EMPTY.choosing).toBe(true)
+    expect(addVessel(EMPTY, vesselById('box-eh')).choosing).toBeUndefined()
+  })
+
   it('does nothing once there are four', () => {
     const v = vesselById('barrel-55')
     const full: LoadDoc = { ...EXAMPLE, vessels: [1, 2, 3, 4].map((n) => ({ ...v, id: `b${n}` })) }

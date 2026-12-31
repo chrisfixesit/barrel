@@ -41,11 +41,11 @@ export function saveLoad(storage: Storage, doc: LoadDoc): void {
   }
 }
 
-/** Add a barrel or box to the end of the load. Does nothing once there are four. */
+/** Add a barrel or box to the end of the load, which also settles the choice of what to pack into. Does nothing once there are four. */
 export function addVessel(doc: LoadDoc, vessel: Vessel): LoadDoc {
   if (doc.vessels.length >= MAX_VESSELS) return doc
   const taken = new Set(doc.vessels.map((v) => v.id))
   let id = vessel.id
   for (let n = 2; taken.has(id); n++) id = `${vessel.id}-${n}`
-  return { ...doc, vessels: [...doc.vessels, { ...vessel, id }] }
+  return { ...doc, choosing: undefined, vessels: [...doc.vessels, { ...vessel, id }] }
 }
