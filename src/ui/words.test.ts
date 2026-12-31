@@ -43,6 +43,7 @@ describe('the answer in words', () => {
     expect(heavyText(barrel, 108_862, 'imperial')).toBe('About 240 lb. Shippers rarely publish a limit for a barrel, but around 250 lb is common. Ask yours, and set the limit above if they give one.')
     expect(heavyText({ ...barrel, maxWeight: 150_000 }, 140_000, 'imperial')).toBeNull()
     expect(heavyText(vesselById('box-e'), 140_000, 'imperial')).toBeNull()
+    expect(heavyText(barrel, 108_862, 'imperial', false)).toBe('About 240 lb. Shippers rarely publish a limit for a barrel, but around 250 lb is common. Ask yours.')
   })
 
   it('says what would hold the rest', () => {

@@ -38,7 +38,7 @@ export function SharedLoad({ hash, onCopy, View }: Props) {
   const percent = Math.round(packed.fillRatio * 100)
   const left = leftOutLines(doc.rigid, doc.soft, result.leftOut)
   const ask = checkLines(doc.rigid, doc.soft)
-  const heavy = heavyText(vessel, packed.weight, doc.units)
+  const heavy = heavyText(vessel, packed.weight, doc.units, false)
   const close = closeFitLines(doc.rigid, closeFits(doc.vessels, doc.rigid, result))
   const index = (itemId: string) => doc.rigid.findIndex((item) => item.id === itemId)
 

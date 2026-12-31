@@ -1,11 +1,13 @@
 import { Suspense, lazy, useState } from 'react'
 import { useLoad } from '../state/useLoad'
-import { toLines } from '../read/lines'
+import { newId, toLines } from '../read/lines'
+import { withPreset } from '../catalogue/add'
 import type { LoadDoc } from '../packing/types'
 import { Answer } from './Answer'
 import { ItemForm } from './ItemForm'
 import { ItemList } from './ItemList'
 import { colourFor, inkFor } from './colours'
+import { QuickAdd } from './QuickAdd'
 import { ReadButtons } from './ReadButtons'
 import { ShareBar } from './ShareBar'
 import { VesselPicker } from './VesselPicker'
@@ -67,6 +69,7 @@ export function Home() {
               update({ rigid: [...doc.rigid, ...lines.rigid], soft: [...doc.soft, ...lines.soft] })
             }}
           />
+          <QuickAdd onPick={(preset) => update(withPreset(doc.rigid, doc.soft, preset, newId()))} />
           <div className="by-hand">
             <button type="button" className="button button-link" aria-expanded={typing} onClick={() => setTyping(!typing)}>
               {typing ? 'Close' : 'Add one item with its exact size'}
