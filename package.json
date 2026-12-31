@@ -42,6 +42,6 @@
     "vite": "^8.4.5",
     "vitest": "^5.1.2"
   },
-  "description": "Barrel: will it all fit? Pack a shipping barrel or box in 3D.",
+  "description": "Will it fit? Pack a shipping barrel or box in 3D.",
   "license": "MIT"
 }

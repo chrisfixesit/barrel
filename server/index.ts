@@ -5,5 +5,5 @@ import { handleRequest } from './http.ts'
 const port = Number(process.env.PORT ?? 8787)
 const host = process.env.HOST ?? '127.0.0.1'
 createServer((request, response) => void handleRequest(request, response)).listen(port, host, () => {
-  console.log(`Barrel reader listening on http://${host}:${port}`)
+  console.log(`Will it fit? reader listening on http://${host}:${port}`)
 })

@@ -18,7 +18,7 @@
     "/l": { "to": "/index.html" }
   },
   // The backend holds one table: the day's read counts, reached only by the app's server.
-  // Barrel has no accounts, so sign-up and sign-in are switched off.
+  // The app has no accounts, so sign-up and sign-in are switched off.
   "backend": {
     "auth": {
       "appName": "Barrel",

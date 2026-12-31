@@ -1,6 +1,6 @@
-# Barrel
+# Will it fit?
 
-**Will it all fit?** Barrel packs what you're sending home into a shipping
+**Will it fit?** packs what you're sending home into a shipping
 barrel or box in 3D, on your phone, and tells you plainly whether it fits.
 
 **Try it:** https://will-it-fit.amplify.app
@@ -13,7 +13,7 @@ Daily life enhancement category.
 Sending a barrel home is a ritual in Caribbean families abroad. You shop for
 weeks, then find out on packing day whether it all goes in. If it doesn't,
 something stays behind or you pay for a second barrel you didn't plan for.
-Barrel answers the question before you buy.
+Will it fit? answers that before you buy.
 
 ## What it does
 
