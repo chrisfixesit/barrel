@@ -7,8 +7,6 @@ import barrel720 from '../assets/photos/barrel-720.webp'
 import barrel1280 from '../assets/photos/barrel-1280.webp'
 import bigBox480 from '../assets/photos/big-box-480.webp'
 import bigBox800 from '../assets/photos/big-box-800.webp'
-import lifting720 from '../assets/photos/lifting-box-720.webp'
-import lifting1280 from '../assets/photos/lifting-box-1280.webp'
 import taping480 from '../assets/photos/taping-480.webp'
 import taping800 from '../assets/photos/taping-800.webp'
 import { EXAMPLE } from '../state/example'
@@ -192,14 +190,6 @@ export function Landing() {
           </div>
         </dl>
       </section>
-
-      <div className="scene">
-        <Photo
-          shape="wide" small={lifting720} large={lifting1280} widths={[720, 1280]} width={1280} height={853}
-          sizes="(min-width: 68rem) 65.5rem, 100vw"
-          alt="Two people tilting a large cardboard box between them, in a room full of packed boxes and suitcases."
-        />
-      </div>
 
       <section className="last sea">
         <div className="last-plate">

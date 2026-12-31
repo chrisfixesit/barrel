@@ -5,7 +5,6 @@ These files are not covered by the repo's MIT licence. Each belongs to its photo
 | Files | What it shows | Source | Licence |
 |---|---|---|---|
 | `barrel-*.webp` | A woman packing a blue shipping barrel in a freight warehouse | [Pexels](https://www.pexels.com), downloaded by Christopher Corbin, 31 Dec 2026. Photo page not recorded. | [Pexels licence](https://www.pexels.com/license/) |
-| `lifting-box-*.webp` | Two people tilting a large cardboard box | [Pexels](https://www.pexels.com), downloaded by Christopher Corbin, 31 Dec 2026. Photo page not recorded. | [Pexels licence](https://www.pexels.com/license/) |
 | `big-box-*.webp` | A woman with her arms around a tall cardboard box | [Pexels](https://www.pexels.com), downloaded by Christopher Corbin, 31 Dec 2026. Photo page not recorded. | [Pexels licence](https://www.pexels.com/license/) |
 | `taping-*.webp` | Hands taping a cardboard box shut | [Pexels](https://www.pexels.com), downloaded by Christopher Corbin, 31 Dec 2026. Photo page not recorded. | [Pexels licence](https://www.pexels.com/license/) |
 | `boxes-*.webp` | A room of cardboard boxes, behind the closing band | [Pexels](https://www.pexels.com), downloaded by Christopher Corbin, 31 Dec 2026. Photo page not recorded. | [Pexels licence](https://www.pexels.com/license/) |

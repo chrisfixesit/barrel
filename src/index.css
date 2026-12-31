@@ -279,7 +279,6 @@ a.button-big { display: inline-grid; place-items: center; padding-inline: 1.75re
 .photo-tall { aspect-ratio: 4 / 5; object-position: 50% 45%; }
 .scene { max-width: 68rem; margin: 0 auto; padding: 1.25rem 1.25rem 0; }
 .band + .scene { padding-top: 4rem; }
-.scene + .last { margin-top: 1.25rem; }
 .scene .photo { aspect-ratio: 3 / 2; }
 .last { background-image: linear-gradient(rgb(29 63 187 / 0.88), rgb(29 63 187 / 0.88)), url('./assets/photos/boxes-720.webp'); background-size: cover; background-position: center; }
 .last-plate { display: grid; gap: 1.25rem; justify-items: start; max-width: 65.5rem; margin: 0 auto; }
@@ -311,7 +310,6 @@ main:has(.last) + .foot { margin-top: 0; padding-top: 1.75rem; }
   .last { margin-top: 6rem; padding-block: 5rem; background-image: linear-gradient(rgb(29 63 187 / 0.88), rgb(29 63 187 / 0.88)), url('./assets/photos/boxes-1280.webp'); }
   .scene { padding-top: 2rem; }
   .band + .scene { padding-top: 6rem; }
-  .scene + .last { margin-top: 2rem; }
   .scene .photo { aspect-ratio: 21 / 9; object-position: 50% 40%; }
   .last-plate { display: flex; align-items: center; justify-content: space-between; }
 }
