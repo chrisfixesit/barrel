@@ -21,9 +21,14 @@ export function useLoad(initial?: LoadDoc) {
   const worker = useRef<Worker | null>(null)
   const latest = useRef(0)
   const persist = initial === undefined
+  // Opening the page stores nothing: a list is kept once it has been changed, so an
+  // untouched example is never frozen on the phone while the app's example moves on.
+  const loaded = useRef(doc)
+  const changed = useRef(false)
 
   useEffect(() => {
-    if (persist) saveLoad(phoneStorage, doc)
+    if (doc !== loaded.current) changed.current = true
+    if (persist && changed.current) saveLoad(phoneStorage, doc)
     const id = ++latest.current
     setBusy(true)
     worker.current?.terminate()
