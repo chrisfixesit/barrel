@@ -9,6 +9,7 @@ const BY_NAME: Record<Check, RegExp> = {
   battery: /\b(i?phones?|cell ?phones?|laptops?|macbook|chromebook|tablets?|ipad|kindle|smart ?watch(es)?|earbuds|airpods|headphones|bluetooth speakers?|nintendo switch|steam deck|drones?|cordless)\b/i,
   aerosol: /aerosol|spray (can|paint)|hair ?spray|spray deodorant|air freshener|(bug|insect|fly) spray|spray sunscreen/i,
   flammable: /perfume|cologne|eau de|nail polish|hand saniti[sz]er|lighter fluid|rubbing alcohol/i,
+  perishable: /\b(frozen|chilled|refrigerated)\b|\b(fresh|raw) (meat|fish|chicken|fruit|vegetables|produce|milk|bread)|\b(eggs|yogurt|yoghurt|ice cream)\b/i,
   bleach: /\bbleach\b/i,
   glass: /\b(tv|television|monitor|glass|glassware|mirror)\b/i,
 }
@@ -23,9 +24,13 @@ const WORDS: Record<Check, string> = {
   battery: 'a lithium battery inside. Tell your shipper. Most take these, and some charge a fee.',
   aerosol: 'a spray can. Most shippers refuse aerosols.',
   flammable: 'a liquid that burns easily. Many shippers refuse it.',
+  perishable: 'food that spoils. A barrel spends weeks at sea with no cooling, and shippers refuse perishables.',
   bleach: 'bleach. Some shippers take it and some refuse it as corrosive.',
   glass: 'glass or a screen. Shippers warn against glass in a barrel, so pack it well and ask what is covered.',
 }
+
+/** Usually refused outright. The rest are taken by most shippers once they know. */
+const FIRM: readonly Check[] = ['loose-battery', 'big-battery', 'aerosol', 'flammable', 'perishable']
 
 /** The reader's tags plus what the name says. Only the strongest battery warning is kept. */
 export function checksFor(item: { name: string; check?: readonly string[] }): Check[] {
@@ -37,10 +42,19 @@ export function checksFor(item: { name: string; check?: readonly string[] }): Ch
   return found.filter((check) => !check.endsWith('battery') || check === strongest)
 }
 
-/** One line per kind of warning, naming every item it applies to. */
-export function checkLines(rigid: RigidItem[], soft: SoftItem[]): string[] {
+/** 'firm' when a shipper is likely to refuse the item, 'ask' when it only needs mentioning, null otherwise. */
+export function checkTier(item: { name: string; check?: readonly string[] }): 'firm' | 'ask' | null {
+  const found = checksFor(item)
+  if (found.length === 0) return null
+  return found.some((check) => FIRM.includes(check)) ? 'firm' : 'ask'
+}
+
+/** One line per kind of warning, naming every item it applies to, the likely refusals apart from the rest. */
+export function checkLines(rigid: RigidItem[], soft: SoftItem[]): { firm: string[]; ask: string[] } {
   const names = new Map<Check, string[]>()
   for (const item of [...rigid, ...soft])
     for (const check of checksFor(item)) names.set(check, [...(names.get(check) ?? []), item.name])
-  return CHECKS.filter((check) => names.has(check)).map((check) => `${names.get(check)!.join(', ')}: ${WORDS[check]}`)
+  const lines = (wanted: (check: Check) => boolean) =>
+    CHECKS.filter((check) => names.has(check) && wanted(check)).map((check) => `${names.get(check)!.join(', ')}: ${WORDS[check]}`)
+  return { firm: lines((check) => FIRM.includes(check)), ask: lines((check) => !FIRM.includes(check)) }
 }

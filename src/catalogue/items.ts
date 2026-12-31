@@ -1,22 +1,33 @@
 /**
- * Everyday presets with typical sizes (millimetres, grams, cubic
- * millimetres). All invented and all editable once added.
+ * Everyday things with researched sizes (millimetres, grams, cubic
+ * millimetres). Rigid sizes and weights are retailer or maker listings named
+ * in docs/research; "estimate" marks the ones worked out from a range.
+ * Soft goods have no published pack size anywhere, so they use a garment's
+ * typical weight at 0.20 kg a litre, the density of a hand-packed suitcase.
  */
 export type Preset =
   | { id: string; name: string; kind: 'rigid'; w: number; d: number; h: number; weight: number; keepUpright?: boolean }
   | { id: string; name: string; kind: 'soft'; volume: number; weight: number }
 
 export const PRESETS: Preset[] = [
-  { id: 'tins-case', name: 'Case of tinned food (24)', kind: 'rigid', w: 400, d: 270, h: 120, weight: 9500 },
-  { id: 'rice-10lb', name: 'Rice, 10 lb bag', kind: 'rigid', w: 380, d: 250, h: 90, weight: 4536 },
-  { id: 'oil-gallon', name: 'Cooking oil, 1 gallon', kind: 'rigid', w: 150, d: 150, h: 300, weight: 3600, keepUpright: true },
-  { id: 'cereal', name: 'Cereal box', kind: 'rigid', w: 200, d: 70, h: 300, weight: 500 },
-  { id: 'shoes', name: 'Shoe box', kind: 'rigid', w: 330, d: 200, h: 120, weight: 1200 },
-  { id: 'toiletries', name: 'Toiletries bundle', kind: 'rigid', w: 250, d: 200, h: 150, weight: 2000 },
-  { id: 'detergent', name: 'Laundry detergent, large', kind: 'rigid', w: 280, d: 140, h: 320, weight: 4700, keepUpright: true },
-  { id: 'milk-tin', name: 'Powdered milk tin', kind: 'rigid', w: 130, d: 130, h: 160, weight: 1100 },
-  { id: 'appliance', name: 'Small appliance in its box', kind: 'rigid', w: 250, d: 250, h: 400, weight: 3500 },
-  { id: 'clothes-child', name: 'Clothes for one child', kind: 'soft', volume: 15_000_000, weight: 3000 },
-  { id: 'towels', name: 'Towels, set of four', kind: 'soft', volume: 12_000_000, weight: 2400 },
-  { id: 'sheets', name: 'Bed sheet set', kind: 'soft', volume: 6_000_000, weight: 1500 },
+  { id: 'luncheon-case', name: 'Luncheon meat, case of 12 tins', kind: 'rigid', w: 330, d: 245, h: 86, weight: 4808 },
+  { id: 'corned-beef', name: 'Corned beef, 12 oz tin', kind: 'rigid', w: 81, d: 64, h: 91, weight: 399 },
+  { id: 'evaporated-milk', name: 'Evaporated milk, 12 oz can', kind: 'rigid', w: 75, d: 75, h: 99, weight: 417 },
+  { id: 'rice-10lb', name: 'Rice, 10 lb bag', kind: 'rigid', w: 374, d: 201, h: 91, weight: 4536 },
+  { id: 'flour-5lb', name: 'Flour, 5 lb bag', kind: 'rigid', w: 219, d: 157, h: 127, weight: 2322 },
+  { id: 'sugar-4lb', name: 'Sugar, 4 lb bag', kind: 'rigid', w: 102, d: 102, h: 190, weight: 1828 },
+  { id: 'oil-gallon', name: 'Cooking oil, 1 gallon', kind: 'rigid', w: 147, d: 145, h: 311, weight: 3556, keepUpright: true },
+  { id: 'cereal', name: 'Cereal, family size box', kind: 'rigid', w: 195, d: 74, h: 333, weight: 644 },
+  { id: 'milk-tin', name: 'Powdered milk, large tin', kind: 'rigid', w: 160, d: 157, h: 204, weight: 1873 },
+  { id: 'detergent', name: 'Laundry detergent, 92 fl oz jug', kind: 'rigid', w: 155, d: 206, h: 308, weight: 3304, keepUpright: true },
+  { id: 'soap-3', name: 'Bar soap, pack of 3', kind: 'rigid', w: 102, d: 64, h: 112, weight: 318 },
+  { id: 'shoes', name: 'Sneakers, boxed', kind: 'rigid', w: 356, d: 240, h: 121, weight: 748 },
+  // Largest carton of five 4 to 6 qt models; weight is the middle of their range (estimate).
+  { id: 'air-fryer', name: 'Air fryer, 4 to 6 qt, boxed', kind: 'rigid', w: 332, d: 364, h: 411, weight: 6300 },
+  { id: 'tv-32', name: '32 inch TV, boxed', kind: 'rigid', w: 800, d: 518, h: 122, weight: 5220 },
+  { id: 'tshirts-5', name: 'T-shirts, 5', kind: 'soft', volume: 3_550_000, weight: 710 },
+  { id: 'jeans-2', name: 'Jeans, 2 pairs', kind: 'soft', volume: 6_800_000, weight: 1360 },
+  { id: 'towels', name: 'Bath towels, set of four', kind: 'soft', volume: 11_300_000, weight: 2256 },
+  // No published weight for a sheet set was found (estimate).
+  { id: 'sheets', name: 'Bed sheet set', kind: 'soft', volume: 8_000_000, weight: 1600 },
 ]

@@ -87,4 +87,40 @@ describe('placeRigid in a box', () => {
     expect(placed).toHaveLength(1)
     expect(placed[0].h).toBe(100)
   })
+
+  describe('something only the middle of a barrel can take', () => {
+    const barrel55 = vesselById('barrel-55')
+
+    it('stands a boxed 32 inch TV in the middle, where the tape measure says it fits', () => {
+      // 518 x 122 mm on the floor spans 532 mm corner to corner; the barrel is 546 across.
+      const { placed, leftOut } = placeRigid(barrel55, [rigid('tv', 800, 518, 122)])
+      expect(leftOut).toEqual([])
+      expect(placed).toHaveLength(1)
+      const p = placed[0]
+      expect(p.h).toBe(800)
+      expect(Math.hypot(p.x, p.y)).toBeLessThanOrEqual(273)
+      expect(Math.hypot(p.x + p.w, p.y + p.d)).toBeLessThanOrEqual(273)
+    })
+
+    it('stacks a second one on the first when there is height for it', () => {
+      const { placed, leftOut } = placeRigid(barrel55, [rigid('cube', 381, 381, 381, 3)])
+      expect(placed.map((p) => p.z)).toEqual([0, 381])
+      expect(leftOut).toEqual([{ itemId: 'cube', unit: 2, reason: 'no-space' }])
+    })
+
+    it('still refuses what is wider than the barrel', () => {
+      expect(placeRigid(barrel55, [rigid('cube', 395, 395, 395)]).leftOut).toEqual([{ itemId: 'cube', unit: 0, reason: 'too-big' }])
+    })
+
+    it('packs smaller things around and on top of it', () => {
+      const { placed, leftOut } = placeRigid(barrel55, [rigid('cube', 381, 381, 381), rigid('tin', 80, 80, 100, 6)])
+      expect(leftOut).toEqual([])
+      expect(placed).toHaveLength(7)
+      const cube = placed.find((p) => p.itemId === 'cube')!
+      for (const tin of placed.filter((p) => p.itemId === 'tin')) {
+        const apart = tin.x >= cube.x + cube.w || tin.x + tin.w <= cube.x || tin.y >= cube.y + cube.d || tin.y + tin.d <= cube.y || tin.z >= cube.z + cube.h
+        expect(apart).toBe(true)
+      }
+    })
+  })
 })

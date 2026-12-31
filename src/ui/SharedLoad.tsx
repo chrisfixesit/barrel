@@ -9,7 +9,7 @@ import { colourFor, inkFor } from './colours'
 import { ItemList } from './ItemList'
 import { checkLines } from '../checks'
 import { closeFits } from '../packing/closeFit'
-import { answerText, closeFitLines, leftOutLines, sizeText, totalsText } from './words'
+import { answerText, closeFitLines, heavyText, leftOutLines, sizeText, totalsText } from './words'
 
 type ViewProps = { vessel: Vessel; placed: Placement[]; colourOf: (itemId: string) => string }
 type Props = { hash: string; onCopy(doc: LoadDoc): void; View: ComponentType<ViewProps> }
@@ -38,6 +38,7 @@ export function SharedLoad({ hash, onCopy, View }: Props) {
   const percent = Math.round(packed.fillRatio * 100)
   const left = leftOutLines(doc.rigid, doc.soft, result.leftOut)
   const ask = checkLines(doc.rigid, doc.soft)
+  const heavy = heavyText(vessel, packed.weight, doc.units)
   const close = closeFitLines(doc.rigid, closeFits(doc.vessels, doc.rigid, result))
   const index = (itemId: string) => doc.rigid.findIndex((item) => item.id === itemId)
 
@@ -76,10 +77,22 @@ export function SharedLoad({ hash, onCopy, View }: Props) {
               <ul>{close.map((line) => <li key={line}>{line}</li>)}</ul>
             </div>
           )}
-          {ask.length > 0 && (
+          {heavy && (
+            <div className="close-fit">
+              <h2>Getting heavy</h2>
+              <p>{heavy}</p>
+            </div>
+          )}
+          {ask.firm.length > 0 && (
+            <div className="close-fit">
+              <h2>Likely to be refused</h2>
+              <ul>{ask.firm.map((line) => <li key={line}>{line}</li>)}</ul>
+            </div>
+          )}
+          {ask.ask.length > 0 && (
             <div className="close-fit">
               <h2>Check with your shipper</h2>
-              <ul>{ask.map((line) => <li key={line}>{line}</li>)}</ul>
+              <ul>{ask.ask.map((line) => <li key={line}>{line}</li>)}</ul>
             </div>
           )}
         </div>

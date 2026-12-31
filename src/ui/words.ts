@@ -27,14 +27,25 @@ export function leftOutLines(rigid: RigidItem[], soft: SoftItem[], leftOut: Left
 }
 
 const CLOSE: Record<CloseFit['kind'], string> = {
-  'just-fits': 'only just fits across. Barrels differ by about an inch, so measure the inside of yours.',
-  'just-misses': 'is within an inch of going in. Some barrels are wider: measure the inside of yours and change the size if it is.',
+  'just-fits': 'only just fits across. Barrels differ by about an inch, and the rim can be narrower than the body, so measure the opening of yours.',
+  'just-misses': 'is within an inch of going in. Some barrels are wider: measure the opening of yours and change the size if it is.',
 }
 
 /** One line per item whose place in a barrel hangs on its last inch of width. */
 export function closeFitLines(rigid: RigidItem[], close: CloseFit[]): string[] {
   const names = new Map(rigid.map((item) => [item.id, item.name]))
   return close.map((c) => `${names.get(c.itemId) ?? 'Item'} ${CLOSE[c.kind]}`)
+}
+
+/** About 225 lb: close enough to the common 250 lb handling figure to be worth a call. */
+const HEAVY_BARREL_GRAMS = 102_000
+
+/** A nudge when a barrel with no limit set is getting heavy. Shippers rarely publish a figure. */
+export function heavyText(vessel: Vessel, weight: number, units: UnitSystem): string | null {
+  if (vessel.shape !== 'barrel' || vessel.maxWeight !== undefined || weight < HEAVY_BARREL_GRAMS) return null
+  const about = units === 'imperial' ? `${Math.round(weight / 453.59237)} lb` : `${Math.round(weight / 1000)} kg`
+  const common = units === 'imperial' ? '250 lb' : '115 kg'
+  return `About ${about}. Shippers rarely publish a limit for a barrel, but around ${common} is common. Ask yours, and set the limit above if they give one.`
 }
 
 /** A barrel or box described by its inside size. */

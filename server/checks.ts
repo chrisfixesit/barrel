@@ -2,7 +2,7 @@
  * Things a shipper may refuse, charge extra for, or want declared.
  * A fixed list: the reader may tag an item with these and nothing else.
  */
-export const CHECKS = ['loose-battery', 'big-battery', 'battery', 'aerosol', 'flammable', 'bleach', 'glass'] as const
+export const CHECKS = ['loose-battery', 'big-battery', 'battery', 'aerosol', 'flammable', 'perishable', 'bleach', 'glass'] as const
 
 export type Check = (typeof CHECKS)[number]
 

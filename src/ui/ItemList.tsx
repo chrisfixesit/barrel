@@ -1,3 +1,4 @@
+import { checkTier } from '../checks'
 import { useState } from 'react'
 import type { RigidItem, SoftItem, Source } from '../packing/types'
 import { formatVolume, fromMm } from '../units'
@@ -15,6 +16,7 @@ type Props = {
   onChange?(next: { rigid: RigidItem[]; soft: SoftItem[] }): void
 }
 
+const CHECK_WORDS = { firm: 'may be refused', ask: 'ask your shipper' }
 const SOURCE_WORDS: Record<Source, string> = { order: 'from your order', guess: 'guess', yours: 'yours' }
 // On a list someone else shared, "your" would mean the wrong person.
 const SHARED_WORDS: Record<Source, string> = { order: 'from an order', guess: 'guess', yours: 'measured' }
@@ -57,6 +59,7 @@ export function ItemList({ rigid, soft, units, colourOf, inkOf, onChange }: Prop
           </span>
           <div className="line-main">
             <p className="line-name">{item.name}</p>
+            {checkTier(item) && <p className="line-check">{CHECK_WORDS[checkTier(item)!]}</p>}
             <p className="line-size">
               {sizeOf(item, units)}
               {item.weight > 0 && `, ${units === 'imperial' ? `${Math.round((item.weight / 453.59237) * 10) / 10} lb` : `${Math.round(item.weight / 100) / 10} kg`} each`}

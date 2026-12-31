@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { answerText, closeFitLines, leftOutLines, sizeText, suggestionText, totalsText } from './words'
+import { answerText, closeFitLines, heavyText, leftOutLines, sizeText, suggestionText, totalsText } from './words'
 import { vesselById } from '../catalogue/vessels'
 import { rigid, soft } from '../packing/testkit'
 
@@ -32,9 +32,17 @@ describe('the answer in words', () => {
   it('asks for a tape measure when the barrel width decides it', () => {
     const items = [rigid('a', 1, 1, 1, 1, { name: 'Air fryer' }), rigid('b', 1, 1, 1, 1, { name: 'Box fan' })]
     expect(closeFitLines(items, [{ itemId: 'a', kind: 'just-fits' }, { itemId: 'b', kind: 'just-misses' }])).toEqual([
-      'Air fryer only just fits across. Barrels differ by about an inch, so measure the inside of yours.',
-      'Box fan is within an inch of going in. Some barrels are wider: measure the inside of yours and change the size if it is.',
+      'Air fryer only just fits across. Barrels differ by about an inch, and the rim can be narrower than the body, so measure the opening of yours.',
+      'Box fan is within an inch of going in. Some barrels are wider: measure the opening of yours and change the size if it is.',
     ])
+  })
+
+  it('says when a barrel is getting heavy and no limit is set', () => {
+    const barrel = vesselById('barrel-55')
+    expect(heavyText(barrel, 90_000, 'imperial')).toBeNull()
+    expect(heavyText(barrel, 108_862, 'imperial')).toBe('About 240 lb. Shippers rarely publish a limit for a barrel, but around 250 lb is common. Ask yours, and set the limit above if they give one.')
+    expect(heavyText({ ...barrel, maxWeight: 150_000 }, 140_000, 'imperial')).toBeNull()
+    expect(heavyText(vesselById('box-e'), 140_000, 'imperial')).toBeNull()
   })
 
   it('says what would hold the rest', () => {

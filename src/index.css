@@ -92,6 +92,8 @@ a.button { display: inline-block; text-decoration: none; }
 
 /* Where a size came from. A guess is dashed, because it is not yet a fact. */
 .tag { display: inline-block; padding: 0.15rem 0.5rem; font-size: 0.825rem; font-weight: 700; border-radius: 4px; color: var(--ink); }
+.line-check { font-size: 0.825rem; font-weight: 700; color: var(--red-deep); }
+.close-fit p { margin: 0; }
 .tag-order { border: 2px solid var(--ink); }
 .tag-guess { border: 2px dashed var(--ink); }
 .tag-yours { border: 2px solid var(--rule); color: var(--ink-soft); }

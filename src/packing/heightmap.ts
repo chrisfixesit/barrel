@@ -111,6 +111,30 @@ function findSpot(grid: Grid, options: Orientation[]): Spot | null {
   return best
 }
 
+/**
+ * A spot in the exact middle of a barrel, checked against the wall itself
+ * and not the grid: the footprint's corners must lie inside the circle.
+ * Lowest resting height wins, then the shortest placed height.
+ */
+function centreSpot(grid: Grid, diameter: number, options: Orientation[]): (Orientation & { z: number; cells: number[] }) | null {
+  let best: (Orientation & { z: number; cells: number[] }) | null = null
+  for (const o of options) {
+    if (o.h > grid.maxHeight + EPS || Math.hypot(o.w, o.d) > diameter + EPS) continue
+    const i0 = Math.max(0, Math.floor((-o.w / 2 - grid.ox) / GRID_STEP + EPS))
+    const i1 = Math.min(grid.nx, Math.ceil((o.w / 2 - grid.ox) / GRID_STEP - EPS))
+    const j0 = Math.max(0, Math.floor((-o.d / 2 - grid.oy) / GRID_STEP + EPS))
+    const j1 = Math.min(grid.ny, Math.ceil((o.d / 2 - grid.oy) / GRID_STEP - EPS))
+    const cells: number[] = []
+    let top = 0
+    for (let j = j0; j < j1; j++) for (let i = i0; i < i1; i++) { cells.push(j * grid.nx + i); top = Math.max(top, grid.height[j * grid.nx + i]) }
+    if (top + o.h > grid.maxHeight + EPS) continue
+    const atTop = cells.filter((cell) => Math.abs(grid.height[cell] - top) <= EPS).length
+    if (top > EPS && atTop / cells.length < SUPPORT_SHARE) continue
+    if (!best || top < best.z - EPS || (Math.abs(top - best.z) <= EPS && o.h < best.h - EPS)) best = { ...o, z: top, cells }
+  }
+  return best
+}
+
 function raise(grid: Grid, s: Spot): void {
   const cw = Math.ceil(s.w / GRID_STEP - EPS)
   const cd = Math.ceil(s.d / GRID_STEP - EPS)
@@ -142,7 +166,20 @@ export function placeRigid(vessel: Vessel, rigid: RigidItem[]): { placed: Placem
   for (const { item } of lines) {
     const options = orientations(item)
     if (!findSpot(empty, options)) {
-      for (let unit = 0; unit < item.qty; unit++) leftOut.push({ itemId: item.id, unit, reason: 'too-big' })
+      // The grid rounds outward, so it can refuse something that fits a barrel
+      // only when it sits dead centre. Measure that case exactly.
+      let unit = 0
+      if (vessel.shape === 'barrel' && centreSpot(empty, vessel.innerDiameter, options)) {
+        for (; unit < item.qty; unit++) {
+          const spot = centreSpot(grid, vessel.innerDiameter, options)
+          if (!spot) break
+          for (const cell of spot.cells) grid.height[cell] = spot.z + spot.h
+          placed.push({ itemId: item.id, unit, x: -spot.w / 2, y: -spot.d / 2, z: spot.z, w: spot.w, d: spot.d, h: spot.h })
+        }
+        for (; unit < item.qty; unit++) leftOut.push({ itemId: item.id, unit, reason: 'no-space' })
+        continue
+      }
+      for (; unit < item.qty; unit++) leftOut.push({ itemId: item.id, unit, reason: 'too-big' })
       continue
     }
     for (let unit = 0; unit < item.qty; unit++) {
