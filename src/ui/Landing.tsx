@@ -64,6 +64,7 @@ function Demo() {
             letterOf={(id) => letterFor(index(id))}
             inkOf={(id) => inkFor(index(id))}
             drop
+            spin
           />
         </Suspense>
       ) : (
