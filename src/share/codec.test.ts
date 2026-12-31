@@ -14,6 +14,12 @@ describe('load codec', () => {
     expect(decodeLoad(JSON.stringify(bad))).toBeNull()
   })
 
+  it('carries the bag mark and refuses one that is not yes or no', () => {
+    const bagged = { ...EXAMPLE, soft: [{ ...EXAMPLE.soft[0], bag: true }] }
+    expect(decodeLoad(JSON.stringify(bagged))).toEqual(bagged)
+    expect(decodeLoad(JSON.stringify({ ...EXAMPLE, soft: [{ ...EXAMPLE.soft[0], bag: 'yes' }] }))).toBeNull()
+  })
+
   it('refuses another version', () => {
     expect(decodeLoad(JSON.stringify({ ...EXAMPLE, v: 2 }))).toBeNull()
   })

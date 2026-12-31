@@ -17,6 +17,9 @@ Barrel answers the question before you buy.
 
 ## What it does
 
+The front page (`/`) packs an example barrel you can add things to. Your own
+list lives at `/pack`, and a list someone shares opens at `/l`.
+
 - **Pick what you're packing into.** A 55 gallon barrel, the common E-size
   boxes, or your own measurements, with an optional weight limit.
 - **Add what you're sending three ways.** A screenshot of an online order,

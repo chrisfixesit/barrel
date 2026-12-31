@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { STORAGE_KEY, addVessel, loadSaved, saveLoad } from './storage'
+import { STORAGE_KEY, addVessel, hasOwnList, loadSaved, saveLoad } from './storage'
 import { EXAMPLE } from './example'
 import { encodeLoad } from '../share/codec'
 import { vesselById } from '../catalogue/vessels'
@@ -14,6 +14,21 @@ function fakeStorage(initial: Record<string, string> = {}) {
 }
 
 const mine: LoadDoc = { ...EXAMPLE, units: 'metric', rigid: [] }
+
+describe('knowing whether someone has started a list', () => {
+  const holds = (doc: LoadDoc) => hasOwnList(fakeStorage({ [STORAGE_KEY]: encodeLoad(doc) }))
+
+  it('says no for a first visit, unreadable text, an empty list and the example', () => {
+    expect(hasOwnList(fakeStorage())).toBe(false)
+    expect(hasOwnList(fakeStorage({ [STORAGE_KEY]: '{{{' }))).toBe(false)
+    expect(holds({ ...EXAMPLE, rigid: [], soft: [] })).toBe(false)
+    expect(holds(EXAMPLE)).toBe(false)
+  })
+
+  it('says yes once something of theirs is on it', () => {
+    expect(holds({ ...EXAMPLE, rigid: [...EXAMPLE.rigid, { ...EXAMPLE.rigid[0], id: 'mine' }] })).toBe(true)
+  })
+})
 
 describe('saving on the phone', () => {
   it('opens on the packed example on a first visit', () => {

@@ -11,9 +11,10 @@
     "build": "npx @aws-amplifygen3/adapter-nodejs build --entrypoint build-server/index.js --route /api --static-dir dist",
     "output_directory": ".amplify"
   },
-  // The app is one page. /l is where a shared list opens (the list itself rides after
-  // the #), so that path is served the page too.
+  // The app is one page. /pack is where a list is packed, and /l is where a shared list
+  // opens (the list itself rides after the #), so those paths are served the page too.
   "routes": {
+    "/pack": { "to": "/index.html" },
     "/l": { "to": "/index.html" }
   },
   // The backend holds one table: the day's read counts, reached only by the app's server.

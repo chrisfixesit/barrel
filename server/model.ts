@@ -10,7 +10,8 @@ export const INSTRUCTIONS = `You read what someone plans to pack into a shipping
 Reply with only a JSON array and no other text. Each entry is one kind of item:
 - "name": short, the way the shopper would say it, 80 characters at most.
 - "qty": how many of that item, a whole number.
-- "soft": true for things that squash to fill gaps (clothes, towels, bedding, soft toys). Rolls of toilet paper and paper towels keep their shape, so they are not soft. false for anything that keeps its shape (boxes, tins, bottles, bags of rice or flour, boxed shoes, electronics).
+- "soft": true for things that squash to fill gaps (clothes, towels, bedding, soft toys). Rolls of toilet paper and paper towels keep their shape, so they are not soft. false for anything that keeps its shape (boxes, tins, bottles, boxed shoes, electronics).
+- "bag": true for a loose bag of dry goods that squashes but does not pour: rice, flour, sugar, cornmeal, beans, oats, dry pet food. Such a bag is also "soft": true, and it is the one soft thing sized by its sides: give "w", "d", "h" and "unit" of the bag lying flat, and no "litres". A 10 lb bag of rice is about 15 x 8 x 3.5 in. A box, tin, tub or jar of the same food is not a bag.
 - When "soft" is false: "w", "d" and "h", the outer size of ONE item, and "unit", one of "in", "cm", "mm" or "ft".
 - When "soft" is true: "litres", the space ONE item takes when folded.
 - "weight" and "weightUnit" (one of "lb", "oz", "kg" or "g"): the weight of ONE item, when it is printed or can be fairly estimated.

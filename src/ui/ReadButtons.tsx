@@ -50,8 +50,7 @@ export function ReadButtons({ onItems, read = readItems }: Props) {
       <button type="button" className="button button-solid button-big" disabled={busy} onClick={() => fileInput.current?.click()}>
         Add a screenshot of an order
       </button>
-      <p className="hint">We read the screenshot once and don't keep it.</p>
-      <p className="hint">Up to four at a time.</p>
+      <p className="hint"><span>We read the screenshot once and don't keep it.</span> <span>Up to four at a time.</span></p>
 
       <div className="field field-wide">
         <label htmlFor={`${id}-text`}>Or type what you're sending</label>

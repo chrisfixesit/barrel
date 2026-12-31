@@ -11,7 +11,7 @@ export function toLines(items: ReadItem[]): { rigid: RigidItem[]; soft: SoftItem
   const soft: SoftItem[] = []
   for (const item of items) {
     const base = { id: newId(), name: item.name, qty: item.qty, weight: item.weight ?? 0, source: item.source, ...(item.check ? { check: item.check } : {}) }
-    if (item.soft && item.volume) soft.push({ ...base, volume: item.volume })
+    if (item.soft && item.volume) soft.push({ ...base, volume: item.volume, ...(item.bag ? { bag: true } : {}) })
     else if (item.w && item.d && item.h) rigid.push({ ...base, w: item.w, d: item.d, h: item.h })
   }
   return { rigid, soft }

@@ -106,6 +106,8 @@ export function toMetric(entry: unknown): unknown {
   }
 
   if (isNumber(litres)) item.volume = Math.round(litres * MM3_PER_LITRE)
+  // A bag of dry goods is sized by its three sides, which is easier to judge than its litres.
+  else if (rest.soft === true && rest.bag === true && isNumber(item.w) && isNumber(item.d) && isNumber(item.h)) item.volume = Math.round(item.w * item.d * item.h)
   // A soft size is for the whole thing as given, so its weight is too.
   if (isNumber(litres) && !isNumber(w)) pieceCount = 1
 

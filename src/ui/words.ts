@@ -10,7 +10,8 @@ const ANSWERS: Record<Verdict, string> = {
   over: "Doesn't all fit",
 }
 
-export const answerText = (verdict: Verdict) => ANSWERS[verdict]
+/** The answer, or that there is nothing to answer about yet. */
+export const answerText = (verdict: Verdict, empty = false) => (empty ? 'Nothing packed yet' : ANSWERS[verdict])
 
 /** One plain line per item that is left out: how many, what, and why. */
 export function leftOutLines(rigid: RigidItem[], soft: SoftItem[], leftOut: LeftOut[]): string[] {
@@ -41,11 +42,11 @@ export function closeFitLines(rigid: RigidItem[], close: CloseFit[]): string[] {
 const HEAVY_BARREL_GRAMS = 102_000
 
 /** A nudge when a barrel with no limit set is getting heavy. Shippers rarely publish a figure. */
-export function heavyText(vessel: Vessel, weight: number, units: UnitSystem): string | null {
+export function heavyText(vessel: Vessel, weight: number, units: UnitSystem, canSetLimit = true): string | null {
   if (vessel.shape !== 'barrel' || vessel.maxWeight !== undefined || weight < HEAVY_BARREL_GRAMS) return null
   const about = units === 'imperial' ? `${Math.round(weight / 453.59237)} lb` : `${Math.round(weight / 1000)} kg`
   const common = units === 'imperial' ? '250 lb' : '115 kg'
-  return `About ${about}. Shippers rarely publish a limit for a barrel, but around ${common} is common. Ask yours, and set the limit above if they give one.`
+  return `About ${about}. Shippers rarely publish a limit for a barrel, but around ${common} is common. ${canSetLimit ? 'Ask yours, and set the limit above if they give one.' : 'Ask yours.'}`
 }
 
 /** A barrel or box described by its inside size. */

@@ -5,12 +5,12 @@ import { fromMm, toGrams, toMm } from '../units'
 import type { UnitSystem } from '../units'
 import { sizeText } from './words'
 
-type Props = { vessel: Vessel; units: UnitSystem; onChange(next: Vessel): void; onRemove?(): void }
+type Props = { vessel: Vessel; units: UnitSystem; onUnits(next: UnitSystem): void; onChange(next: Vessel): void; onRemove?(): void }
 
 const catalogueId = (v: Vessel) => VESSELS.find((c) => c.name === v.name)?.id ?? (v.shape === 'barrel' ? 'own-barrel' : 'own-box')
 
 /** Choose what you are packing into: a listed size, or your own. Every size can be edited. */
-export function VesselPicker({ vessel, units, onChange, onRemove }: Props) {
+export function VesselPicker({ vessel, units, onUnits, onChange, onRemove }: Props) {
   const id = useId()
   const lengthUnit = units === 'imperial' ? 'in' : 'cm'
   const weightUnit = units === 'imperial' ? 'lb' : 'kg'
@@ -49,7 +49,13 @@ export function VesselPicker({ vessel, units, onChange, onRemove }: Props) {
           <option value="own-box">My own box</option>
         </select>
       </label>
-      <p className="hint">Inside it is {sizeText(vessel, units)}.</p>
+      <div className="vessel-inside">
+        <p className="hint">Inside it is {sizeText(vessel, units)}.</p>
+        <div className="units" role="group" aria-label="Units">
+          <button type="button" aria-pressed={units === 'imperial'} onClick={() => onUnits('imperial')}>in, lb</button>
+          <button type="button" aria-pressed={units === 'metric'} onClick={() => onUnits('metric')}>cm, kg</button>
+        </div>
+      </div>
       <details className="vessel-edit">
         <summary>Change the size or set a weight limit</summary>
         <div className="sides">
@@ -77,7 +83,7 @@ export function VesselPicker({ vessel, units, onChange, onRemove }: Props) {
             />
           </label>
         </div>
-        {onRemove && <button type="button" className="button button-quiet" onClick={onRemove}>Remove this one</button>}
+        {onRemove && <button type="button" className="button button-quiet button-danger" onClick={onRemove}>Remove this one</button>}
       </details>
     </div>
   )

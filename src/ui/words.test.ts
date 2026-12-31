@@ -3,6 +3,13 @@ import { answerText, closeFitLines, heavyText, leftOutLines, sizeText, suggestio
 import { vesselById } from '../catalogue/vessels'
 import { rigid, soft } from '../packing/testkit'
 
+describe('answerText', () => {
+  it('does not call an empty barrel a fit', () => {
+    expect(answerText('fits', true)).toBe('Nothing packed yet')
+    expect(answerText('fits')).toBe('Fits, with room to spare')
+  })
+})
+
 describe('the answer in words', () => {
   it('has one plain sentence for each verdict', () => {
     expect(answerText('fits')).toBe('Fits, with room to spare')
@@ -43,6 +50,7 @@ describe('the answer in words', () => {
     expect(heavyText(barrel, 108_862, 'imperial')).toBe('About 240 lb. Shippers rarely publish a limit for a barrel, but around 250 lb is common. Ask yours, and set the limit above if they give one.')
     expect(heavyText({ ...barrel, maxWeight: 150_000 }, 140_000, 'imperial')).toBeNull()
     expect(heavyText(vesselById('box-e'), 140_000, 'imperial')).toBeNull()
+    expect(heavyText(barrel, 108_862, 'imperial', false)).toBe('About 240 lb. Shippers rarely publish a limit for a barrel, but around 250 lb is common. Ask yours.')
   })
 
   it('says what would hold the rest', () => {

@@ -1,4 +1,4 @@
-import { EXAMPLE } from './example'
+import { EXAMPLE, isExample } from './example'
 import { decodeLoad, encodeLoad } from '../share/codec'
 import { MAX_VESSELS } from '../packing/types'
 import type { LoadDoc, Vessel } from '../packing/types'
@@ -14,6 +14,17 @@ export function loadSaved(storage: Storage): LoadDoc {
     return (saved && decodeLoad(saved)) || EXAMPLE
   } catch {
     return EXAMPLE
+  }
+}
+
+/** Whether this phone holds a list someone has started, not just the example. Never throws. */
+export function hasOwnList(storage: Pick<Storage, 'getItem'>): boolean {
+  try {
+    const saved = storage.getItem(STORAGE_KEY)
+    const doc = saved ? decodeLoad(saved) : null
+    return !!doc && doc.rigid.length + doc.soft.length > 0 && !isExample(doc)
+  } catch {
+    return false
   }
 }
 

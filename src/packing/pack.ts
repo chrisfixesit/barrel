@@ -1,4 +1,4 @@
-import { placeRigid } from './heightmap'
+import { bagRoom, placeRigid } from './heightmap'
 import { SOFT_FILL_SHARE, TIGHT_AT, vesselVolume } from './types'
 import type { LeftOut, PackResult, RigidItem, SoftItem, Vessel } from './types'
 
@@ -18,12 +18,15 @@ export function pack(vessel: Vessel, rigid: RigidItem[], soft: SoftItem[]): Pack
 
   // Soft items share a fixed part of whatever space the rigid items left.
   let room = SOFT_FILL_SHARE * (total - rigidVolume)
+  // A bag squashes but does not pour, so it also has to find a pocket its own size.
+  let pockets = soft.some((item) => item.bag) ? SOFT_FILL_SHARE * bagRoom(vessel, placed) : 0
   let softVolume = 0
   const softPlaced: Record<string, number> = {}
   for (const item of soft) {
     for (let unit = 0; unit < item.qty; unit++) {
-      if (item.volume <= room) {
+      if (item.volume <= room && (!item.bag || item.volume <= pockets)) {
         room -= item.volume
+        if (item.bag) pockets -= item.volume
         softVolume += item.volume
         weight += item.weight
         softPlaced[item.id] = (softPlaced[item.id] ?? 0) + 1

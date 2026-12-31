@@ -62,12 +62,14 @@ export function ItemForm({ units, initial, onSubmit, onCancel }: Props) {
       weight: grams,
       qty: count,
       source: initial && !sizeEdited ? initial.source : ('yours' as const),
+      // What the reader said about the item stays with it through an edit.
+      ...(initial?.check ? { check: initial.check } : {}),
     }
 
     setError('')
     if (soft) {
       const volume = initial && isSoft(initial) && !sizeEdited ? initial.volume : mm[0] * mm[1] * mm[2]
-      onSubmit({ ...base, volume })
+      onSubmit({ ...base, volume, ...(initial && isSoft(initial) && initial.bag ? { bag: true } : {}) })
     } else {
       const [w, d, h] = initial && !isSoft(initial) && !sizeEdited ? [initial.w, initial.d, initial.h] : mm
       onSubmit({ ...base, w, d, h, ...(upright ? { keepUpright: true } : {}) })
