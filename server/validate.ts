@@ -15,6 +15,8 @@ export type ReadItem = {
   source: 'order' | 'guess'
   /** What a shipper may ask about. Only tags on the fixed list. */
   check?: Check[]
+  /** A soft bag of dry goods, which needs a pocket its own size. */
+  bag?: boolean
 }
 
 const MAX_ITEMS = 60
@@ -65,6 +67,7 @@ export function validateItems(raw: unknown): { items: ReadItem[]; notes: string[
         continue
       }
       item.volume = Math.round(e.volume)
+      if (e.bag === true) item.bag = true
     } else {
       const sides = [e.w, e.d, e.h]
       if (!sides.every((side) => positive(side) && side <= MAX_SIDE)) {

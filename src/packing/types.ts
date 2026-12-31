@@ -29,6 +29,8 @@ export type SoftItem = {
   qty: number
   source: Source
   check?: Check[]
+  /** A bag of rice, flour or the like: it squashes but does not pour, so it needs a pocket its own size. */
+  bag?: boolean
 }
 
 export type Barrel = {
@@ -92,6 +94,14 @@ export type LoadDoc = {
 
 /** Soft items may fill this share of the space rigid items leave empty. */
 export const SOFT_FILL_SHARE = 0.7
+/**
+ * The smallest pocket a bag of dry goods can settle into: a slot this wide and
+ * this long, and at least this deep. A 10 lb bag of rice is about 90 mm thick
+ * and 200 mm wide, so it stands in a slot between boxes but not in a crack.
+ */
+export const BAG_SLOT = 100
+export const BAG_SPAN = 200
+export const BAG_DEPTH = 100
 /** At or above this fill the answer is "tight". */
 export const TIGHT_AT = 0.9
 /** Share of an item's base that must rest on something. */

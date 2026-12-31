@@ -1,4 +1,4 @@
-import { GRID_STEP, SUPPORT_SHARE } from './types'
+import { BAG_DEPTH, BAG_SLOT, BAG_SPAN, GRID_STEP, SUPPORT_SHARE } from './types'
 import type { LeftOut, Placement, RigidItem, Vessel } from './types'
 
 const EPS = 1e-6
@@ -235,4 +235,49 @@ function placeOnce(vessel: Vessel, rigid: RigidItem[], way: (typeof WAYS)[number
     }
   }
   return { placed, leftOut }
+}
+
+/**
+ * The space a bag could settle into once the rigid things are placed: free
+ * height over every part of the floor that lies in an open slot at least
+ * BAG_SLOT by BAG_SPAN and BAG_DEPTH deep. Crescents against the wall and slots
+ * between boxes are not counted, however much they add up to.
+ */
+export function bagRoom(vessel: Vessel, placed: Placement[]): number {
+  const grid = createGrid(vessel)
+  for (const p of placed) {
+    const i0 = Math.max(0, Math.floor((p.x - grid.ox) / GRID_STEP + EPS))
+    const i1 = Math.min(grid.nx, Math.ceil((p.x + p.w - grid.ox) / GRID_STEP - EPS))
+    const j0 = Math.max(0, Math.floor((p.y - grid.oy) / GRID_STEP + EPS))
+    const j1 = Math.min(grid.ny, Math.ceil((p.y + p.d - grid.oy) / GRID_STEP - EPS))
+    for (let j = j0; j < j1; j++)
+      for (let i = i0; i < i1; i++) grid.height[j * grid.nx + i] = Math.max(grid.height[j * grid.nx + i], p.z + p.h)
+  }
+
+  const free = new Float64Array(grid.nx * grid.ny)
+  const slot = BAG_SLOT / GRID_STEP
+  const span = BAG_SPAN / GRID_STEP
+  // The slot may run either way across the floor.
+  for (const [kw, kd] of [[slot, span], [span, slot]]) {
+    for (let j = 0; j + kd <= grid.ny; j++) {
+      for (let i = 0; i + kw <= grid.nx; i++) {
+        let top = 0
+        let open = true
+        for (let dj = 0; dj < kd && open; dj++)
+          for (let di = 0; di < kw; di++) {
+            const cell = (j + dj) * grid.nx + i + di
+            if (!grid.allowed[cell]) { open = false; break }
+            top = Math.max(top, grid.height[cell])
+          }
+        const depth = grid.maxHeight - top
+        if (!open || depth < BAG_DEPTH - EPS) continue
+        for (let dj = 0; dj < kd; dj++)
+          for (let di = 0; di < kw; di++) {
+            const cell = (j + dj) * grid.nx + i + di
+            free[cell] = Math.max(free[cell], depth)
+          }
+      }
+    }
+  }
+  return free.reduce((sum, depth) => sum + depth, 0) * GRID_STEP * GRID_STEP
 }

@@ -20,4 +20,9 @@ describe('toLines', () => {
     const { rigid } = toLines([{ name: 'Speaker', qty: 1, soft: false, w: 200, d: 80, h: 80, source: 'guess', check: ['battery'] }])
     expect(rigid[0].check).toEqual(['battery'])
   })
+
+  it('keeps a bag a bag', () => {
+    const { soft } = toLines([{ name: 'Rice', qty: 1, soft: true, volume: 6_840_000, source: 'guess', bag: true }])
+    expect(soft[0].bag).toBe(true)
+  })
 })
