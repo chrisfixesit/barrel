@@ -13,9 +13,6 @@
   --panel: #fffaf0;
   --on-gold: #2b1a12;
   --placeholder: #6f5e54;
-  --fill-fits: #1e7b4b;
-  --fill-tight: #8a5a00;
-  --fill-over: #c8102e;
   color-scheme: light dark;
   --font: 'Rubik', system-ui, sans-serif;
   --madras:
@@ -35,9 +32,6 @@
     --rule: #3d2e24;
     --panel: #2a1e16;
     --placeholder: #b3a093;
-    --fill-fits: #3fae78;
-    --fill-tight: #e0a030;
-    --fill-over: #ff6b7f;
   }
 }
 
@@ -62,12 +56,12 @@ fieldset { border: 0; min-width: 0; }
 .masthead h1 { font: 800 1.6rem/1 var(--font); }
 .tagline { font: 500 0.875rem/1.2 var(--font); margin-top: 0.15rem; }
 
-.units { display: flex; justify-self: start; background: var(--sheet); border: 2px solid var(--ink); border-radius: 4px; overflow: hidden; }
+.units { display: flex; flex: none; background: var(--sheet); border: 2px solid var(--ink); border-radius: 4px; overflow: hidden; }
 .units button { font: 700 0.9rem/1 var(--font); padding: 0 0.8rem; min-height: 44px; background: var(--sheet); color: var(--ink); border: 0; cursor: pointer; }
 .units button[aria-pressed='true'] { background: var(--ink); color: var(--sheet); }
 
-.layout { display: grid; gap: 1.75rem; max-width: 68rem; margin: 0 auto; padding: 1.1rem 1.25rem 0; }
-.stage { display: grid; gap: 0.9rem; align-content: start; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; max-width: 68rem; margin: 0 auto; padding: 1.1rem 1.25rem 0; }
+.stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; align-content: start; }
 .layout-single { max-width: 36rem; }
 a.button { display: inline-block; text-decoration: none; }
 .share { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
@@ -84,22 +78,22 @@ a.button { display: inline-block; text-decoration: none; }
 .view * { touch-action: pan-y !important; }
 .view canvas { display: block; }
 .view-loading { display: grid; place-items: center; color: #5a463a; }
-.view-wrap { display: grid; gap: 0.5rem; }
+.view-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
 .view-turn { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
 .view-turn .hint { flex: 1 1 100%; }
 .view-turn .button { flex: 1 1 8rem; }
 .view-fallback { padding: 1rem; border: 2px dashed var(--ink); border-radius: 4px; }
 
-/* The answer is the loudest thing below the band. */
-.answer-block, .answer-live { display: grid; gap: 0.85rem; }
-.answer { font: 800 1.9rem/1.08 var(--font); }
+/* The masthead asks; the answer comes straight after it, and is the loudest thing below the band. */
+.answer-block { display: grid; gap: 0.85rem; }
+.verdict { display: grid; gap: 0.7rem; }
+.answer { font: 800 2.25rem/1.05 var(--font); letter-spacing: -0.015em; text-wrap: balance; }
 .answer-over { color: var(--red-deep); }
 
-.gauge-bar { height: 0.875rem; background: var(--rule); border: 1.5px solid var(--ink-soft); border-radius: 2px; overflow: hidden; }
-.gauge-bar span { display: block; height: 100%; background: var(--fill-fits); }
-.answer-block:has(.answer-tight) .gauge-bar span { background: var(--fill-tight); }
-.answer-block:has(.answer-over) .gauge-bar span { background: var(--fill-over); }
-.gauge-words { font-size: 0.925rem; color: var(--ink-soft); margin-top: 0.35rem; }
+/* A strip of the masthead's cloth, longer the fuller it is. The ink edge marks where it ends. */
+.gauge-bar { height: 1.75rem; background: var(--sheet); border: 2px solid var(--ink); border-radius: 4px; overflow: hidden; }
+.gauge-bar span { display: block; height: 100%; background: var(--madras); border-right: 3px solid var(--ink); }
+.gauge-words { font-weight: 700; margin-top: 0.35rem; }
 
 .left-out h2, .close-fit h2 { font: 800 1.1rem/1.2 var(--font); }
 .left-out li, .close-fit li { padding: 0.2rem 0; }
@@ -143,7 +137,8 @@ a.button { display: inline-block; text-decoration: none; }
 .sides legend { font-size: 0.925rem; font-weight: 700; margin-bottom: 0.25rem; }
 .vessel-edit .sides { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0.75rem 0; }
 .vessel-edit summary { cursor: pointer; padding: 0.6rem 0; color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; }
-.vessel { display: grid; gap: 0.2rem; }
+.vessel { display: grid; gap: 0.4rem; }
+.vessel-inside { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
 
 .item-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; padding: 1rem; background: var(--panel); border: 2px solid var(--ink); border-radius: 4px; }
 .item-form .field-wide, .item-form .sides, .item-form .check, .item-form .form-error, .item-form .form-actions { grid-column: 1 / -1; }
@@ -188,6 +183,7 @@ a.button { display: inline-block; text-decoration: none; }
   .plate { display: block; }
   .masthead h1 { font-size: 2.25rem; }
   .tagline { font-size: 1rem; }
+  .answer { font-size: 2.75rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

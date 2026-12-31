@@ -13,6 +13,7 @@ import type { Picked } from './QuickAdd'
 import { ReadButtons } from './ReadButtons'
 import { ShareBar } from './ShareBar'
 import { UndoBar } from './UndoBar'
+import { Verdict } from './Verdict'
 import { VesselPicker } from './VesselPicker'
 import { totalsText } from './words'
 
@@ -24,6 +25,7 @@ export function Home() {
   const [typing, setTyping] = useState(false)
   const index = Math.min(selected, doc.vessels.length - 1)
   const vessel = doc.vessels[index]
+  const packed = result?.perVessel[index]
   const colourOf = (itemId: string) => colourFor(doc.rigid.findIndex((item) => item.id === itemId))
   const inkOf = (itemId: string) => inkFor(doc.rigid.findIndex((item) => item.id === itemId))
   const letterOf = (itemId: string) => letterFor(doc.rigid.findIndex((item) => item.id === itemId))
@@ -65,10 +67,6 @@ export function Home() {
     <>
       <main className="layout">
         <section className="stage" aria-label="Packed result">
-          <div className="units" role="group" aria-label="Units">
-            <button type="button" aria-pressed={doc.units === 'imperial'} onClick={() => update({ units: 'imperial' })}>in, lb</button>
-            <button type="button" aria-pressed={doc.units === 'metric'} onClick={() => update({ units: 'metric' })}>cm, kg</button>
-          </div>
           {doc.vessels.length > 1 && (
             <div className="tabs" role="group" aria-label="Barrels and boxes in this list">
               {doc.vessels.map((v, i) => (
@@ -78,16 +76,18 @@ export function Home() {
               ))}
             </div>
           )}
+          {packed && result && <Verdict verdict={result.verdict} vessel={vessel} packed={packed} units={doc.units} />}
           <VesselPicker
             vessel={vessel}
             units={doc.units}
+            onUnits={(units) => update({ units })}
             onChange={(next) => update({ vessels: doc.vessels.map((v, i) => (i === index ? next : v)) })}
             onRemove={doc.vessels.length > 1 ? () => { update({ vessels: doc.vessels.filter((_, i) => i !== index) }); setSelected(0) } : undefined}
           />
-          {result && result.perVessel[index] ? (
+          {packed && result ? (
             <>
               <Suspense fallback={<div className="view view-loading">Drawing the barrel…</div>}>
-                <PackView vessel={vessel} placed={result.perVessel[index].placed} colourOf={colourOf} letterOf={letterOf} inkOf={inkOf} />
+                <PackView vessel={vessel} placed={packed.placed} colourOf={colourOf} letterOf={letterOf} inkOf={inkOf} />
               </Suspense>
               <Answer doc={doc} result={result} suggestion={suggestion} selected={index} onAddSuggested={addSuggested} />
             </>

@@ -4,12 +4,12 @@ import { VESSELS } from '../catalogue/vessels'
 import type { LoadDoc, Placement, Vessel } from '../packing/types'
 import { fromShareHash } from '../share/link'
 import { computeLoad } from '../state/compute'
-import { formatWeight } from '../units'
 import { colourFor, inkFor, letterFor } from './colours'
 import { ItemList } from './ItemList'
 import { checkLines } from '../checks'
 import { closeFits } from '../packing/closeFit'
-import { answerText, closeFitLines, heavyText, leftOutLines, sizeText, totalsText } from './words'
+import { Verdict } from './Verdict'
+import { closeFitLines, heavyText, leftOutLines, sizeText, totalsText } from './words'
 
 type ViewProps = { vessel: Vessel; placed: Placement[]; colourOf: (itemId: string) => string; letterOf?: (itemId: string) => string; inkOf?: (itemId: string) => string }
 type Props = { hash: string; onCopy(doc: LoadDoc): void; View: ComponentType<ViewProps> }
@@ -35,7 +35,6 @@ export function SharedLoad({ hash, onCopy, View }: Props) {
   const { result } = computed
   const vessel = doc.vessels[selected]
   const packed = result.perVessel[selected]
-  const percent = Math.round(packed.fillRatio * 100)
   const left = leftOutLines(doc.rigid, doc.soft, result.leftOut)
   const ask = checkLines(doc.rigid, doc.soft)
   const heavy = heavyText(vessel, packed.weight, doc.units, false)
@@ -55,16 +54,10 @@ export function SharedLoad({ hash, onCopy, View }: Props) {
             ))}
           </div>
         )}
+        <Verdict verdict={result.verdict} vessel={vessel} packed={packed} units={doc.units} />
         <p><strong>{vessel.name}</strong>, {sizeText(vessel, doc.units)} inside</p>
         <View vessel={vessel} placed={packed.placed} colourOf={(id) => colourFor(index(id))} letterOf={(id) => letterFor(index(id))} inkOf={(id) => inkFor(index(id))} />
         <div className="answer-block">
-          <p className={`answer answer-${result.verdict}`}>{answerText(result.verdict)}</p>
-          <div className="gauge">
-            <div className="gauge-bar" role="img" aria-label={`${vessel.name} is ${percent}% full`}>
-              <span style={{ width: `${Math.min(100, percent)}%` }} />
-            </div>
-            <p className="gauge-words">{percent}% full, about {formatWeight(packed.weight, doc.units)}</p>
-          </div>
           {left.length > 0 && (
             <div className="left-out">
               <h2>Left out</h2>
