@@ -66,4 +66,22 @@ describe('ReadButtons', () => {
     expect(screen.getByRole('alert')).toHaveTextContent("We couldn't find any items in that. Try adding them one at a time below.")
     expect(onItems).not.toHaveBeenCalled()
   })
+
+  it('offers the screenshot button to the keyboard once, with no unnamed file box before it', async () => {
+    render(<ReadButtons onItems={() => {}} />)
+    await userEvent.tab()
+    expect(screen.getByRole('button', { name: 'Add a screenshot of an order' })).toHaveFocus()
+  })
+
+  it('opens the photo chooser and reads what was picked', async () => {
+    const read = vi.fn(async () => ({ items: [], notes: [] }))
+    const { container } = render(<ReadButtons onItems={() => {}} read={read} />)
+    const input = container.querySelector<HTMLInputElement>('input[type=file]')!
+    const opened = vi.spyOn(input, 'click')
+    await userEvent.click(screen.getByRole('button', { name: 'Add a screenshot of an order' }))
+    expect(opened).toHaveBeenCalled()
+    const shot = new File(['x'], 'order.png', { type: 'image/png' })
+    await userEvent.upload(input, shot)
+    expect(read).toHaveBeenCalledWith({ files: [shot] })
+  })
 })
