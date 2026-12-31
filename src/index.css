@@ -79,8 +79,10 @@ a.button { display: inline-block; text-decoration: none; }
 .tabs button[aria-pressed='true'] { background: var(--ink); color: var(--sheet); }
 
 .view { height: min(64vw, 22rem); min-height: 15rem; background: #fffaf0; border: 2px solid var(--ink); border-radius: 4px; touch-action: pan-y; }
-/* A sideways drag turns the barrel; an up-and-down swipe still scrolls the page. */
-.view canvas { display: block; touch-action: pan-y !important; }
+/* A sideways drag turns the barrel; an up-and-down swipe still scrolls the page.
+   The 3D controls set touch-action: none inline on a wrapper around the canvas, so every layer needs this. */
+.view * { touch-action: pan-y !important; }
+.view canvas { display: block; }
 .view-loading { display: grid; place-items: center; color: #5a463a; }
 .view-wrap { display: grid; gap: 0.5rem; }
 .view-turn { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }

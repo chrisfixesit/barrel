@@ -75,7 +75,7 @@ export function ItemList({ rigid, soft, units, colourOf, inkOf, letterOf, onChan
               <button type="button" className="button button-quiet" onClick={() => setEditing(editing === item.id ? null : item.id)} aria-expanded={editing === item.id}>
                 Edit<span className="visually-hidden"> {item.name}</span>
               </button>
-              <button type="button" className="button button-quiet button-danger" onClick={() => remove(item.id)}>
+              <button type="button" id={`remove-${item.id}`} className="button button-quiet button-danger" onClick={() => remove(item.id)}>
                 Remove<span className="visually-hidden"> {item.name}</span>
               </button>
               </>
