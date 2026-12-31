@@ -42,9 +42,14 @@ describe('ItemList', () => {
     expect(onChange).toHaveBeenLastCalledWith({ rigid: [], soft: [clothes] })
   })
 
-  it('stops counting up at the most a line can hold', () => {
-    editable(vi.fn(), [{ ...rice, qty: 200 }])
-    expect(screen.getByRole('button', { name: 'One more Rice, 10 lb bag' })).toBeDisabled()
+  it('keeps plus reachable at the most a line can hold, and ignores the press', async () => {
+    const onChange = vi.fn()
+    editable(onChange, [{ ...rice, qty: 200 }])
+    const plus = screen.getByRole('button', { name: 'One more Rice, 10 lb bag' })
+    expect(plus).toHaveAttribute('aria-disabled', 'true')
+    expect(plus).not.toBeDisabled()
+    await userEvent.click(plus)
+    expect(onChange).not.toHaveBeenCalled()
   })
 
   it('has no counting buttons on a list that cannot be changed', () => {

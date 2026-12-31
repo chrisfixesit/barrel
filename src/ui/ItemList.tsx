@@ -50,6 +50,8 @@ export function ItemList({ rigid, soft, units, colourOf, inkOf, letterOf, whereO
   /** One more or one fewer of a line. Counting the last one down takes the line off the list. */
   function count(item: Item, by: 1 | -1) {
     if (item.qty + by < 1) return remove(item.id)
+    // At the most a line holds, plus stays focusable and does nothing.
+    if (item.qty + by > MAX_QTY) return
     const next = { ...item, qty: Math.min(MAX_QTY, item.qty + by) }
     onChange?.({ rigid: rigid.map((i) => (i.id === item.id ? (next as RigidItem) : i)), soft: soft.map((i) => (i.id === item.id ? (next as SoftItem) : i)) })
   }
@@ -79,15 +81,16 @@ export function ItemList({ rigid, soft, units, colourOf, inkOf, letterOf, whereO
               {sizeOf(item, units)}
               {item.weight > 0 && `, ${units === 'imperial' ? `${Math.round((item.weight / 453.59237) * 10) / 10} lb` : `${Math.round(item.weight / 100) / 10} kg`} each`}
             </p>
+            {onChange && <span className={`tag tag-${item.source}`}>{SOURCE_WORDS[item.source]}</span>}
           </div>
           <div className="line-actions">
-            <span className={`tag tag-${item.source}`}>{(onChange ? SOURCE_WORDS : SHARED_WORDS)[item.source]}</span>
+            {!onChange && <span className={`tag tag-${item.source}`}>{SHARED_WORDS[item.source]}</span>}
             {onChange && (
               <>
               <div className="stepper" role="group" aria-label={`How many ${item.name}`}>
                 <button type="button" onClick={() => count(item, -1)} aria-label={item.qty === 1 ? `Remove ${item.name}, the last one` : `One fewer ${item.name}`}>−</button>
                 <span aria-live="polite"><span className="visually-hidden">{item.name}: </span>{item.qty}</span>
-                <button type="button" onClick={() => count(item, 1)} disabled={item.qty >= MAX_QTY} aria-label={`One more ${item.name}`}>+</button>
+                <button type="button" onClick={() => count(item, 1)} aria-disabled={item.qty >= MAX_QTY} aria-label={`One more ${item.name}`}>+</button>
               </div>
               <button type="button" className="button button-quiet" onClick={() => setEditing(editing === item.id ? null : item.id)} aria-expanded={editing === item.id}>
                 Edit<span className="visually-hidden"> {item.name}</span>
