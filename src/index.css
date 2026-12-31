@@ -306,6 +306,11 @@ main:has(.last) + .foot { margin-top: 0; padding-top: 1.75rem; }
   .demo .answer { font-size: 1.6rem; }
   .pitch .button-big { width: auto; }
   .band { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 3.5rem; padding-top: 6rem; }
+  /* The photo takes the whole left side; the heading and the four answers sit together beside its middle. */
+  .band-pic { column-gap: 3.5rem; row-gap: 1.75rem; }
+  .band-pic .photo { grid-column: 1; grid-row: 1 / span 2; }
+  .band-pic h2 { grid-column: 2; grid-row: 1; align-self: end; }
+  .band-pic .know { grid-column: 2; grid-row: 2; align-self: start; }
   .know { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .last { margin-top: 6rem; padding-block: 5rem; background-image: linear-gradient(rgb(29 63 187 / 0.88), rgb(29 63 187 / 0.88)), url('./assets/photos/boxes-1280.webp'); }
   .scene { padding-top: 2rem; }

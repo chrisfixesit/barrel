@@ -162,15 +162,13 @@ export function Landing() {
         </div>
       </section>
 
-      <section className="band">
-        <div className="band-words">
-          <h2>If it doesn't fit, you'll know what to do</h2>
-          <Photo
-            shape="tall" small={bigBox480} large={bigBox800} widths={[480, 800]} width={800} height={1200}
-            sizes="(min-width: 56rem) 28rem, 100vw"
-            alt="A woman with her arms around a cardboard box that is taller than she is."
-          />
-        </div>
+      <section className="band band-pic">
+        <h2>If it doesn't fit, you'll know what to do</h2>
+        <Photo
+          shape="tall" small={bigBox480} large={bigBox800} widths={[480, 800]} width={800} height={1200}
+          sizes="(min-width: 56rem) 28rem, 100vw"
+          alt="A woman with her arms around a cardboard box that is taller than she is."
+        />
         <dl className="know">
           <div>
             <dt>What stays behind</dt>
