@@ -131,7 +131,6 @@ export function Landing() {
             <ul className="ticks">
               <li>No account needed</li>
               <li>Your list stays on your phone</li>
-              <li>See it packed in 3D</li>
             </ul>
           </div>
           <Demo />
@@ -148,7 +147,7 @@ export function Landing() {
 
       <section className="band" id="how">
         <div className="band-words">
-          <h2>Say it the way you'd say it</h2>
+          <h2>Type it the way you'd say it</h2>
           <p>
             Type your list, or add a screenshot of an order. We work out each item and its size. Anything we had to guess is marked, so you can change it.
           </p>
