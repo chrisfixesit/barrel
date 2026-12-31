@@ -3,6 +3,14 @@ import { Link } from 'react-router-dom'
 import { withPreset } from '../catalogue/add'
 import { PRESETS } from '../catalogue/items'
 import type { RigidItem, SoftItem } from '../packing/types'
+import barrel720 from '../assets/photos/barrel-720.webp'
+import barrel1280 from '../assets/photos/barrel-1280.webp'
+import bigBox480 from '../assets/photos/big-box-480.webp'
+import bigBox800 from '../assets/photos/big-box-800.webp'
+import lifting720 from '../assets/photos/lifting-box-720.webp'
+import lifting1280 from '../assets/photos/lifting-box-1280.webp'
+import taping480 from '../assets/photos/taping-480.webp'
+import taping800 from '../assets/photos/taping-800.webp'
 import { EXAMPLE } from '../state/example'
 import { hasOwnList } from '../state/storage'
 import { useLoad } from '../state/useLoad'
@@ -82,6 +90,25 @@ function Demo() {
   )
 }
 
+/** A photograph from packing day. All of them sit below the first screen, so they load only as the page is scrolled. */
+function Photo({ small, large, widths, sizes, width, height, alt, shape }: {
+  small: string; large: string; widths: [number, number]; sizes: string; width: number; height: number; alt: string; shape: 'wide' | 'crop' | 'tall'
+}) {
+  return (
+    <img
+      className={`photo photo-${shape}`}
+      src={large}
+      srcSet={`${small} ${widths[0]}w, ${large} ${widths[1]}w`}
+      sizes={sizes}
+      width={width}
+      height={height}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+    />
+  )
+}
+
 /** The front door: the question, a barrel that answers it, and the way in. */
 export function Landing() {
   const [returning] = useState(() => hasOwnList({ getItem: (key) => window.localStorage.getItem(key) }))
@@ -104,12 +131,25 @@ export function Landing() {
         </div>
       </div>
 
+      <div className="scene">
+        <Photo
+          shape="wide" small={barrel720} large={barrel1280} widths={[720, 1280]} width={1280} height={714}
+          sizes="(min-width: 68rem) 65.5rem, 100vw"
+          alt="A woman packing tins, boxes and folded cloth into a blue shipping barrel labelled for Georgetown, Guyana, in a freight warehouse."
+        />
+      </div>
+
       <section className="band">
         <div className="band-words">
           <h2>Say it the way you'd say it</h2>
           <p>
             Type your list, or add a screenshot of an order. We work out each item and its size. Anything we had to guess is marked, so you can change it.
           </p>
+          <Photo
+            shape="crop" small={taping480} large={taping800} widths={[480, 800]} width={800} height={1200}
+            sizes="(min-width: 56rem) 28rem, 100vw"
+            alt="Hands running a tape gun along the top of a large cardboard box."
+          />
         </div>
         <div className="said">
           <p className="said-words">3 bags of rice 10 lb, 2 cases of luncheon meat, clothes for two children</p>
@@ -127,6 +167,11 @@ export function Landing() {
       <section className="band">
         <div className="band-words">
           <h2>If it doesn't fit, you'll know what to do</h2>
+          <Photo
+            shape="tall" small={bigBox480} large={bigBox800} widths={[480, 800]} width={800} height={1200}
+            sizes="(min-width: 56rem) 28rem, 100vw"
+            alt="A woman with her arms around a cardboard box that is taller than she is."
+          />
         </div>
         <dl className="know">
           <div>
@@ -147,6 +192,14 @@ export function Landing() {
           </div>
         </dl>
       </section>
+
+      <div className="scene">
+        <Photo
+          shape="wide" small={lifting720} large={lifting1280} widths={[720, 1280]} width={1280} height={853}
+          sizes="(min-width: 68rem) 65.5rem, 100vw"
+          alt="Two people tilting a large cardboard box between them, in a room full of packed boxes and suitcases."
+        />
+      </div>
 
       <section className="last sea">
         <div className="last-plate">
