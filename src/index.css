@@ -79,10 +79,11 @@ main:focus { outline: none; }
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
   min-height: 4rem; padding: 0.6rem max(1.25rem, calc((100vw - 68rem) / 2 + 1.25rem));
 }
-/* On a phone the name and the question share one line, so the answer starts higher up the screen. */
-.plate { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.6rem; align-content: center; min-height: 2.75rem; color: var(--ink); text-decoration: none; }
-.brand { font: 800 1.6rem/1 var(--font); }
-.tagline { font: 500 0.875rem/1.2 var(--font); margin-top: 0.15rem; }
+/* The mark sits beside the name. The question mark is mango wherever the ground is blue. */
+.plate { display: flex; align-items: center; gap: 0.55rem; min-height: 2.75rem; color: var(--ink); text-decoration: none; }
+.logo { flex: none; width: 2.6rem; height: 2.4rem; }
+.brand { font: 800 1.6rem/1 var(--font); white-space: nowrap; }
+.brand-ask { color: var(--mango); }
 
 .units { display: flex; flex: none; padding: 3px; gap: 3px; background: var(--tint); border-radius: var(--r); }
 .units button { font: 700 0.9rem/1 var(--font); padding: 0 0.8rem; min-height: 44px; background: transparent; color: var(--ink); border: 0; border-radius: calc(var(--r) - 3px); cursor: pointer; }
@@ -248,13 +249,35 @@ a.button { display: inline-block; text-decoration: none; }
 
 /* Landing page. The question sits straight on the blue, beside a barrel that answers it. */
 .hero { padding-bottom: 1.25rem; }
+/* The hero is night-navy with the barrel blue glowing behind the example, so the white card and the mango stand out. */
+.hero.sea {
+  --sheet: #0a1230; --ink-soft: #c3cdef; --tint: rgb(255 255 255 / 0.1); --tint-more: rgb(255 255 255 / 0.18);
+  background:
+    radial-gradient(46rem 30rem at 78% 38%, rgb(29 63 187 / 0.85), transparent 70%),
+    radial-gradient(30rem 22rem at 8% 0%, rgb(29 63 187 / 0.4), transparent 70%),
+    #0a1230;
+}
+.pill { display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.4rem 0.9rem; border-radius: 999px; background: var(--tint); font-size: 0.9rem; font-weight: 700; }
+.pill::before { content: ''; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--mango); }
+.h1-ask { color: var(--mango); }
+.pitch-go { display: grid; gap: 0.75rem; width: 100%; }
+.ticks { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-size: 0.95rem; color: var(--ink-soft); }
+.ticks li::before { content: '✓' / ''; margin-right: 0.5rem; color: var(--mango); font-weight: 800; }
 .hero-plate { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; padding: 1rem min(1.25rem, 5vw); }
 .pitch { display: grid; gap: 1.1rem; align-content: center; justify-items: start; }
 .pitch h1 { font: 800 min(17vw, 4.5rem)/0.94 var(--font); letter-spacing: -0.025em; text-wrap: balance; }
 .lead { font-size: 1.1875rem; line-height: 1.45; max-width: 30em; }
 a.button-big { display: inline-grid; place-items: center; padding-inline: 1.75rem; }
 .pitch .button-big { width: 100%; }
-.demo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-content: start; }
+/* The example is the loudest thing on the blue: one pale card holding the barrel, its answer and the things to try.
+   It renames the colours back to dark-on-pale, in light and dark appearance alike. */
+.demo {
+  --sheet: #ffffff; --ink: #101b3d; --ink-soft: #46527a; --alert: #b3123f;
+  --tint: #e3ebfd; --tint-more: #cddbfb; --action: #1d3fbb; --action-more: #16318f; --on-action: #ffffff;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-content: start;
+  padding: 0.75rem 0.75rem 1rem; border-radius: calc(var(--r) + 6px); background: #ffffff; color: var(--ink);
+  box-shadow: 0 1.5rem 4rem rgb(3 8 30 / 0.55);
+}
 .demo .answer { font-size: 1.45rem; }
 .demo .verdict { gap: 0.5rem; }
 /* Under the buttons, with room kept for a reply, so trying things never moves them from under a thumb. */
@@ -272,6 +295,14 @@ a.button-big { display: inline-grid; place-items: center; padding-inline: 1.75re
 .know dt { font: 800 1.1875rem/1.25 var(--font); margin-bottom: 0.25rem; }
 .know dd { color: var(--ink-soft); }
 .last { margin-top: 4.5rem; padding: 2.5rem 1.25rem; }
+/* Photographs. No text sits on them except in the last band, where the blue is laid over the boxes thickly enough for white type. */
+.photo { display: block; width: 100%; height: auto; border-radius: var(--r); object-fit: cover; background: var(--tint); }
+.photo-crop { aspect-ratio: 4 / 3; object-position: 50% 62%; }
+.photo-tall { aspect-ratio: 4 / 5; object-position: 50% 45%; }
+.scene { max-width: 68rem; margin: 0 auto; padding: 1.25rem 1.25rem 0; }
+.band + .scene { padding-top: 4rem; }
+.scene .photo { aspect-ratio: 3 / 2; }
+.last { background-image: linear-gradient(rgb(29 63 187 / 0.88), rgb(29 63 187 / 0.88)), url('./assets/photos/boxes-720.webp'); background-size: cover; background-position: center; }
 .last-plate { display: grid; gap: 1.25rem; justify-items: start; max-width: 65.5rem; margin: 0 auto; }
 main:has(.last) + .foot { margin-top: 0; padding-top: 1.75rem; }
 
@@ -291,14 +322,24 @@ main:has(.last) + .foot { margin-top: 0; padding-top: 1.75rem; }
   .ways .by-hand:has([aria-expanded='true']), .ways > .item-form { grid-column: 1 / -1; }
 
   .hero { padding-bottom: 3rem; }
-  .hero-plate { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 3rem; max-width: 68rem; margin: 0 auto; padding: 1.5rem 1.25rem; }
+  .hero-plate { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; max-width: 68rem; margin: 0 auto; padding: 1.5rem 1.25rem; }
   .pitch h1 { font-size: clamp(5rem, 8.6vw, 7rem); }
   .lead { font-size: 1.3125rem; }
   .demo .answer { font-size: 1.6rem; }
+  .demo { padding: 1.25rem 1.25rem 1.5rem; }
   .pitch .button-big { width: auto; }
+  .pitch-go { display: flex; flex-wrap: wrap; width: auto; }
   .band { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 3.5rem; padding-top: 6rem; }
+  /* The photo takes the whole left side; the heading and the four answers sit together beside its middle. */
+  .band-pic { column-gap: 3.5rem; row-gap: 1.75rem; }
+  .band-pic .photo { grid-column: 1; grid-row: 1 / span 2; }
+  .band-pic h2 { grid-column: 2; grid-row: 1; align-self: end; }
+  .band-pic .know { grid-column: 2; grid-row: 2; align-self: start; }
   .know { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .last { margin-top: 6rem; padding-block: 3.5rem; }
+  .last { margin-top: 6rem; padding-block: 5rem; background-image: linear-gradient(rgb(29 63 187 / 0.88), rgb(29 63 187 / 0.88)), url('./assets/photos/boxes-1280.webp'); }
+  .scene { padding-top: 2rem; }
+  .band + .scene { padding-top: 6rem; }
+  .scene .photo { aspect-ratio: 21 / 9; object-position: 50% 40%; }
   .last-plate { display: flex; align-items: center; justify-content: space-between; }
 }
 
@@ -328,4 +369,5 @@ main:has(.last) + .foot { margin-top: 0; padding-top: 1.75rem; }
   .print-only-inline { display: inline; }
   .layout { display: block; }
   .masthead.sea { --ink: #101b3d; background: none; padding: 0; min-height: 0; }
+  .brand-ask { color: inherit; }
 }
