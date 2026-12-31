@@ -7,10 +7,11 @@ import type { RigidItem, SoftItem } from '../packing/types'
 import { ItemList } from './ItemList'
 
 const rice: RigidItem = { id: 'rice', name: 'Rice, 10 lb bag', w: 380, d: 250, h: 90, weight: 4536, qty: 3, source: 'guess' }
+const beans: RigidItem = { id: 'beans', name: 'Beans', w: 200, d: 200, h: 100, weight: 900, qty: 1, source: 'guess' }
 const clothes: SoftItem = { id: 'clothes', name: 'Clothes', volume: 15_000_000, weight: 3000, qty: 2, source: 'guess' }
 
-function Editable() {
-  const [list, setList] = useState({ rigid: [rice], soft: [clothes] })
+function Editable({ rigid = [rice] }: { rigid?: RigidItem[] }) {
+  const [list, setList] = useState({ rigid, soft: [clothes] })
   return <ItemList {...list} units="imperial" colourOf={() => '#C8102E'} inkOf={() => '#FFFFFF'} letterOf={() => 'A'} onChange={setList} />
 }
 
@@ -47,11 +48,14 @@ describe('ItemList', () => {
   })
 
   it('follows the line when saving it as soft moves it down the list', async () => {
-    render(<Editable />)
+    render(<Editable rigid={[rice, beans]} />)
     await userEvent.click(editRice())
     await userEvent.click(screen.getByLabelText(/^Soft/))
     await userEvent.click(screen.getByRole('button', { name: 'Save' }))
-    expect(editRice().closest('li')).toHaveTextContent('Fills the gaps')
+    const lines = screen.getAllByRole('listitem')
+    expect(lines[0]).toHaveTextContent('Beans')
+    expect(lines[1]).toHaveTextContent('Rice, 10 lb bag')
+    expect(lines[1]).toHaveTextContent('Fills the gaps')
     expect(editRice()).toHaveFocus()
   })
 })
