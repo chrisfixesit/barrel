@@ -3,7 +3,7 @@
 **Will it all fit?** Barrel packs what you're sending home into a shipping
 barrel or box in 3D, on your phone, and tells you plainly whether it fits.
 
-**Try it:** https://preview-bpzv--will-it-fit.amplify.app
+**Try it:** https://will-it-fit.amplify.app
 
 Built for the AWS Builder Center "Amplify Your Ideas" competition, in the
 Daily life enhancement category.
