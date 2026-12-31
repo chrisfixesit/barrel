@@ -23,8 +23,10 @@ const TRY = [
 
 /** What the sentence beside it turns into. Typed things come back as guesses, so these are marked as guesses. */
 const guess = <T extends RigidItem | SoftItem>(item: T): T => ({ ...item, source: 'guess' })
-const SAID_RIGID = ['ex-rice', 'ex-tins'].map((id) => guess(EXAMPLE.rigid.find((item) => item.id === id)!))
-const SAID_SOFT = EXAMPLE.soft.filter((item) => item.id === 'ex-clothes').map(guess)
+const SAID = ['ex-tins', 'ex-rice', 'ex-clothes']
+const said = (item: { id: string }) => SAID.includes(item.id)
+const SAID_RIGID = EXAMPLE.rigid.filter(said).map(guess)
+const SAID_SOFT = EXAMPLE.soft.filter(said).map(guess)
 const saidIndex = (id: string) => SAID_RIGID.findIndex((item) => item.id === id)
 
 /** A barrel that is really packed, by the same engine the app uses. Nothing here is saved. */

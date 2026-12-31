@@ -27,6 +27,16 @@ describe('Landing', () => {
     expect(screen.getAllByRole('link', { name: 'Open my list' })).toHaveLength(2)
   })
 
+  it('turns the sentence into a full line for each thing it names', () => {
+    show()
+    const lines = [...document.querySelectorAll('.said .line')].map((line) => line.textContent)
+    expect(lines).toHaveLength(3)
+    for (const name of ['3 × Rice, 10 lb bag', '2 × Luncheon meat, case of 12 tins', '2 × Clothes for one child']) {
+      expect(lines.some((line) => line?.includes(name))).toBe(true)
+    }
+    expect(lines.join()).not.toMatch(/undefined|NaN/)
+  })
+
   it('really repacks the example when something is added, and never saves it', async () => {
     show()
     expect(await screen.findByText('Fits, with room to spare')).toBeInTheDocument()
