@@ -1,5 +1,6 @@
 import type { CloseFit } from '../packing/closeFit'
 import type { LeftOut, RigidItem, SoftItem, Verdict, Vessel } from '../packing/types'
+import type { LoadResult } from '../packing/load'
 import type { Suggestion } from '../state/compute'
 import { formatLength, formatWeight, fromMm } from '../units'
 import type { UnitSystem } from '../units'
@@ -69,4 +70,29 @@ export function totalsText(rigid: RigidItem[], soft: SoftItem[], units: UnitSyst
   const weight = items.reduce((sum, item) => sum + item.qty * item.weight, 0)
   const count = `${things} ${things === 1 ? 'thing' : 'things'}`
   return weight > 0 ? `${count}, about ${formatWeight(weight, units)}` : count
+}
+
+/** Where a line ended up, and whether any of it stayed behind. */
+export type Where = { text: string; out: boolean }
+
+const howMany = (count: number, of: number) => (count < of ? `${count}` : of === 1 ? '' : of === 2 ? 'Both' : `All ${of}`)
+
+/**
+ * One short line for the list: how many of this item went in, into which
+ * barrel or box when there are several, and how many were left out.
+ */
+export function whereText(item: Pick<RigidItem | SoftItem, 'id' | 'qty'>, vessels: Vessel[], result: Pick<LoadResult, 'perVessel' | 'leftOut'>): Where {
+  const counts = result.perVessel.map((packed) => packed.placed.filter((p) => p.itemId === item.id).length + (packed.softPlaced[item.id] ?? 0))
+  const out = result.leftOut.filter((l) => l.itemId === item.id).length
+  const holding = counts.map((count, i) => ({ count, i })).filter((c) => c.count > 0)
+  const several = vessels.length > 1
+
+  const parts = holding.map(({ count, i }) => {
+    const place = several ? `${vessels[i].shape} ${i + 1}` : `the ${vessels[i].shape}`
+    // "All 3 in" only reads right when one barrel or box holds every one of them.
+    const lead = holding.length === 1 && out === 0 ? howMany(count, item.qty) : `${count}`
+    return lead ? `${lead} in ${place}` : `In ${place}`
+  })
+  if (out > 0) parts.push(holding.length === 0 ? (item.qty === 1 ? 'Left out' : `${howMany(out, item.qty)} left out`) : `${out} left out`)
+  return { text: parts.join(', '), out: out > 0 }
 }

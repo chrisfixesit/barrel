@@ -17,7 +17,7 @@ import { hasSaved } from '../state/storage'
 import { UndoBar } from './UndoBar'
 import { Verdict } from './Verdict'
 import { VesselPicker } from './VesselPicker'
-import { answerText, totalsText } from './words'
+import { answerText, totalsText, whereText } from './words'
 
 const PackView = lazy(() => import('./PackView'))
 
@@ -172,7 +172,10 @@ export function Home() {
             {count > 0 && <p>{totalsText(doc.rigid, doc.soft, doc.units)}</p>}
           </div>
           <p className="print-only">Packing list for {doc.vessels.map((v) => v.name).join(', ')}. {totalsText(doc.rigid, doc.soft, doc.units)}.</p>
-          <ItemList rigid={doc.rigid} soft={doc.soft} units={doc.units} colourOf={colourOf} inkOf={inkOf} letterOf={letterOf} onChange={changeList} />
+          <ItemList rigid={doc.rigid} soft={doc.soft} units={doc.units} colourOf={colourOf} inkOf={inkOf} letterOf={letterOf}
+            whereOf={result && !busy ? (id) => { const item = [...doc.rigid, ...doc.soft].find((i) => i.id === id); return item && whereText(item, doc.vessels, result) } : undefined}
+            onChange={changeList}
+          />
           {count > 0 && <ShareBar doc={doc} />}
           {count > 0 && !isExample(doc) && (
             <button type="button" id="clear-list" className="button button-quiet button-danger" onClick={() => takeAway({ rigid: [], soft: [] }, 'List cleared.', 'clear-list')}>

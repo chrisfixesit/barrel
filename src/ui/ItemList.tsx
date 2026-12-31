@@ -1,9 +1,11 @@
 import { checkTier } from '../checks'
 import { useState } from 'react'
+import { MAX_QTY } from '../packing/types'
 import type { RigidItem, SoftItem, Source } from '../packing/types'
 import { formatVolume, fromMm } from '../units'
 import type { UnitSystem } from '../units'
 import { ItemForm } from './ItemForm'
+import type { Where } from './words'
 
 type Item = RigidItem | SoftItem
 type Props = {
@@ -14,6 +16,8 @@ type Props = {
   inkOf(itemId: string): string
   /** The letter this line shares with its boxes in the 3D view. */
   letterOf(itemId: string): string
+  /** Where each line ended up once packed. Leave out while there is no answer yet. */
+  whereOf?(itemId: string): Where | undefined
   /** Leave out to show the list with nothing to edit. */
   onChange?(next: { rigid: RigidItem[]; soft: SoftItem[] }): void
 }
@@ -31,7 +35,7 @@ function sizeOf(item: Item, units: UnitSystem): string {
 }
 
 /** The packing list. Each line says where its size came from; guesses look different from facts. */
-export function ItemList({ rigid, soft, units, colourOf, inkOf, letterOf, onChange }: Props) {
+export function ItemList({ rigid, soft, units, colourOf, inkOf, letterOf, whereOf, onChange }: Props) {
   const [editing, setEditing] = useState<string | null>(null)
   const items: Item[] = [...rigid, ...soft]
 
@@ -41,6 +45,13 @@ export function ItemList({ rigid, soft, units, colourOf, inkOf, letterOf, onChan
     const all = merged.some((item) => item.id === next.id) ? merged : [...rest, next]
     onChange?.({ rigid: all.filter((i): i is RigidItem => !isSoft(i)), soft: all.filter(isSoft) })
     setEditing(null)
+  }
+
+  /** One more or one fewer of a line. Counting the last one down takes the line off the list. */
+  function count(item: Item, by: 1 | -1) {
+    if (item.qty + by < 1) return remove(item.id)
+    const next = { ...item, qty: Math.min(MAX_QTY, item.qty + by) }
+    onChange?.({ rigid: rigid.map((i) => (i.id === item.id ? (next as RigidItem) : i)), soft: soft.map((i) => (i.id === item.id ? (next as SoftItem) : i)) })
   }
 
   function remove(id: string) {
@@ -61,7 +72,8 @@ export function ItemList({ rigid, soft, units, colourOf, inkOf, letterOf, onChan
             </span>
           )}
           <div className="line-main">
-            <p className="line-name"><span className="line-qty">{item.qty} × </span><span>{item.name}</span></p>
+            <p className="line-name"><span className={onChange ? 'line-qty print-only-inline' : 'line-qty'}>{item.qty} × </span><span>{item.name}</span></p>
+            {whereOf?.(item.id) && <p className={whereOf(item.id)!.out ? 'line-where line-where-out' : 'line-where'}>{whereOf(item.id)!.text}</p>}
             {checkTier(item) && <p className="line-check">{CHECK_WORDS[checkTier(item)!]}</p>}
             <p className="line-size">
               {sizeOf(item, units)}
@@ -72,6 +84,11 @@ export function ItemList({ rigid, soft, units, colourOf, inkOf, letterOf, onChan
             <span className={`tag tag-${item.source}`}>{(onChange ? SOURCE_WORDS : SHARED_WORDS)[item.source]}</span>
             {onChange && (
               <>
+              <div className="stepper" role="group" aria-label={`How many ${item.name}`}>
+                <button type="button" onClick={() => count(item, -1)} aria-label={item.qty === 1 ? `Remove ${item.name}, the last one` : `One fewer ${item.name}`}>−</button>
+                <span aria-live="polite"><span className="visually-hidden">{item.name}: </span>{item.qty}</span>
+                <button type="button" onClick={() => count(item, 1)} disabled={item.qty >= MAX_QTY} aria-label={`One more ${item.name}`}>+</button>
+              </div>
               <button type="button" className="button button-quiet" onClick={() => setEditing(editing === item.id ? null : item.id)} aria-expanded={editing === item.id}>
                 Edit<span className="visually-hidden"> {item.name}</span>
               </button>

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { answerText, closeFitLines, heavyText, leftOutLines, sizeText, suggestionText, totalsText } from './words'
+import { answerText, closeFitLines, heavyText, leftOutLines, sizeText, suggestionText, totalsText, whereText } from './words'
+import { packLoad } from '../packing/load'
 import { vesselById } from '../catalogue/vessels'
 import { rigid, soft } from '../packing/testkit'
 
@@ -63,5 +64,34 @@ describe('the answer in words', () => {
   it('totals the list in things and weight', () => {
     expect(totalsText([rigid('a', 1, 1, 1, 3, { weight: 1000 })], [soft('c', 1, 2, { weight: 500 })], 'metric')).toBe('5 things, about 4 kg')
     expect(totalsText([rigid('a', 1, 1, 1, 1, { weight: 0 })], [], 'imperial')).toBe('1 thing')
+  })
+})
+
+describe('whereText', () => {
+  const barrel = vesselById('barrel-55')
+  const box = vesselById('box-eo')
+  const tins = rigid('tins', 330, 245, 86, 2)
+  const towels = soft('towels', 11_300_000, 1)
+
+  it('says a line is in when all of it went in', () => {
+    const result = packLoad([barrel], [tins], [towels])
+    expect(whereText(tins, [barrel], result)).toEqual({ text: 'Both in the barrel', out: false })
+    expect(whereText(towels, [barrel], result)).toEqual({ text: 'In the barrel', out: false })
+    expect(whereText({ ...tins, qty: 3 }, [barrel], packLoad([barrel], [{ ...tins, qty: 3 }], []))).toEqual({ text: 'All 3 in the barrel', out: false })
+  })
+
+  it('says how many stayed behind', () => {
+    const oil = rigid('oil', 147, 145, 311, 18, { keepUpright: true })
+    const result = packLoad([barrel], [oil], [])
+    expect(whereText(oil, [barrel], result)).toEqual({ text: '10 in the barrel, 8 left out', out: true })
+    const sofa = rigid('sofa', 2000, 900, 800, 1)
+    expect(whereText(sofa, [barrel], packLoad([barrel], [sofa], []))).toEqual({ text: 'Left out', out: true })
+    expect(whereText({ ...sofa, qty: 2 }, [box], packLoad([box], [{ ...sofa, qty: 2 }], []))).toEqual({ text: 'Both left out', out: true })
+  })
+
+  it('names which one holds what when there are several', () => {
+    const oil = rigid('oil', 147, 145, 311, 14, { keepUpright: true })
+    const result = packLoad([barrel, box], [oil], [])
+    expect(whereText(oil, [barrel, box], result)).toEqual({ text: '10 in barrel 1, 4 in box 2', out: false })
   })
 })
