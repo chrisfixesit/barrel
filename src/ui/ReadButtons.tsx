@@ -45,8 +45,7 @@ export function ReadButtons({ onItems, read = readItems }: Props) {
     <section className="read" aria-busy={busy}>
       <input
         ref={fileInput}
-        id={`${id}-file`}
-        className="visually-hidden"
+        hidden
         type="file"
         accept="image/*"
         multiple

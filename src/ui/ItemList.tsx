@@ -39,12 +39,18 @@ export function ItemList({ rigid, soft, units, colourOf, inkOf, letterOf, whereO
   const [editing, setEditing] = useState<string | null>(null)
   const items: Item[] = [...rigid, ...soft]
 
+  // The form goes when an edit ends, so the keyboard returns to the button that opened it.
+  function finish(id: string) {
+    setEditing(null)
+    document.getElementById(`edit-${id}`)?.focus()
+  }
+
   function replace(next: Item) {
     const rest = items.filter((item) => item.id !== next.id)
     const merged = items.map((item) => (item.id === next.id ? next : item))
     const all = merged.some((item) => item.id === next.id) ? merged : [...rest, next]
     onChange?.({ rigid: all.filter((i): i is RigidItem => !isSoft(i)), soft: all.filter(isSoft) })
-    setEditing(null)
+    finish(next.id)
   }
 
   /** One more or one fewer of a line. Counting the last one down takes the line off the list. */
@@ -92,7 +98,7 @@ export function ItemList({ rigid, soft, units, colourOf, inkOf, letterOf, whereO
                 <span aria-live="polite"><span className="visually-hidden">{item.name}: </span>{item.qty}</span>
                 <button type="button" onClick={() => count(item, 1)} aria-disabled={item.qty >= MAX_QTY} aria-label={`One more ${item.name}`}>+</button>
               </div>
-              <button type="button" className="button button-quiet" onClick={() => setEditing(editing === item.id ? null : item.id)} aria-expanded={editing === item.id}>
+              <button type="button" id={`edit-${item.id}`} className="button button-quiet" onClick={() => setEditing(editing === item.id ? null : item.id)} aria-expanded={editing === item.id}>
                 Edit<span className="visually-hidden"> {item.name}</span>
               </button>
               <button type="button" id={`remove-${item.id}`} className="button button-quiet button-danger" onClick={() => remove(item.id)}>
@@ -101,7 +107,7 @@ export function ItemList({ rigid, soft, units, colourOf, inkOf, letterOf, whereO
               </>
             )}
           </div>
-          {editing === item.id && <ItemForm units={units} initial={item} onSubmit={replace} onCancel={() => setEditing(null)} />}
+          {editing === item.id && <ItemForm units={units} initial={item} onSubmit={replace} onCancel={() => finish(item.id)} />}
         </li>
       ))}
     </ul>
