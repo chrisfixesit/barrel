@@ -10,19 +10,19 @@ describe('ViewControls', () => {
     expect(screen.getAllByRole('button').map((b) => b.getAttribute('aria-label'))).toEqual(['Turn left', 'Turn right'])
   })
 
-  it('offers Pause while the view turns, and Play once it is still', () => {
+  it('offers to stop while the view turns, and to start once it is still', () => {
     const { rerender } = render(<ViewControls onTurn={() => {}} spin={{ turning: true, toggle: () => {} }} />)
-    expect(screen.getByRole('button', { name: 'Pause the turning' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Stop turning' })).toBeInTheDocument()
     rerender(<ViewControls onTurn={() => {}} spin={{ turning: false, toggle: () => {} }} />)
-    expect(screen.getByRole('button', { name: 'Play the turning' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Play the turning' })).not.toHaveAttribute('aria-pressed')
+    expect(screen.getByRole('button', { name: 'Start turning' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Start turning' })).not.toHaveAttribute('aria-pressed')
   })
 
   it('comes first and works from the keyboard', async () => {
     const toggle = vi.fn()
     render(<ViewControls onTurn={() => {}} spin={{ turning: true, toggle }} />)
     await userEvent.tab()
-    expect(screen.getByRole('button', { name: 'Pause the turning' })).toHaveFocus()
+    expect(screen.getByRole('button', { name: 'Stop turning' })).toHaveFocus()
     await userEvent.keyboard('{Enter}')
     expect(toggle).toHaveBeenCalledTimes(1)
   })

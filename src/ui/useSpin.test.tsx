@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { act, renderHook } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { useSpin } from './useSpin'
+import { spinStep, useSpin } from './useSpin'
 
 /** Pretend the person has, or has not, asked their device for less motion. */
 function lessMotion(asked: boolean) {
@@ -47,3 +47,18 @@ describe('useSpin', () => {
     expect(result.current.turning).toBe(false)
   })
 })
+
+describe('spinStep', () => {
+  const turnOver = (seconds: number, framesASecond: number) =>
+    Array.from({ length: seconds * framesASecond }).reduce<number>((angle) => angle + spinStep(1 / framesASecond), 0)
+
+  it('makes one full turn in 20 seconds, whatever the screen draws at', () => {
+    expect(turnOver(20, 60)).toBeCloseTo(Math.PI * 2, 5)
+    expect(turnOver(20, 120)).toBeCloseTo(Math.PI * 2, 5)
+  })
+
+  it('does not jump when drawing picks up again after a gap', () => {
+    expect(spinStep(30)).toBe(spinStep(0.1))
+  })
+})
+

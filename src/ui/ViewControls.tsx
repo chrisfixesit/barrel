@@ -31,7 +31,7 @@ export function ViewControls({ onTurn, spin }: Props) {
     <>
       {spin && (
         // In the top corner, clear of the barrel. The name says what a press will do, so it needs no pressed state as well.
-        <button type="button" className="turn turn-spin" aria-label={spin.turning ? 'Pause the turning' : 'Play the turning'} onClick={spin.toggle}>
+        <button type="button" className="turn turn-spin" aria-label={spin.turning ? 'Stop turning' : 'Start turning'} onClick={spin.toggle}>
           {spin.turning ? <PauseIcon /> : <PlayIcon />}
         </button>
       )}

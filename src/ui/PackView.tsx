@@ -3,9 +3,9 @@ import { Edges, OrbitControls } from '@react-three/drei'
 import { Component, useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { CanvasTexture, DoubleSide, MathUtils, SRGBColorSpace } from 'three'
-import type { Mesh } from 'three'
+import type { Group, Mesh } from 'three'
 import type { Placement, Vessel } from '../packing/types'
-import { useSpin } from './useSpin'
+import { spinStep, useSpin } from './useSpin'
 import { ViewControls } from './ViewControls'
 
 const M = 0.001 // millimetres to scene units
@@ -120,8 +120,15 @@ function PackedBox({ at, size, from, delay, children }: BoxProps) {
 }
 
 const TURN = Math.PI / 4
-/** One full turn in about 20 seconds: the controls count 2 as a turn in 30. */
-const SPIN_SPEED = 3
+
+/** Turns what stands on it, by the clock. It stops on the spot: the camera's glide plays no part. */
+function Turntable({ turning, children }: { turning: boolean; children: ReactNode }) {
+  const table = useRef<Group>(null)
+  useFrame((_, delta) => {
+    if (turning && table.current) table.current.rotation.y += spinStep(delta)
+  })
+  return <group ref={table}>{children}</group>
+}
 
 type Turnable = { getAzimuthalAngle(): number; setAzimuthalAngle(angle: number): void; update(): void }
 
@@ -159,6 +166,7 @@ export default function PackView({ vessel, placed, colourOf, letterOf, inkOf, dr
           <Canvas camera={{ position: [distance * 0.72, height / 2 + distance * 0.42, distance * 0.72], fov: 24 }} flat dpr={[1, 2]} frameloop={seen ? 'always' : 'never'}>
             <ambientLight intensity={2.1} />
             <directionalLight position={[2, 5, 3]} intensity={1.3} />
+            <Turntable turning={spin.turning}>
             <Shell vessel={vessel} />
             {placed.map((p, order) => {
               const fill = colourOf(p.itemId)
@@ -182,7 +190,8 @@ export default function PackView({ vessel, placed, colourOf, letterOf, inkOf, dr
                 </PackedBox>
               )
             })}
-            <OrbitControls ref={controls as never} target={[0, height / 2, 0]} enablePan={false} enableZoom={false} autoRotate={spin.turning} autoRotateSpeed={SPIN_SPEED} onStart={spin.stop} minDistance={distance * 0.5} maxDistance={distance * 1.8} />
+            </Turntable>
+            <OrbitControls ref={controls as never} target={[0, height / 2, 0]} enablePan={false} enableZoom={false} onStart={spin.stop} minDistance={distance * 0.5} maxDistance={distance * 1.8} />
           </Canvas>
         </div>
         <ViewControls onTurn={(by) => turn(by * TURN)} spin={wantsSpin ? spin : undefined} />
