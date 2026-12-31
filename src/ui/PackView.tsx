@@ -1,10 +1,12 @@
 import { Canvas, useFrame } from '@react-three/fiber'
 import { Edges, OrbitControls } from '@react-three/drei'
-import { Component, useRef, useState } from 'react'
+import { Component, useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { CanvasTexture, DoubleSide, MathUtils, SRGBColorSpace } from 'three'
-import type { Mesh } from 'three'
+import type { Group, Mesh } from 'three'
 import type { Placement, Vessel } from '../packing/types'
+import { spinStep, useSpin } from './useSpin'
+import { ViewControls } from './ViewControls'
 
 const M = 0.001 // millimetres to scene units
 
@@ -60,6 +62,8 @@ type Props = {
   inkOf?: (itemId: string) => string
   /** Let the boxes drop in one after another. Left still for anyone who asks for less motion. */
   drop?: boolean
+  /** Turn slowly without being asked, with a button to pause it. For a demo, never for someone's own list. */
+  spin?: boolean
 }
 
 const faces = new Map<string, CanvasTexture | null>()
@@ -117,17 +121,19 @@ function PackedBox({ at, size, from, delay, children }: BoxProps) {
 
 const TURN = Math.PI / 4
 
-const TurnIcon = () => (
-  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="square">
-    <path d="M9 5 4 10l5 5" />
-    <path d="M5 10h9a5.5 5.5 0 0 1 0 11h-3" />
-  </svg>
-)
+/** Turns what stands on it, by the clock. It stops on the spot: the camera's glide plays no part. */
+function Turntable({ turning, children }: { turning: boolean; children: ReactNode }) {
+  const table = useRef<Group>(null)
+  useFrame((_, delta) => {
+    if (turning && table.current) table.current.rotation.y += spinStep(delta)
+  })
+  return <group ref={table}>{children}</group>
+}
 
 type Turnable = { getAzimuthalAngle(): number; setAzimuthalAngle(angle: number): void; update(): void }
 
 /** The packed barrel or box. Drag to turn it. Packing z is up; the scene's y is up. */
-export default function PackView({ vessel, placed, colourOf, letterOf, inkOf, drop = false }: Props) {
+export default function PackView({ vessel, placed, colourOf, letterOf, inkOf, drop = false, spin: wantsSpin = false }: Props) {
   const height = (vessel.shape === 'barrel' ? vessel.innerHeight : vessel.h) * M
   const across = (vessel.shape === 'barrel' ? vessel.innerDiameter : Math.max(vessel.w, vessel.d)) * M
   // A box's origin is a floor corner; centre it on the scene like the barrel.
@@ -135,7 +141,18 @@ export default function PackView({ vessel, placed, colourOf, letterOf, inkOf, dr
   const distance = Math.max(height, across) * 2.75
   const controls = useRef<Turnable | null>(null)
   const [falls] = useState(() => drop && !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const spin = useSpin(wantsSpin)
+  // A view that turns by itself stops drawing while it is off screen, to spare a phone's battery.
+  const view = useRef<HTMLDivElement>(null)
+  const [seen, setSeen] = useState(true)
+  useEffect(() => {
+    if (!wantsSpin || !view.current || typeof IntersectionObserver !== 'function') return
+    const watcher = new IntersectionObserver(([entry]) => setSeen(entry.isIntersecting))
+    watcher.observe(view.current)
+    return () => watcher.disconnect()
+  }, [wantsSpin])
   const turn = (by: number) => {
+    spin.stop()
     const c = controls.current
     if (!c) return
     c.setAzimuthalAngle(c.getAzimuthalAngle() + by)
@@ -145,10 +162,11 @@ export default function PackView({ vessel, placed, colourOf, letterOf, inkOf, dr
   return (
     <Fallback>
       <div className="view-wrap">
-        <div className="view" role="img" aria-label={`3D view of the packed ${vessel.name}. Each box carries the letter of its line on the list.`}>
-          <Canvas camera={{ position: [distance * 0.72, height / 2 + distance * 0.42, distance * 0.72], fov: 24 }} flat dpr={[1, 2]}>
+        <div ref={view} className="view" role="img" aria-label={`3D view of the packed ${vessel.name}. Each box carries the letter of its line on the list.`}>
+          <Canvas camera={{ position: [distance * 0.72, height / 2 + distance * 0.42, distance * 0.72], fov: 24 }} flat dpr={[1, 2]} frameloop={seen ? 'always' : 'never'}>
             <ambientLight intensity={2.1} />
             <directionalLight position={[2, 5, 3]} intensity={1.3} />
+            <Turntable turning={spin.turning}>
             <Shell vessel={vessel} />
             {placed.map((p, order) => {
               const fill = colourOf(p.itemId)
@@ -172,13 +190,11 @@ export default function PackView({ vessel, placed, colourOf, letterOf, inkOf, dr
                 </PackedBox>
               )
             })}
-            <OrbitControls ref={controls as never} target={[0, height / 2, 0]} enablePan={false} enableZoom={false} minDistance={distance * 0.5} maxDistance={distance * 1.8} />
+            </Turntable>
+            <OrbitControls ref={controls as never} target={[0, height / 2, 0]} enablePan={false} enableZoom={false} onStart={spin.stop} minDistance={distance * 0.5} maxDistance={distance * 1.8} />
           </Canvas>
         </div>
-        <div className="view-turn">
-          <button type="button" className="turn" aria-label="Turn left" onClick={() => turn(-TURN)}><TurnIcon /></button>
-          <button type="button" className="turn turn-right" aria-label="Turn right" onClick={() => turn(TURN)}><TurnIcon /></button>
-        </div>
+        <ViewControls onTurn={(by) => turn(by * TURN)} spin={wantsSpin ? spin : undefined} />
       </div>
     </Fallback>
   )
