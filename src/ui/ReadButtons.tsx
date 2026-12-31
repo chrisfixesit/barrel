@@ -18,6 +18,9 @@ export function ReadButtons({ onItems, read = readItems }: Props) {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [notes, setNotes] = useState<string[]>([])
+  // Enter sends only where there is a mouse or trackpad, so a real keyboard with Shift for a new line.
+  // A phone's keyboard has no Shift and Enter, so there Enter stays a new line and the button sends.
+  const [enterSends] = useState(() => typeof window.matchMedia === 'function' && window.matchMedia('(pointer: fine)').matches)
 
   async function run(input: { text?: string; files?: File[] }) {
     setBusy(true)
@@ -64,6 +67,7 @@ export function ReadButtons({ onItems, read = readItems }: Props) {
         <label htmlFor={`${id}-text`}>Or type what you're sending</label>
         <p className="hint" id={`${id}-text-hint`}>
           Write it the way you'd say it. We work out each item and its size, and add them to your list below.
+          {enterSends && <> Press Enter to send. Shift and Enter starts a new line.</>}
         </p>
         <textarea
           ref={textInput}
@@ -73,10 +77,9 @@ export function ReadButtons({ onItems, read = readItems }: Props) {
           value={text}
           placeholder="For example: 4 bags of rice 10 lb, a box 18 x 12 x 10 in, clothes for three children"
           onChange={(e) => setText(e.target.value)}
-          // Enter sends the list, as people expect of a box they type into. Shift and Enter starts a new line.
-          enterKeyHint="send"
+          enterKeyHint={enterSends ? 'send' : undefined}
           onKeyDown={(e) => {
-            if (e.key !== 'Enter' || e.shiftKey || e.nativeEvent.isComposing) return
+            if (!enterSends || e.key !== 'Enter' || e.shiftKey || e.nativeEvent.isComposing) return
             e.preventDefault()
             send()
           }}
