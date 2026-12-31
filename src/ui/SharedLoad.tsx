@@ -24,7 +24,7 @@ export function SharedLoad({ hash, onCopy, View }: Props) {
     return (
       <main className="layout layout-single" tabIndex={-1}>
         <section className="stage">
-          <h1 className="answer">We couldn't find that barrel</h1>
+          <h1 className="answer">We couldn't find that list</h1>
           <p>The link may have been cut short when it was sent. Ask for it again, or start your own.</p>
           <p><a className="button button-solid" href="/">Pack your own</a></p>
         </section>

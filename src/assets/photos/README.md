@@ -9,6 +9,8 @@ These files are not covered by the repo's MIT licence. Each belongs to its photo
 | `taping-*.webp` | Hands taping a cardboard box shut | [Pexels](https://www.pexels.com), downloaded by Christopher Corbin, 31 Dec 2026. Photo page not recorded. | [Pexels licence](https://www.pexels.com/license/) |
 | `boxes-*.webp` | A room of cardboard boxes, behind the closing band | [Pexels](https://www.pexels.com), downloaded by Christopher Corbin, 31 Dec 2026. Photo page not recorded. | [Pexels licence](https://www.pexels.com/license/) |
 
+The label on the barrel was repainted for this project to spell Georgetown correctly.
+
 Each photo is kept at two widths, resized from the original and saved as WebP. The page picks one with `srcset` and loads them lazily.
 
 The sources are as Christopher reported them. The individual Pexels page for each photo was not recorded; add the link to its row if a photographer credit is ever wanted.

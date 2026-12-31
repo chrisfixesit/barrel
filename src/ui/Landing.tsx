@@ -111,7 +111,7 @@ function Photo({ small, large, widths, sizes, width, height, alt, shape }: {
 /** The front door: the question, a barrel that answers it, and the way in. */
 export function Landing() {
   const [returning] = useState(() => hasOwnList({ getItem: (key) => window.localStorage.getItem(key) }))
-  const start = returning ? 'Open my list' : 'Pack my barrel'
+  const start = returning ? 'Open my list' : 'Start packing'
 
   return (
     <main tabIndex={-1}>
@@ -193,7 +193,7 @@ export function Landing() {
           </div>
           <div>
             <dt>What to send with it</dt>
-            <dd>A link to the packed barrel, or a packing list you can print.</dd>
+            <dd>A link to what you packed, or a packing list you can print.</dd>
           </div>
         </dl>
       </section>

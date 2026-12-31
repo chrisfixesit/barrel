@@ -18,7 +18,7 @@ describe('Landing', () => {
   it('asks the question and leads to the packer', () => {
     show()
     expect(screen.getByRole('heading', { level: 1, name: 'Will it all fit?' })).toBeInTheDocument()
-    for (const link of screen.getAllByRole('link', { name: 'Pack my barrel' })) expect(link).toHaveAttribute('href', '/pack')
+    for (const link of screen.getAllByRole('link', { name: 'Start packing' })) expect(link).toHaveAttribute('href', '/pack')
   })
 
   it('welcomes someone back to a list of their own', () => {

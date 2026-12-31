@@ -88,7 +88,7 @@ export function Home() {
   return (
     <>
       <main className="layout" tabIndex={-1}>
-        <h1 className="visually-hidden">Pack your barrel</h1>
+        <h1 className="visually-hidden">Pack your barrel or box</h1>
         <section className="stage" aria-label="Packed result">
           {doc.vessels.length > 1 && (
             <div className="tabs" role="group" aria-label="Barrels and boxes in this list">
@@ -108,7 +108,7 @@ export function Home() {
             </>
           )}
           {packed && result ? (
-            <Suspense fallback={<div className="view view-loading">Drawing the barrel…</div>}>
+            <Suspense fallback={<div className="view view-loading">Drawing it in 3D…</div>}>
               <PackView vessel={vessel} placed={packed.placed} colourOf={colourOf} letterOf={letterOf} inkOf={inkOf} />
             </Suspense>
           ) : (
