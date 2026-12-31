@@ -91,6 +91,7 @@ main:focus { outline: none; }
 
 .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; max-width: 68rem; margin: 0 auto; padding: 1.1rem 1.25rem 0; }
 .stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; align-content: start; }
+.stage-status { min-height: 1.4em; margin-top: -0.6rem; }
 .layout-single { max-width: 36rem; }
 a.button { display: inline-block; text-decoration: none; }
 .share { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }

@@ -1,3 +1,4 @@
+import { useWhere } from './useWhere'
 import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { useLoad } from '../state/useLoad'
 import { newId, toLines } from '../read/lines'
@@ -18,7 +19,7 @@ import { hasSaved } from '../state/storage'
 import { UndoBar } from './UndoBar'
 import { Verdict } from './Verdict'
 import { VesselPicker } from './VesselPicker'
-import { answerText, totalsText, whereText } from './words'
+import { answerText, totalsText } from './words'
 
 const PackView = lazy(() => import('./PackView'))
 
@@ -44,6 +45,7 @@ export function Home() {
   const index = Math.min(selected, doc.vessels.length - 1)
   const vessel = doc.vessels[index]
   const packed = result?.perVessel[index]
+  const whereOf = useWhere(doc, result, busy)
   const { target: answer, passed } = usePassed(!!packed)
   const count = doc.rigid.length + doc.soft.length
   const colourOf = (itemId: string) => colourFor(doc.rigid.findIndex((item) => item.id === itemId))
@@ -121,7 +123,8 @@ export function Home() {
             onRemove={doc.vessels.length > 1 ? () => { update({ vessels: doc.vessels.filter((_, i) => i !== index) }); setSelected(0) } : undefined}
           />
           {packed && result && <Answer doc={doc} result={result} suggestion={suggestion} selected={index} onAddSuggested={addSuggested} />}
-          {busy && result && <p className="hint" role="status">Repacking…</p>}
+          {/* Always there, so its space is kept and the list below does not move when a pack starts or ends. */}
+          {result && <p className="hint stage-status" role="status">{busy ? 'Repacking…' : ''}</p>}
         </section>
 
         <section className="list" aria-label="What you are sending">
@@ -161,7 +164,7 @@ export function Home() {
           </div>
           <p className="print-only">Packing list for {doc.vessels.map((v) => v.name).join(', ')}. {totalsText(doc.rigid, doc.soft, doc.units)}.</p>
           <ItemList rigid={doc.rigid} soft={doc.soft} units={doc.units} colourOf={colourOf} inkOf={inkOf} letterOf={letterOf}
-            whereOf={result && !busy ? (id) => { const item = [...doc.rigid, ...doc.soft].find((i) => i.id === id); return item && whereText(item, doc.vessels, result) } : undefined}
+            whereOf={whereOf}
             onChange={changeList}
           />
           {count > 0 && <ShareBar doc={doc} />}
