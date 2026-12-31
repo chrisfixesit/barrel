@@ -8,6 +8,7 @@ import { Answer } from './Answer'
 import { ItemForm } from './ItemForm'
 import { ItemList } from './ItemList'
 import { colourFor, inkFor, letterFor } from './colours'
+import { PinnedAnswer } from './PinnedAnswer'
 import { QuickAdd } from './QuickAdd'
 import type { Picked } from './QuickAdd'
 import { ReadButtons } from './ReadButtons'
@@ -19,19 +20,6 @@ import { VesselPicker } from './VesselPicker'
 import { answerText, totalsText } from './words'
 
 const PackView = lazy(() => import('./PackView'))
-
-/**
- * The answer again, held at the top of a phone's screen while the list is changed.
- * Screen readers hear every change from the verdict itself, so this copy is hidden from them.
- */
-function PinnedAnswer({ words, percent, verdict }: { words: string; percent: number; verdict: string }) {
-  return (
-    <div className="pin" aria-hidden="true">
-      <p><strong>{words}</strong> <span>{percent}% full</span></p>
-      <div className={`pin-fill fill-${verdict}`} style={{ width: `${Math.min(100, percent)}%` }} />
-    </div>
-  )
-}
 
 /** Whether the element has scrolled off the top of the screen. */
 function usePassed(shown: boolean) {
