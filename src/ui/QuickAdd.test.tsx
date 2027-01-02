@@ -81,4 +81,19 @@ describe('QuickAdd', () => {
     expect(screen.getByRole('status')).not.toHaveClass('picked-shown')
     expect(screen.getByRole('status')).toHaveTextContent('Added Rice, 10 lb bag.')
   })
+
+  it('keeps the choice the keyboard is on clear of the note, on the way to it and after each pick', async () => {
+    const moved: Element[] = []
+    Element.prototype.scrollIntoView = function () { moved.push(this) }
+    render(<QuickAdd onPick={() => ({ qty: 1, full: false })} />)
+    await userEvent.tab()
+    await userEvent.keyboard('{Enter}')
+    await userEvent.tab()
+    const first = screen.getAllByRole('button', { name: /^Add / })[0]
+    expect(first).toHaveFocus()
+    expect(moved).toEqual([first])
+    await userEvent.keyboard('{Enter}')
+    expect(moved).toEqual([first, first])
+    Reflect.deleteProperty(Element.prototype, 'scrollIntoView')
+  })
 })

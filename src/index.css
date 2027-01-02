@@ -272,11 +272,21 @@ a.button { display: inline-block; text-decoration: none; }
 .button-danger { color: var(--remove); }
 .button-link { background: transparent; color: var(--ink); padding-left: 0; padding-right: 0; text-decoration: underline; text-underline-offset: 0.2em; text-align: left; }
 .by-hand { display: grid; justify-items: start; }
-.quick { list-style: none; padding: 0; margin: 0 0 0.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.quick { list-style: none; padding: 0; margin: 0 0 var(--note-room); display: flex; flex-wrap: wrap; gap: 0.5rem; --note-room: 4.5rem; }
 .button-chip { padding: 0.55rem 1rem; border-radius: 999px; }
+/* Moving along the choices by keyboard keeps the one in focus clear of the note at the foot of the screen. */
+.quick .button-chip { scroll-margin-bottom: calc(var(--note-room) + 2rem); }
+/* Large text on a narrow screen wraps the note onto more lines, so it needs more room. */
+.by-hand:has(.quick) { container-type: inline-size; }
+@container (max-width: 20rem) { .quick { --note-room: 5.5rem; } }
+@container (max-width: 12rem) { .quick { --note-room: 9rem; } }
 .chip-have { box-shadow: inset 0 0 0 2px var(--action); }
 .chip-count { display: inline-block; margin-left: 0.5rem; padding: 0.1rem 0.45rem; border-radius: 999px; background: var(--action); color: var(--on-action); font-weight: 800; }
-.picked { position: sticky; bottom: 0.75rem; z-index: 2; margin: 0; padding: 0.7rem 1rem; background: var(--note); color: var(--ink); border-radius: var(--r); box-shadow: 0 6px 20px #101b3d33; border: 2px solid var(--action); font-weight: 700; overflow-wrap: anywhere; }
+/* The note floats up from a spot with no height, so nothing below it moves when it comes or goes.
+   The choices keep room under them for it, so at the end of the list it does not land on the last ones.
+   A tap goes through it, so tapping a choice again counts again even when the note has come up over it. */
+.picked-spot { position: sticky; bottom: 0.75rem; z-index: 2; justify-self: stretch; height: 0; }
+.picked { position: absolute; left: 0; bottom: 0; width: max-content; pointer-events: none; max-width: 100%; margin: 0; padding: 0.7rem 1rem; background: var(--note); color: var(--ink); border-radius: var(--r); box-shadow: 0 6px 20px #101b3d33; border: 2px solid var(--action); font-weight: 700; overflow-wrap: anywhere; }
 .picked:not(.picked-shown) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); padding: 0; border: 0; }
 .button-chip[aria-pressed='true'], .button-chip[aria-pressed='true']:hover { background: var(--action); color: var(--on-action); }
 .button-chip[aria-pressed]::before { content: '+' / ''; margin-right: 0.45rem; }

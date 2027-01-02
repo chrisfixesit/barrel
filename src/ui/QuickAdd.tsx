@@ -18,6 +18,11 @@ function pickedText(name: string, { qty, full }: Picked): string {
 
 const SHOWN_MS = 4000
 
+/** Scroll a choice clear of the note, by the room the styles keep for it. Only for the keyboard: a finger is already where it wants to be. */
+function keepClear(choice: Element | null) {
+  if (choice?.matches('.button-chip:focus-visible')) choice.scrollIntoView?.({ block: 'nearest' })
+}
+
 /** Common things with researched sizes, one tap each. Folded away until asked for. */
 export function QuickAdd({ onPick, countOf }: Props) {
   const [open, setOpen] = useState(false)
@@ -26,6 +31,8 @@ export function QuickAdd({ onPick, countOf }: Props) {
   const [fresh, setFresh] = useState(0)
   useEffect(() => {
     if (!fresh) return
+    // The count just added makes its button wider, which can push the one in focus down under the note.
+    keepClear(document.activeElement)
     const done = setTimeout(() => setFresh(0), SHOWN_MS)
     return () => clearTimeout(done)
   }, [fresh])
@@ -43,7 +50,7 @@ export function QuickAdd({ onPick, countOf }: Props) {
             const have = countOf?.(preset) ?? 0
             return (
               <li key={preset.id}>
-                <button type="button" className={have > 0 ? 'button button-chip chip-have' : 'button button-chip'} aria-label={have > 0 ? `Add ${preset.name}, ${have} on your list` : `Add ${preset.name}`} onClick={() => { setSaid(pickedText(preset.name, onPick(preset))); setFresh((n) => n + 1) }}>
+                <button type="button" className={have > 0 ? 'button button-chip chip-have' : 'button button-chip'} aria-label={have > 0 ? `Add ${preset.name}, ${have} on your list` : `Add ${preset.name}`} onFocus={(e) => keepClear(e.currentTarget)} onClick={() => { setSaid(pickedText(preset.name, onPick(preset))); setFresh((n) => n + 1) }}>
                   {preset.name}
                   {/* A new element for each count, so the pop plays again on every tap. */}
                   {have > 0 && <span key={have} className="chip-count">×{have}</span>}
@@ -55,7 +62,9 @@ export function QuickAdd({ onPick, countOf }: Props) {
       )}
       {/* At the foot of the screen while the choices are in view, so a tap far up the list is answered where it can be seen.
           It leaves after a few seconds so it never sits over a choice; the count on the button stays, and so do the words for a screen reader. */}
-      <p className={said && fresh ? 'picked picked-shown' : 'picked'} role="status">{said}</p>
+      <div className="picked-spot">
+        <p className={said && fresh ? 'picked picked-shown' : 'picked'} role="status">{said}</p>
+      </div>
     </div>
   )
 }
