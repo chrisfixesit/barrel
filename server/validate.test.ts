@@ -82,4 +82,9 @@ describe('validateItems', () => {
     expect(validateItems([{ ...rice, bag: true }]).items[0]).toEqual(rice)
     expect(validateItems([{ ...bag, bag: 'yes' }]).items[0].bag).toBeUndefined()
   })
+  it('asks the person to check a pack that may have been sized as one piece', () => {
+    const { items, notes } = validateItems([{ ...rice, name: 'Case of sardines', onePiece: true }])
+    expect(items).toEqual([{ ...rice, name: 'Case of sardines' }])
+    expect(notes).toEqual(['"Case of sardines" may be sized as one piece, not the whole pack. Check its size.'])
+  })
 })

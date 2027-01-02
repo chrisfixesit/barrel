@@ -82,6 +82,7 @@ export function validateItems(raw: unknown): { items: ReadItem[]; notes: string[
     if (positive(e.weight)) item.weight = Math.round(e.weight)
     const check = knownChecks(e.check)
     if (check.length > 0) item.check = check
+    if (e.onePiece === true) notes.push(`"${name}" may be sized as one piece, not the whole pack. Check its size.`)
     items.push(item)
   }
 

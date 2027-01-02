@@ -1,0 +1,964 @@
+{
+  "model": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+  "ran": "2027-01-02",
+  "results": [
+    {
+      "ask": "a 2 lb bag of rice",
+      "real": {
+        "mm": [
+          210,
+          122,
+          34
+        ],
+        "g": 907
+      },
+      "got": [
+        {
+          "name": "2 lb bag of rice",
+          "qty": 1,
+          "soft": true,
+          "mm": null,
+          "litres": 1.3605,
+          "g": 907,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 1.56185424989668,
+      "weightRatio": 1,
+      "sideRatios": null
+    },
+    {
+      "ask": "a 50 lb bag of rice",
+      "real": {
+        "mm": [
+          787,
+          584,
+          108
+        ],
+        "g": 23496
+      },
+      "got": [
+        {
+          "name": "50 lb bag of rice",
+          "qty": 1,
+          "soft": true,
+          "mm": null,
+          "litres": 34.02,
+          "g": 22680,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.6853666602844163,
+      "weightRatio": 0.965270684371808,
+      "sideRatios": null
+    },
+    {
+      "ask": "a 25 lb bag of flour",
+      "real": {
+        "mm": [
+          376,
+          292,
+          140
+        ],
+        "g": 11476
+      },
+      "got": [
+        {
+          "name": "25 lb bag of flour",
+          "qty": 1,
+          "soft": true,
+          "mm": null,
+          "litres": 17.01,
+          "g": 11340,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 1.1066380064121248,
+      "weightRatio": 0.9881491808992681,
+      "sideRatios": null
+    },
+    {
+      "ask": "a 1 lb bag of lentils",
+      "real": {
+        "mm": [
+          205,
+          98,
+          34
+        ],
+        "g": 477
+      },
+      "got": [
+        {
+          "name": "1 lb bag of lentils",
+          "qty": 1,
+          "soft": true,
+          "mm": null,
+          "litres": 0.681,
+          "g": 454,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.9969841595174656,
+      "weightRatio": 0.9517819706498952,
+      "sideRatios": null
+    },
+    {
+      "ask": "an 18 oz canister of oats",
+      "real": {
+        "mm": [
+          110,
+          107,
+          184
+        ],
+        "g": 553
+      },
+      "got": [
+        {
+          "name": "18 oz canister of oats",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            89,
+            89,
+            140
+          ],
+          "litres": null,
+          "g": 510,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.512051641978501,
+      "weightRatio": 0.9222423146473779,
+      "sideRatios": [
+        0.8317757009345794,
+        0.8090909090909091,
+        0.7608695652173914
+      ]
+    },
+    {
+      "ask": "a 1 lb box of elbow macaroni",
+      "real": {
+        "mm": [
+          130,
+          56,
+          193
+        ],
+        "g": 495
+      },
+      "got": [
+        {
+          "name": "1 lb box of elbow macaroni",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            203,
+            51,
+            279
+          ],
+          "litres": null,
+          "g": 454,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 2.0558041052212035,
+      "weightRatio": 0.9171717171717172,
+      "sideRatios": [
+        0.9107142857142857,
+        1.5615384615384615,
+        1.4455958549222798
+      ]
+    },
+    {
+      "ask": "a 5-pack of Kraft mac and cheese",
+      "real": {
+        "mm": [
+          175,
+          90,
+          183
+        ],
+        "g": 1134
+      },
+      "got": [
+        {
+          "name": "5-pack of Kraft mac and cheese",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            184,
+            133,
+            64
+          ],
+          "litres": null,
+          "g": 432,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.5433976927747419,
+      "weightRatio": 0.38095238095238093,
+      "sideRatios": [
+        0.7111111111111111,
+        0.76,
+        1.005464480874317
+      ]
+    },
+    {
+      "ask": "a 24 fl oz bottle of vegetable oil",
+      "real": {
+        "mm": [
+          74,
+          69,
+          204
+        ],
+        "g": 685
+      },
+      "got": [
+        {
+          "name": "24 fl oz bottle of vegetable oil",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            76,
+            76,
+            203
+          ],
+          "litres": null,
+          "g": 710,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 1.1256729875655707,
+      "weightRatio": 1.0364963503649636,
+      "sideRatios": [
+        1.1014492753623188,
+        1.027027027027027,
+        0.9950980392156863
+      ]
+    },
+    {
+      "ask": "a 64 oz bottle of Heinz ketchup",
+      "real": {
+        "mm": [
+          126,
+          91,
+          250
+        ],
+        "g": 1882
+      },
+      "got": [
+        {
+          "name": "Heinz ketchup 64 oz bottle",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            102,
+            102,
+            272
+          ],
+          "litres": null,
+          "g": 1893,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.9872276295133438,
+      "weightRatio": 1.0058448459086078,
+      "sideRatios": [
+        1.120879120879121,
+        0.8095238095238095,
+        1.088
+      ]
+    },
+    {
+      "ask": "a 3-pack of 44 oz Heinz ketchup bottles",
+      "real": {
+        "mm": [
+          232,
+          143,
+          241
+        ],
+        "g": 3742
+      },
+      "got": [
+        {
+          "name": "3-pack of 44 oz Heinz ketchup bottles",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            100,
+            280,
+            250
+          ],
+          "litres": null,
+          "g": 3904,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.8755016624525853,
+      "weightRatio": 1.043292357028327,
+      "sideRatios": [
+        0.6993006993006993,
+        1.0775862068965518,
+        1.161825726141079
+      ]
+    },
+    {
+      "ask": "a 32 oz jar of strawberry jam",
+      "real": {
+        "mm": [
+          88,
+          83,
+          164
+        ],
+        "g": 1216
+      },
+      "got": [
+        {
+          "name": "32 oz jar of strawberry jam",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            103,
+            103,
+            133
+          ],
+          "litres": null,
+          "g": 946,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 1.1779354112681324,
+      "weightRatio": 0.7779605263157895,
+      "sideRatios": [
+        1.2409638554216869,
+        1.1704545454545454,
+        0.8109756097560976
+      ]
+    },
+    {
+      "ask": "a 64 fl oz jug of soy sauce",
+      "real": {
+        "mm": [
+          140,
+          108,
+          241
+        ],
+        "g": 2159
+      },
+      "got": [
+        {
+          "name": "64 fl oz jug of soy sauce",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            108,
+            108,
+            246
+          ],
+          "litres": null,
+          "g": 1893,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.7874333135743924,
+      "weightRatio": 0.8767948124131543,
+      "sideRatios": [
+        1,
+        0.7714285714285715,
+        1.020746887966805
+      ]
+    },
+    {
+      "ask": "a 15 oz can of mackerel",
+      "real": {
+        "mm": [
+          76,
+          76,
+          113
+        ],
+        "g": 508
+      },
+      "got": [
+        {
+          "name": "15 oz can of mackerel",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            66,
+            66,
+            112
+          ],
+          "litres": null,
+          "g": 425,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.7474811854975119,
+      "weightRatio": 0.8366141732283464,
+      "sideRatios": [
+        0.868421052631579,
+        0.868421052631579,
+        0.9911504424778761
+      ]
+    },
+    {
+      "ask": "a box of 100 Lipton tea bags",
+      "real": {
+        "mm": [
+          168,
+          74,
+          187
+        ],
+        "g": 340
+      },
+      "got": [
+        {
+          "name": "Box of 100 Lipton tea bags",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            89,
+            56,
+            109
+          ],
+          "litres": null,
+          "g": 99,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.23368020426843955,
+      "weightRatio": 0.2911764705882353,
+      "sideRatios": [
+        0.7567567567567568,
+        0.5297619047619048,
+        0.5828877005347594
+      ]
+    },
+    {
+      "ask": "a 42 count variety pack of chips",
+      "real": {
+        "mm": [
+          395,
+          329,
+          179
+        ],
+        "g": 1515
+      },
+      "got": [
+        {
+          "name": "42 count variety pack of chips",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            305,
+            203,
+            254
+          ],
+          "litres": null,
+          "g": 425,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.6760573976079817,
+      "weightRatio": 0.28052805280528054,
+      "sideRatios": [
+        1.1340782122905029,
+        0.7720364741641338,
+        0.7721518987341772
+      ]
+    },
+    {
+      "ask": "a 1 lb box of saltine crackers",
+      "real": {
+        "mm": [
+          251,
+          109,
+          106
+        ],
+        "g": 517
+      },
+      "got": [
+        {
+          "name": "1 lb box of saltine crackers",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            216,
+            127,
+            51
+          ],
+          "litres": null,
+          "g": 454,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.48241584467047854,
+      "weightRatio": 0.8781431334622823,
+      "sideRatios": [
+        0.4811320754716981,
+        1.165137614678899,
+        0.8605577689243028
+      ]
+    },
+    {
+      "ask": "a 30.8 oz tub of Similac baby formula",
+      "real": {
+        "mm": [
+          160,
+          130,
+          130
+        ],
+        "g": 1066
+      },
+      "got": [
+        {
+          "name": "Similac baby formula tub",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            140,
+            140,
+            152
+          ],
+          "litres": null,
+          "g": 911,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 1.1017751479289941,
+      "weightRatio": 0.8545966228893058,
+      "sideRatios": [
+        1.0769230769230769,
+        1.0769230769230769,
+        0.95
+      ]
+    },
+    {
+      "ask": "a 30-pack of Capri Sun juice pouches",
+      "real": {
+        "mm": [
+          286,
+          241,
+          141
+        ],
+        "g": 5103
+      },
+      "got": [
+        {
+          "name": "30-pack of Capri Sun juice pouches",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            277,
+            264,
+            264
+          ],
+          "litres": null,
+          "g": 5323,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 1.986485660538808,
+      "weightRatio": 1.0431118949637468,
+      "sideRatios": [
+        1.872340425531915,
+        1.095435684647303,
+        0.9685314685314685
+      ]
+    },
+    {
+      "ask": "a tub of 112 Tide Pods",
+      "real": {
+        "mm": [
+          123,
+          266,
+          229
+        ],
+        "g": 3001
+      },
+      "got": [
+        {
+          "name": "Tub of 112 Tide Pods",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            178,
+            102,
+            203
+          ],
+          "litres": null,
+          "g": 1588,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.49191943539752564,
+      "weightRatio": 0.5291569476841053,
+      "sideRatios": [
+        0.8292682926829268,
+        0.777292576419214,
+        0.7631578947368421
+      ]
+    },
+    {
+      "ask": "a 3-pack of 121 oz Clorox bleach",
+      "real": {
+        "mm": [
+          497,
+          173,
+          303
+        ],
+        "g": 12882
+      },
+      "got": [
+        {
+          "name": "3-pack of 121 oz Clorox bleach",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            148,
+            306,
+            404
+          ],
+          "litres": null,
+          "g": 11567,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.7022946930135727,
+      "weightRatio": 0.8979195777053253,
+      "sideRatios": [
+        0.8554913294797688,
+        1.00990099009901,
+        0.8128772635814889
+      ]
+    },
+    {
+      "ask": "a 38 oz bottle of Dawn dish soap",
+      "real": {
+        "mm": [
+          114,
+          71,
+          283
+        ],
+        "g": 1219
+      },
+      "got": [
+        {
+          "name": "38 oz bottle of Dawn dish soap",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            91,
+            76,
+            243
+          ],
+          "litres": null,
+          "g": 1124,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.7336883491763301,
+      "weightRatio": 0.9220672682526662,
+      "sideRatios": [
+        1.0704225352112675,
+        0.7982456140350878,
+        0.8586572438162544
+      ]
+    },
+    {
+      "ask": "a 1 gallon refill of Softsoap hand soap",
+      "real": {
+        "mm": [
+          159,
+          127,
+          298
+        ],
+        "g": 4037
+      },
+      "got": [
+        {
+          "name": "1 gallon refill of Softsoap hand soap",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            176,
+            112,
+            288
+          ],
+          "litres": null,
+          "g": 3785,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.9434221507419841,
+      "weightRatio": 0.9375774089670548,
+      "sideRatios": [
+        0.8818897637795275,
+        1.1069182389937107,
+        0.9664429530201343
+      ]
+    },
+    {
+      "ask": "a box of 120 Glad kitchen trash bags",
+      "real": {
+        "mm": [
+          213,
+          137,
+          262
+        ],
+        "g": 2533
+      },
+      "got": [
+        {
+          "name": "Box of 120 Glad kitchen trash bags",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            279,
+            152,
+            279
+          ],
+          "litres": null,
+          "g": 1588,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 1.5475708208127688,
+      "weightRatio": 0.6269245953414923,
+      "sideRatios": [
+        1.1094890510948905,
+        1.3098591549295775,
+        1.0648854961832062
+      ]
+    },
+    {
+      "ask": "a sleeve of 50 red Solo cups",
+      "real": {
+        "mm": [
+          102,
+          102,
+          425
+        ],
+        "g": 574
+      },
+      "got": [
+        {
+          "name": "Sleeve of 50 red Solo cups",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            102,
+            102,
+            432
+          ],
+          "litres": null,
+          "g": null,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 1.016470588235294,
+      "weightRatio": null,
+      "sideRatios": [
+        1,
+        1,
+        1.016470588235294
+      ]
+    },
+    {
+      "ask": "an 8 roll pack of Bounty paper towels",
+      "real": {
+        "mm": [
+          280,
+          279,
+          560
+        ],
+        "g": 2141
+      },
+      "got": [
+        {
+          "name": "8-pack Bounty paper towels",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            289,
+            289,
+            569
+          ],
+          "litres": null,
+          "g": 544,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 1.0863197873235315,
+      "weightRatio": 0.25408687529191964,
+      "sideRatios": [
+        1.03584229390681,
+        1.0321428571428573,
+        1.0160714285714285
+      ]
+    },
+    {
+      "ask": "a 3 box bundle of Kleenex tissues",
+      "real": {
+        "mm": [
+          122,
+          229,
+          269
+        ],
+        "g": 773
+      },
+      "got": [
+        {
+          "name": "3-box bundle of Kleenex tissues",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            222,
+            121,
+            89
+          ],
+          "litres": null,
+          "g": 298,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.3181125173345866,
+      "weightRatio": 0.3855109961190168,
+      "sideRatios": [
+        0.7295081967213115,
+        0.5283842794759825,
+        0.8252788104089219
+      ]
+    },
+    {
+      "ask": "a box of 116 Huggies diapers, size 2",
+      "real": {
+        "mm": [
+          255,
+          229,
+          375
+        ],
+        "g": 1970
+      },
+      "got": [
+        {
+          "name": "Box of 116 Huggies diapers, size 2",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            406,
+            279,
+            229
+          ],
+          "litres": null,
+          "g": 3856,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 1.184564705882353,
+      "weightRatio": 1.9573604060913705,
+      "sideRatios": [
+        1,
+        1.0941176470588236,
+        1.0826666666666667
+      ]
+    },
+    {
+      "ask": "a 24 pack of Duracell AA batteries",
+      "real": {
+        "mm": [
+          57,
+          51,
+          121
+        ],
+        "g": 617
+      },
+      "got": [
+        {
+          "name": "24-pack Duracell AA batteries",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            53,
+            84,
+            114
+          ],
+          "litres": null,
+          "g": 301,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 1.442877977637336,
+      "weightRatio": 0.4878444084278768,
+      "sideRatios": [
+        1.0392156862745099,
+        1.4736842105263157,
+        0.9421487603305785
+      ]
+    },
+    {
+      "ask": "a 17.5 oz can of Raid bug spray",
+      "real": {
+        "mm": [
+          67,
+          259,
+          67
+        ],
+        "g": 649
+      },
+      "got": [
+        {
+          "name": "17.5 oz can of Raid bug spray",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            66,
+            66,
+            203
+          ],
+          "litres": null,
+          "g": 496,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 0.7605618539011276,
+      "weightRatio": 0.7642526964560863,
+      "sideRatios": [
+        0.9850746268656716,
+        0.9850746268656716,
+        0.7837837837837838
+      ]
+    },
+    {
+      "ask": "a Barbie doll in its box",
+      "real": {
+        "mm": [
+          328,
+          104,
+          57
+        ],
+        "g": 236
+      },
+      "got": [
+        {
+          "name": "Barbie doll in box",
+          "qty": 1,
+          "soft": false,
+          "mm": [
+            178,
+            76,
+            279
+          ],
+          "litres": null,
+          "g": 227,
+          "source": "guess"
+        }
+      ],
+      "volumeRatio": 1.9411350844277673,
+      "weightRatio": 0.961864406779661,
+      "sideRatios": [
+        1.3333333333333333,
+        1.7115384615384615,
+        0.850609756097561
+      ]
+    }
+  ]
+}

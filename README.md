@@ -123,11 +123,12 @@ aws amplifygen3 deploy -e production   # when preview looks right
 
 - Amplify hosting and the database run on the Amplify free Basic plan.
 - The reader is the only part that costs money. Measured on the sample
-  order in `server/fixtures/`: about 1,070 tokens in and 460 out for a
-  screenshot, 590 in and 430 out for a typed list. At Bedrock's published
+  order in `server/fixtures/`: about 2,480 tokens in and 430 out for a
+  screenshot, 2,010 in and 470 out for a typed list. At Bedrock's published
   price for Claude Haiku 4.5 in us-east-1 on 30 December 2026 ($1.10 per
-  million tokens in, $5.50 out) that is about a third of a US cent per read.
-- The ceiling is 300 reads a day for everyone, so about $1 a day if every
+  million tokens in, $5.50 out) that is about half a US cent per read.
+  Measured again on 2 January 2027, after the reader's instructions grew.
+- The ceiling is 300 reads a day for everyone, so about $1.50 a day if every
   read were used at that size. Large screenshots cost more per read; the cap
   on reads still holds.
 - Packing, sharing and printing cost nothing: they run on the phone.

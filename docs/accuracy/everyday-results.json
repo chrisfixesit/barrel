@@ -1,6 +1,6 @@
 {
   "model": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
-  "ran": "2026-12-30",
+  "ran": "2027-01-02",
   "results": [
     {
       "ask": "a Frigidaire 0.9 cu ft countertop microwave",
@@ -18,21 +18,21 @@
           "qty": 1,
           "soft": false,
           "mm": [
-            492,
-            445,
-            298
+            425,
+            527,
+            330
           ],
           "litres": null,
-          "g": 10886,
+          "g": 12701,
           "source": "guess"
         }
       ],
-      "volumeRatio": 0.8827300124811007,
-      "weightRatio": 0.8570978663097394,
+      "volumeRatio": 1,
+      "weightRatio": 1,
       "sideRatios": [
-        0.9030303030303031,
-        1.0470588235294118,
-        0.9335863377609108
+        1,
+        1,
+        1
       ]
     },
     {
@@ -51,21 +51,21 @@
           "qty": 1,
           "soft": false,
           "mm": [
-            558,
-            238,
-            558
+            119,
+            532,
+            566
           ],
           "litres": null,
-          "g": 2495,
+          "g": 2268,
           "source": "guess"
         }
       ],
-      "volumeRatio": 2.0680942639283724,
+      "volumeRatio": 1,
       "weightRatio": null,
       "sideRatios": [
-        2,
-        1.0488721804511278,
-        0.9858657243816255
+        1,
+        1,
+        1
       ]
     },
     {
@@ -84,21 +84,21 @@
           "qty": 1,
           "soft": false,
           "mm": [
-            505,
-            505,
-            1092
+            157,
+            545,
+            658
           ],
           "litres": null,
-          "g": 2495,
+          "g": 5557,
           "source": "guess"
         }
       ],
-      "volumeRatio": 4.946332948324716,
-      "weightRatio": 0.4489832643512687,
+      "volumeRatio": 1,
+      "weightRatio": 1,
       "sideRatios": [
-        3.21656050955414,
-        0.926605504587156,
-        1.6595744680851063
+        1,
+        1,
+        1
       ]
     },
     {
@@ -117,21 +117,21 @@
           "qty": 1,
           "soft": false,
           "mm": [
-            225,
-            132,
-            452
+            399,
+            269,
+            211
           ],
           "litres": null,
-          "g": 2041,
+          "g": 4323,
           "source": "guess"
         }
       ],
-      "volumeRatio": 0.5927714156689669,
-      "weightRatio": 0.4721258385380523,
+      "volumeRatio": 1,
+      "weightRatio": 1,
       "sideRatios": [
-        0.6255924170616114,
-        0.8364312267657993,
-        1.1328320802005012
+        1,
+        1,
+        1
       ]
     },
     {
@@ -150,21 +150,21 @@
           "qty": 1,
           "soft": false,
           "mm": [
-            292,
-            292,
-            238
+            239,
+            239,
+            249
           ],
           "litres": null,
-          "g": 1814,
+          "g": 2132,
           "source": "guess"
         }
       ],
-      "volumeRatio": 1.4267487836185695,
-      "weightRatio": 0.850844277673546,
+      "volumeRatio": 1,
+      "weightRatio": 1,
       "sideRatios": [
-        0.99581589958159,
-        1.2217573221757323,
-        1.1726907630522088
+        1,
+        1,
+        1
       ]
     },
     {
@@ -183,21 +183,21 @@
           "qty": 1,
           "soft": false,
           "mm": [
-            212,
-            158,
-            238
+            183,
+            222,
+            219
           ],
           "litres": null,
-          "g": 907,
+          "g": 1134,
           "source": "guess"
         }
       ],
-      "volumeRatio": 0.8960282986781977,
-      "weightRatio": 0.7998236331569665,
+      "volumeRatio": 1,
+      "weightRatio": 1,
       "sideRatios": [
-        0.8633879781420765,
-        0.9680365296803652,
-        1.072072072072072
+        1,
+        1,
+        1
       ]
     },
     {
@@ -216,21 +216,21 @@
           "qty": 1,
           "soft": false,
           "mm": [
-            425,
-            238,
-            238
+            235,
+            356,
+            260
           ],
           "litres": null,
-          "g": 1814,
+          "g": 2041,
           "source": "guess"
         }
       ],
-      "volumeRatio": 1.1067553651225657,
-      "weightRatio": 0.8887800097991181,
+      "volumeRatio": 1,
+      "weightRatio": 1,
       "sideRatios": [
-        1.0127659574468084,
-        0.9153846153846154,
-        1.1938202247191012
+        1,
+        1,
+        1
       ]
     },
     {
@@ -249,21 +249,21 @@
           "qty": 1,
           "soft": false,
           "mm": [
-            292,
-            292,
-            345
+            332,
+            364,
+            411
           ],
           "litres": null,
-          "g": 3629,
+          "g": 6300,
           "source": "guess"
         }
       ],
-      "volumeRatio": 0.578976456805986,
-      "weightRatio": 0.5852281890017739,
+      "volumeRatio": 0.9775914518932809,
+      "weightRatio": 1.0159651669085632,
       "sideRatios": [
-        0.9125,
-        0.7430025445292621,
-        0.8539603960396039
+        1.0375,
+        0.926208651399491,
+        1.0173267326732673
       ]
     },
     {
@@ -282,21 +282,21 @@
           "qty": 1,
           "soft": false,
           "mm": [
-            425,
-            318,
-            292
+            384,
+            381,
+            246
           ],
           "litres": null,
           "g": 2722,
           "source": "guess"
         }
       ],
-      "volumeRatio": 1.0964973699933849,
+      "volumeRatio": 1,
       "weightRatio": null,
       "sideRatios": [
-        1.1869918699186992,
-        0.8346456692913385,
-        1.1067708333333333
+        1,
+        1,
+        1
       ]
     },
     {
@@ -315,21 +315,21 @@
           "qty": 1,
           "soft": false,
           "mm": [
-            172,
-            265,
-            158
+            306,
+            148,
+            125
           ],
           "litres": null,
-          "g": 1588,
+          "g": 1361,
           "source": "guess"
         }
       ],
-      "volumeRatio": 1.2721497968556792,
+      "volumeRatio": 1,
       "weightRatio": null,
       "sideRatios": [
-        1.264,
-        1.162162162162162,
-        0.8660130718954249
+        1,
+        1,
+        1
       ]
     },
     {
@@ -348,21 +348,21 @@
           "qty": 1,
           "soft": false,
           "mm": [
-            796,
-            89,
-            473
+            800,
+            518,
+            122
           ],
           "litres": null,
-          "g": 5488,
+          "g": 5220,
           "source": "guess"
         }
       ],
-      "volumeRatio": 0.6492422809845619,
-      "weightRatio": 1.110032362459547,
+      "volumeRatio": 0.9795399590799182,
+      "weightRatio": 1.0558252427184467,
       "sideRatios": [
-        0.7007874015748031,
-        0.9311023622047244,
-        0.995
+        0.9606299212598425,
+        1.0196850393700787,
+        1
       ]
     },
     {
@@ -377,25 +377,25 @@
       },
       "got": [
         {
-          "name": "TCL 55 inch TV",
+          "name": "TCL 55 inch TV in box",
           "qty": 1,
           "soft": false,
           "mm": [
-            1327,
-            100,
-            777
+            1397,
+            864,
+            140
           ],
           "litres": null,
-          "g": 22407,
+          "g": 16329,
           "source": "guess"
         }
       ],
-      "volumeRatio": 0.6101740833532172,
-      "weightRatio": 1.3722212015432667,
+      "volumeRatio": 1,
+      "weightRatio": 1,
       "sideRatios": [
-        0.7142857142857143,
-        0.8993055555555556,
-        0.9498926270579814
+        1,
+        1,
+        1
       ]
     },
     {
@@ -415,20 +415,20 @@
           "soft": false,
           "mm": [
             265,
-            392,
-            405
+            398,
+            398
           ],
           "litres": null,
           "g": 29484,
           "source": "guess"
         }
       ],
-      "volumeRatio": 0.8338654077799135,
+      "volumeRatio": 0.8319955659736042,
       "weightRatio": 2.554054054054054,
       "sideRatios": [
         0.9397163120567376,
-        0.9355608591885441,
-        0.9484777517564403
+        0.9498806682577565,
+        0.9320843091334895
       ]
     },
     {
@@ -509,7 +509,7 @@
       },
       "got": [
         {
-          "name": "Case of 12 cans of Spam, 12 oz",
+          "name": "Case of 12 cans of Spam",
           "qty": 1,
           "soft": false,
           "mm": [
@@ -519,7 +519,7 @@
           ],
           "litres": null,
           "g": 4082,
-          "source": "guess"
+          "source": "order"
         }
       ],
       "volumeRatio": 0.9511803368281774,
@@ -579,8 +579,8 @@
           "qty": 1,
           "soft": false,
           "mm": [
-            76,
-            58,
+            64,
+            64,
             89
           ],
           "litres": null,
@@ -588,11 +588,11 @@
           "source": "guess"
         }
       ],
-      "volumeRatio": 1.5963216145833334,
+      "volumeRatio": 1.4833333333333334,
       "weightRatio": 0.8930817610062893,
       "sideRatios": [
-        0.9666666666666667,
-        1.1875,
+        1.0666666666666667,
+        1,
         1.390625
       ]
     },
@@ -612,21 +612,21 @@
           "qty": 1,
           "soft": false,
           "mm": [
-            589,
-            396,
-            76
+            315,
+            315,
+            277
           ],
           "litres": null,
           "g": 6260,
           "source": "guess"
         }
       ],
-      "volumeRatio": 1.299959871589085,
+      "volumeRatio": 2.015611139858072,
       "weightRatio": 0.7400401938763447,
       "sideRatios": [
-        0.5714285714285714,
-        1.4831460674157304,
-        1.5338541666666667
+        2.082706766917293,
+        1.1797752808988764,
+        0.8203125
       ]
     },
     {
@@ -645,8 +645,8 @@
           "qty": 1,
           "soft": false,
           "mm": [
-            513,
-            178,
+            345,
+            261,
             251
           ],
           "litres": null,
@@ -654,12 +654,12 @@
           "source": "guess"
         }
       ],
-      "volumeRatio": 1.6461835811247576,
+      "volumeRatio": 1.62330639948287,
       "weightRatio": 0.896010145351673,
       "sideRatios": [
-        1.7450980392156863,
-        0.8366666666666667,
-        1.1274725274725275
+        2.4607843137254903,
+        0.87,
+        0.7582417582417582
       ]
     },
     {
@@ -742,24 +742,16 @@
         {
           "name": "25 lb bag of rice",
           "qty": 1,
-          "soft": false,
-          "mm": [
-            254,
-            152,
-            356
-          ],
-          "litres": null,
+          "soft": true,
+          "mm": null,
+          "litres": 17.01,
           "g": 11340,
           "source": "guess"
         }
       ],
-      "volumeRatio": 1.1595719442681183,
+      "volumeRatio": 1.4350753680322914,
       "weightRatio": 0.9873748367435786,
-      "sideRatios": [
-        2,
-        0.910394265232975,
-        0.6368515205724508
-      ]
+      "sideRatios": null
     },
     {
       "ask": "a 10 lb bag of flour",
@@ -775,24 +767,16 @@
         {
           "name": "10 lb bag of flour",
           "qty": 1,
-          "soft": false,
-          "mm": [
-            203,
-            127,
-            305
-          ],
-          "litres": null,
+          "soft": true,
+          "mm": null,
+          "litres": 6.804,
           "g": 4536,
           "source": "guess"
         }
       ],
-      "volumeRatio": 1.121856586437631,
+      "volumeRatio": 0.9707380405472885,
       "weightRatio": 0.9469728601252609,
-      "sideRatios": [
-        1.0241935483870968,
-        1.16,
-        0.9442724458204335
-      ]
+      "sideRatios": null
     },
     {
       "ask": "a 10 lb bag of sugar",
@@ -808,24 +792,16 @@
         {
           "name": "10 lb bag of sugar",
           "qty": 1,
-          "soft": false,
-          "mm": [
-            203,
-            127,
-            305
-          ],
-          "litres": null,
+          "soft": true,
+          "mm": null,
+          "litres": 6.804,
           "g": 4536,
           "source": "guess"
         }
       ],
-      "volumeRatio": 1.0987040297339594,
+      "volumeRatio": 0.9507042253521126,
       "weightRatio": 0.9901768172888016,
-      "sideRatios": [
-        0.9071428571428571,
-        1.1277777777777778,
-        1.073943661971831
-      ]
+      "sideRatios": null
     },
     {
       "ask": "a 1 gallon jug of vegetable oil",
@@ -848,12 +824,12 @@
             335
           ],
           "litres": null,
-          "g": 3493,
+          "g": 3785,
           "source": "guess"
         }
       ],
       "volumeRatio": 0.8540548939389483,
-      "weightRatio": 0.9822834645669292,
+      "weightRatio": 1.064398200224972,
       "sideRatios": [
         0.896551724137931,
         0.8843537414965986,
@@ -872,7 +848,7 @@
       },
       "got": [
         {
-          "name": "Twin pack Skippy peanut butter, 40 oz jars",
+          "name": "Twin pack of Skippy peanut butter, 40 oz jars",
           "qty": 1,
           "soft": false,
           "mm": [
@@ -881,12 +857,12 @@
             174
           ],
           "litres": null,
-          "g": 907,
+          "g": 2366,
           "source": "guess"
         }
       ],
       "volumeRatio": 1.3437708883947923,
-      "weightRatio": 0.37588064649813513,
+      "weightRatio": 0.9805221715706589,
       "sideRatios": [
         1.1515151515151516,
         1.0545454545454545,
@@ -942,21 +918,21 @@
           "qty": 1,
           "soft": false,
           "mm": [
-            138,
-            103,
-            378
+            134,
+            96,
+            420
           ],
           "litres": null,
           "g": 3856,
           "source": "guess"
         }
       ],
-      "volumeRatio": 0.5832358178470057,
+      "volumeRatio": 0.5864910620815066,
       "weightRatio": 0.9240354660915409,
       "sideRatios": [
-        0.5786516853932584,
-        0.6106194690265486,
-        1.6506550218340612
+        0.5393258426966292,
+        0.5929203539823009,
+        1.834061135371179
       ]
     },
     {
@@ -971,7 +947,7 @@
       },
       "got": [
         {
-          "name": "Charmin Mega Roll toilet paper, 30-pack",
+          "name": "30-pack Charmin mega roll toilet paper",
           "qty": 1,
           "soft": false,
           "mm": [
@@ -980,12 +956,12 @@
             569
           ],
           "litres": null,
-          "g": 6810,
+          "g": 2722,
           "source": "guess"
         }
       ],
       "volumeRatio": 4.678315202617881,
-      "weightRatio": 1.9434931506849316,
+      "weightRatio": 0.7768264840182648,
       "sideRatios": [
         1.8733624454148472,
         1.7893081761006289,
@@ -1013,12 +989,12 @@
             569
           ],
           "litres": null,
-          "g": 1259,
+          "g": 816,
           "source": "guess"
         }
       ],
       "volumeRatio": 1.1250691235067576,
-      "weightRatio": 0.3581792318634424,
+      "weightRatio": 0.2321479374110953,
       "sideRatios": [
         1.024822695035461,
         1.0437956204379562,
@@ -1037,25 +1013,25 @@
       },
       "got": [
         {
-          "name": "Vaseline body lotion, 32 oz pump bottle",
+          "name": "Vaseline body lotion pump bottle",
           "qty": 1,
           "soft": false,
           "mm": [
-            81,
-            81,
-            216
+            76,
+            76,
+            244
           ],
           "litres": null,
-          "g": 964,
+          "g": 946,
           "source": "guess"
         }
       ],
-      "volumeRatio": 0.8789277049253531,
-      "weightRatio": 0.9242569511025887,
+      "volumeRatio": 0.8740703253303167,
+      "weightRatio": 0.9069990412272292,
       "sideRatios": [
-        1.173913043478261,
-        0.8804347826086957,
-        0.8503937007874016
+        1.1014492753623188,
+        0.8260869565217391,
+        0.9606299212598425
       ]
     },
     {
@@ -1070,22 +1046,26 @@
       },
       "got": [
         {
-          "name": "Colgate toothpaste 5.1 oz tube",
-          "qty": 2,
+          "name": "2-pack of Colgate toothpaste, 5.1 oz tubes",
+          "qty": 1,
           "soft": false,
           "mm": [
-            31,
-            20,
-            140
+            64,
+            38,
+            203
           ],
           "litres": null,
           "g": 145,
           "source": "guess"
         }
       ],
-      "volumeRatio": 0.2535476219686746,
-      "weightRatio": 0.9006211180124224,
-      "sideRatios": null
+      "volumeRatio": 0.721056721056721,
+      "weightRatio": 0.4503105590062112,
+      "sideRatios": [
+        1,
+        0.7032967032967034,
+        1.0252525252525253
+      ]
     },
     {
       "ask": "a 12-pack of Dove bar soap",
@@ -1103,21 +1083,21 @@
           "qty": 1,
           "soft": false,
           "mm": [
-            366,
-            182,
-            29
+            99,
+            112,
+            124
           ],
           "litres": null,
-          "g": 1072,
+          "g": 1191,
           "source": "guess"
         }
       ],
-      "volumeRatio": 0.7609045704346072,
-      "weightRatio": 0.7824817518248175,
+      "volumeRatio": 0.5415700312594535,
+      "weightRatio": 0.8693430656934307,
       "sideRatios": [
-        0.453125,
-        0.9680851063829787,
-        1.7345971563981042
+        1.546875,
+        0.5957446808510638,
+        0.5876777251184834
       ]
     },
     {
