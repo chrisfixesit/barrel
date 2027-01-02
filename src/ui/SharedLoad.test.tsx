@@ -11,7 +11,7 @@ const View = () => <div>3D view</div>
 describe('SharedLoad', () => {
   it('says so plainly when the link is missing or damaged', () => {
     render(<SharedLoad hash="#d=broken" onCopy={() => {}} View={View} />)
-    expect(screen.getByRole('heading', { name: "We couldn't find that barrel" })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: "We couldn't find that list" })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Pack your own' })).toHaveAttribute('href', '/')
   })
 

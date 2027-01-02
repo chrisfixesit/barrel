@@ -1,9 +1,9 @@
 # Will it fit?
 
-**Will it fit?** packs what you're sending home into a shipping
+Will it fit? packs what you're sending home into a shipping
 barrel or box in 3D, on your phone, and tells you plainly whether it fits.
 
-**Try it:** https://will-it-fit.amplify.app
+Try it at https://will-it-fit.amplify.app
 
 Built for the AWS Builder Center "Amplify Your Ideas" competition, in the
 Daily life enhancement category.
@@ -20,19 +20,19 @@ Will it fit? answers that before you buy.
 The front page (`/`) packs an example barrel you can add things to. Your own
 list lives at `/pack`, and a list someone shares opens at `/l`.
 
-- **Pick what you're packing into.** A 55 gallon barrel, the common E-size
+- Pick what you're packing into: a 55 gallon barrel, the common E-size
   boxes, or your own measurements, with an optional weight limit.
-- **Add what you're sending three ways.** A screenshot of an online order,
+- Add what you're sending three ways: a screenshot of an online order,
   plain words ("4 bags of rice 10 lb, clothes for three children"), or by
   hand. Each size is marked as from your order, a guess, or yours, and every
   one can be changed.
-- **See it packed in 3D.** Rigid things are placed every way up; clothes and
+- See it packed in 3D. Rigid things are placed every way up; clothes and
   towels fill the gaps, the way people really pack.
-- **Get a plain answer.** Fits with room to spare, tight, or doesn't all fit,
+- Get a plain answer: fits with room to spare, tight, or doesn't all fit,
   with what was left out and the size that would take the rest.
-- **Share and print.** A link carries the whole list, so nothing is stored on
+- Share and print. A link carries the whole list, so nothing is stored on
   a server. The packing list prints on its own.
-- **No account.** Your list is kept on your phone.
+- You don't need an account. Your list is kept on your phone.
 
 ## How it works
 
@@ -48,25 +48,25 @@ Phone (React + three.js)                 AWS Amplify Gen 3
                                           └──────────────────────────────┘
 ```
 
-- **Packing** (`src/packing/`) runs on the phone. A height-map placer tries
+- Packing (`src/packing/`) runs on the phone. A height-map placer tries
   each rigid item every way up and keeps it supported; soft items are poured
   into the space left. Nothing about your list leaves the phone unless you
   ask the reader to read something.
-- **The reader** (`server/`) is the only server code. It takes up to four
+- The reader (`server/`) is the only server code. It takes up to four
   screenshots (shrunk on the phone first) or a few lines of words, and asks
   Claude Haiku 4.5 on Amazon Bedrock to list the items. The model only reads:
   it copies sizes as printed, with their unit, and the code converts them
   (`server/metric.ts`). Everything it returns is checked before it reaches
   the packer (`server/validate.ts`). Screenshots are read once and not kept.
-- **Limits** live in the app's Amplify Postgres database: each day 15 reads
+- Limits live in the app's Amplify Postgres database: each day 15 reads
   per phone, 60 per network address and 300 for everyone (`migrations/`,
   `server/cap.ts`). One database function checks the limits and counts the
   read under a lock, so a burst of requests cannot slip past them. The
   address comes from a header the platform sets (an IPv6 visitor is counted
-  by their /64 block), and only a hash of it is kept, for a week. The table has row level security and no grants for
-  visitors; only the server reaches it. Sign-up is switched off because
-  there are no accounts.
-- **Hosting** is one Amplify Gen 3 app: the site is served from `dist/`, and
+  by their /64 block), and only a hash of it is kept, for a week. The table
+  has row level security and no grants for visitors; only the server reaches
+  it. Sign-up is switched off because there are no accounts.
+- Hosting is one Amplify Gen 3 app: the site is served from `dist/`, and
   requests under `/api` go to the reader through the Node.js adapter
   (`amplify.jsonc`).
 
@@ -112,13 +112,13 @@ aws amplifygen3 deploy -e production   # when preview looks right
 
 ## What it costs to run
 
-- **Amplify hosting and the database:** the Amplify free Basic plan.
-- **The reader:** the only part that costs money. Measured on the sample
+- Amplify hosting and the database run on the Amplify free Basic plan.
+- The reader is the only part that costs money. Measured on the sample
   order in `server/fixtures/`: about 1,070 tokens in and 460 out for a
   screenshot, 590 in and 430 out for a typed list. At Bedrock's published
   price for Claude Haiku 4.5 in us-east-1 on 30 December 2026 ($1.10 per
   million tokens in, $5.50 out) that is about a third of a US cent per read.
-- **The ceiling:** 300 reads a day for everyone, so about $1 a day if every
+- The ceiling is 300 reads a day for everyone, so about $1 a day if every
   read were used at that size. Large screenshots cost more per read; the cap
   on reads still holds.
 - Packing, sharing and printing cost nothing: they run on the phone.

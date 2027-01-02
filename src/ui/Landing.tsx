@@ -111,7 +111,7 @@ function Photo({ small, large, widths, sizes, width, height, alt, shape }: {
 /** The front door: the question, a barrel that answers it, and the way in. */
 export function Landing() {
   const [returning] = useState(() => hasOwnList({ getItem: (key) => window.localStorage.getItem(key) }))
-  const start = returning ? 'Open my list' : 'Pack my barrel'
+  const start = returning ? 'Open my list' : 'Start packing'
 
   return (
     <main tabIndex={-1}>
@@ -131,7 +131,6 @@ export function Landing() {
             <ul className="ticks">
               <li>No account needed</li>
               <li>Your list stays on your phone</li>
-              <li>See it packed in 3D</li>
             </ul>
           </div>
           <Demo />
@@ -148,7 +147,7 @@ export function Landing() {
 
       <section className="band" id="how">
         <div className="band-words">
-          <h2>Say it the way you'd say it</h2>
+          <h2>Type it the way you'd say it</h2>
           <p>
             Type your list, or add a screenshot of an order. We work out each item and its size. Anything we had to guess is marked, so you can change it.
           </p>
@@ -193,7 +192,7 @@ export function Landing() {
           </div>
           <div>
             <dt>What to send with it</dt>
-            <dd>A link to the packed barrel, or a packing list you can print.</dd>
+            <dd>A link to what you packed, or a packing list you can print.</dd>
           </div>
         </dl>
       </section>
