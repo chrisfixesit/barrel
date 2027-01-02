@@ -17,7 +17,6 @@ import type { Picked } from './QuickAdd'
 import { ReadButtons } from './ReadButtons'
 import { ShareBar } from './ShareBar'
 import { isExample } from '../state/example'
-import { hasSaved } from '../state/storage'
 import { UndoBar } from './UndoBar'
 import { Verdict } from './Verdict'
 import { VesselPicker } from './VesselPicker'
@@ -42,8 +41,6 @@ export function Home() {
   const { doc, result, suggestion, busy, setDoc, addSuggested } = useLoad()
   const [selected, setSelected] = useState(0)
   const [typing, setTyping] = useState(false)
-  // A new list opens empty, and the choice of barrel or box stands out until it is made.
-  const [chosen, setChosen] = useState(() => hasSaved({ getItem: (key) => window.localStorage.getItem(key) }))
   const index = Math.min(selected, doc.vessels.length - 1)
   const vessel = doc.vessels[index]
   const packed = result?.perVessel[index]
@@ -124,9 +121,9 @@ export function Home() {
           <VesselPicker
             vessel={vessel}
             units={doc.units}
-            chosen={chosen}
+            chosen={!doc.choosing}
             onUnits={(units) => update({ units })}
-            onChange={(next) => { setChosen(true); update({ vessels: doc.vessels.map((v, i) => (i === index ? next : v)) }) }}
+            onChange={(next) => update({ choosing: undefined, vessels: doc.vessels.map((v, i) => (i === index ? next : v)) })}
             onRemove={doc.vessels.length > 1 ? () => { update({ vessels: doc.vessels.filter((_, i) => i !== index) }); setSelected(0) } : undefined}
           />
           {packed && result && <Answer doc={doc} result={result} suggestion={suggestion} selected={index} onAddSuggested={addSuggested} />}

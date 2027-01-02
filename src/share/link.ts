@@ -19,7 +19,9 @@ function fromBase64Url(data: string): string {
  * never sent to a server, so a shared list stays between the two phones.
  */
 export function toShareHash(doc: LoadDoc): string {
-  return PREFIX + toBase64Url(encodeLoad(doc))
+  // Whether the sender had picked a barrel yet is about their page, not about the list.
+  const { choosing: _own, ...list } = doc
+  return PREFIX + toBase64Url(encodeLoad(list))
 }
 
 /** Read a load back out of a link. Anything missing or damaged gives null. */

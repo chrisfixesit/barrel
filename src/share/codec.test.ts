@@ -46,4 +46,10 @@ describe('load codec', () => {
     expect(decodeLoad(JSON.stringify({ ...EXAMPLE, vessels: [v, v, v, v, v] }))).toBeNull()
     expect(decodeLoad(JSON.stringify({ ...EXAMPLE, vessels: [] }))).toBeNull()
   })
+
+  it('keeps that no barrel has been picked yet, and refuses anything else in its place', () => {
+    const asking = { ...EXAMPLE, choosing: true as const }
+    expect(decodeLoad(encodeLoad(asking))).toEqual(asking)
+    expect(decodeLoad(JSON.stringify({ ...EXAMPLE, choosing: 'yes' }))).toBeNull()
+  })
 })
