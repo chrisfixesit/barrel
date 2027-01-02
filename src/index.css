@@ -272,6 +272,10 @@ a.button { display: inline-block; text-decoration: none; }
 .by-hand { display: grid; justify-items: start; }
 .quick { list-style: none; padding: 0; margin: 0 0 0.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .button-chip { padding: 0.55rem 1rem; border-radius: 999px; }
+.chip-have { box-shadow: inset 0 0 0 2px var(--action); }
+.chip-count { display: inline-block; margin-left: 0.5rem; padding: 0.1rem 0.45rem; border-radius: 999px; background: var(--action); color: var(--on-action); font-weight: 800; }
+.picked { position: sticky; bottom: 0.75rem; z-index: 2; margin: 0; padding: 0.7rem 1rem; background: var(--note); color: var(--ink); border-radius: var(--r); box-shadow: 0 6px 20px #101b3d33; border: 2px solid var(--action); font-weight: 700; overflow-wrap: anywhere; }
+.picked:not(.picked-shown) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); padding: 0; border: 0; }
 .button-chip[aria-pressed='true'], .button-chip[aria-pressed='true']:hover { background: var(--action); color: var(--on-action); }
 .button-chip[aria-pressed]::before { content: '+' / ''; margin-right: 0.45rem; }
 .button-chip[aria-pressed='true']::before { content: '✓' / ''; }
@@ -389,6 +393,8 @@ main:has(.last) + .foot { margin-top: 0; padding-top: 1.75rem; }
   .gauge-bar span { transition: width 200ms ease-out; }
   /* Three beats and then still: motion that never stops needs a way to stop it. */
   .vessel-choose { animation: choose 1.6s ease-in-out 3; }
+  .chip-count { animation: pop 260ms ease-out; }
+  @keyframes pop { 0% { transform: scale(0.4); } 60% { transform: scale(1.3); } }
   @keyframes choose { 50% { box-shadow: 0 0 0 9px color-mix(in srgb, var(--mango) 35%, transparent); } }
 }
 
