@@ -8,6 +8,8 @@ import type { LoadDoc, RigidItem, SoftItem } from '../packing/types'
 import { Answer } from './Answer'
 import { ItemForm } from './ItemForm'
 import { ItemList } from './ItemList'
+import { ListSearch } from './ListSearch'
+import { matches } from './search'
 import { colourFor, inkFor, letterFor } from './colours'
 import { PinnedAnswer } from './PinnedAnswer'
 import { QuickAdd } from './QuickAdd'
@@ -15,7 +17,6 @@ import type { Picked } from './QuickAdd'
 import { ReadButtons } from './ReadButtons'
 import { ShareBar } from './ShareBar'
 import { isExample } from '../state/example'
-import { hasSaved } from '../state/storage'
 import { UndoBar } from './UndoBar'
 import { Verdict } from './Verdict'
 import { VesselPicker } from './VesselPicker'
@@ -40,14 +41,17 @@ export function Home() {
   const { doc, result, suggestion, busy, setDoc, addSuggested } = useLoad()
   const [selected, setSelected] = useState(0)
   const [typing, setTyping] = useState(false)
-  // A new list opens empty, and the choice of barrel or box stands out until it is made.
-  const [chosen, setChosen] = useState(() => hasSaved({ getItem: (key) => window.localStorage.getItem(key) }))
   const index = Math.min(selected, doc.vessels.length - 1)
   const vessel = doc.vessels[index]
   const packed = result?.perVessel[index]
   const whereOf = useWhere(doc, result, busy)
   const { target: answer, passed } = usePassed(!!packed)
   const count = doc.rigid.length + doc.soft.length
+  // What is being looked for on the list. The lines it finds are the boxes that stand out in the 3D view.
+  const [query, setQuery] = useState('')
+  const found = new Set([...doc.rigid, ...doc.soft].filter((item) => matches(item.name, query)).map((item) => item.id))
+  // Only what was packed as a box can stand out. Things that fill the gaps, or were left out, have no box.
+  const boxed = new Set(query.trim() === '' ? [] : packed?.placed.filter((p) => found.has(p.itemId)).map((p) => p.itemId))
   const colourOf = (itemId: string) => colourFor(doc.rigid.findIndex((item) => item.id === itemId))
   const inkOf = (itemId: string) => inkFor(doc.rigid.findIndex((item) => item.id === itemId))
   const letterOf = (itemId: string) => letterFor(doc.rigid.findIndex((item) => item.id === itemId))
@@ -109,7 +113,7 @@ export function Home() {
           )}
           {packed && result ? (
             <Suspense fallback={<div className="view view-loading">Drawing it in 3D…</div>}>
-              <PackView vessel={vessel} placed={packed.placed} colourOf={colourOf} letterOf={letterOf} inkOf={inkOf} />
+              <PackView vessel={vessel} placed={packed.placed} colourOf={colourOf} letterOf={letterOf} inkOf={inkOf} lit={boxed.size > 0 ? (id) => boxed.has(id) : undefined} />
             </Suspense>
           ) : (
             <div className="view view-loading">Packing…</div>
@@ -117,9 +121,9 @@ export function Home() {
           <VesselPicker
             vessel={vessel}
             units={doc.units}
-            chosen={chosen}
+            chosen={!doc.choosing}
             onUnits={(units) => update({ units })}
-            onChange={(next) => { setChosen(true); update({ vessels: doc.vessels.map((v, i) => (i === index ? next : v)) }) }}
+            onChange={(next) => update({ choosing: undefined, vessels: doc.vessels.map((v, i) => (i === index ? next : v)) })}
             onRemove={doc.vessels.length > 1 ? () => { update({ vessels: doc.vessels.filter((_, i) => i !== index) }); setSelected(0) } : undefined}
           />
           {packed && result && <Answer doc={doc} result={result} suggestion={suggestion} selected={index} onAddSuggested={addSuggested} />}
@@ -163,8 +167,9 @@ export function Home() {
             {count > 0 && <p>{totalsText(doc.rigid, doc.soft, doc.units)}</p>}
           </div>
           <p className="print-only">Packing list for {doc.vessels.map((v) => v.name).join(', ')}. {totalsText(doc.rigid, doc.soft, doc.units)}.</p>
+          {(count > 1 || query !== '') && <ListSearch value={query} onChange={setQuery} found={found.size} boxed={boxed.size} total={count} />}
           <ItemList rigid={doc.rigid} soft={doc.soft} units={doc.units} colourOf={colourOf} inkOf={inkOf} letterOf={letterOf}
-            whereOf={whereOf}
+            whereOf={whereOf} query={query}
             onChange={changeList}
           />
           {count > 0 && <ShareBar doc={doc} />}

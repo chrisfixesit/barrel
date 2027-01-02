@@ -32,6 +32,18 @@ describe('ItemList', () => {
     expect(line).toHaveTextContent('2 × Clothes')
   })
 
+  it('shows only the lines a search finds', () => {
+    render(<ItemList rigid={[rice, beans]} soft={[clothes]} units="imperial" colourOf={() => '#C8102E'} inkOf={() => '#FFFFFF'} letterOf={() => 'A'} query="bean" />)
+    expect(screen.getAllByRole('listitem')).toHaveLength(1)
+    expect(screen.getByText('Beans')).toBeInTheDocument()
+  })
+
+  it('keeps the list in place, empty, when a search finds nothing', () => {
+    render(<ItemList rigid={[rice]} soft={[clothes]} units="imperial" colourOf={() => '#C8102E'} inkOf={() => '#FFFFFF'} letterOf={() => 'A'} query="zzz" />)
+    expect(screen.queryAllByRole('listitem')).toHaveLength(0)
+    expect(screen.queryByText(/Nothing on the list yet/)).not.toBeInTheDocument()
+  })
+
   const editable = (onChange = vi.fn(), r = [rice]) =>
     render(<ItemList rigid={r} soft={[clothes]} units="imperial" colourOf={() => '#C8102E'} inkOf={() => '#FFFFFF'} letterOf={() => 'A'} onChange={onChange} />)
 

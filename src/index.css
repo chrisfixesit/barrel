@@ -91,6 +91,32 @@ main:focus { outline: none; }
 
 .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; max-width: 68rem; margin: 0 auto; padding: 1.1rem 1.25rem 0; }
 .stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; align-content: start; }
+/* The same touch as the landing page, on every screen that packs. The masthead is night navy with the barrel blue
+   glowing in it. In dark appearance the navy and the glow run down the whole page; in light appearance the page
+   stays white. Printing keeps its own colours. */
+.masthead.sea {
+  background: radial-gradient(34rem 9rem at 82% 100%, rgb(29 63 187 / 0.85), transparent 72%), radial-gradient(22rem 8rem at 4% 0%, rgb(29 63 187 / 0.45), transparent 72%), #0a1230;
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root:has(.layout) { --sheet: #0a1230; }
+  :root:has(.layout) body {
+    background:
+      radial-gradient(52rem 30rem at 88% 0, rgb(29 63 187 / 0.8), transparent 70%) no-repeat,
+      radial-gradient(30rem 20rem at 0 6rem, rgb(29 63 187 / 0.4), transparent 70%) no-repeat,
+      #0a1230;
+  }
+  :root:has(.layout) .masthead.sea { background: none; }
+  :root:has(.layout) .stage { box-shadow: 0 1.5rem 4rem rgb(3 8 30 / 0.55); }
+  :root:has(.layout) .stage .badge { box-shadow: none; }
+}
+/* The answer, the 3D view and the barrel picker sit together on one white card, dark-on-pale in both appearances. */
+.stage {
+  --sheet: #ffffff; --ink: #101b3d; --ink-soft: #46527a; --alert: #b3123f; --remove: #e00023;
+  --tint: #e3ebfd; --tint-more: #cddbfb; --line: #7b89b0; --note: #ffefc0; --placeholder: #5a668c;
+  --action: #1d3fbb; --action-more: #16318f; --on-action: #ffffff; --stage: #e3ebfd;
+  padding: 0.9rem 0.9rem 0.5rem; border-radius: calc(var(--r) + 6px); background: #ffffff; color: var(--ink); color-scheme: light;
+  box-shadow: 0 1rem 2.5rem rgb(16 27 61 / 0.14);
+}
 .stage-status { min-height: 1.5em; margin-top: -0.6rem; }
 .layout-single { max-width: 36rem; }
 a.button { display: inline-block; text-decoration: none; }
@@ -114,7 +140,9 @@ a.button { display: inline-block; text-decoration: none; }
 .view-turn { position: absolute; inset: auto 0.6rem 0.6rem; display: flex; align-items: center; justify-content: space-between; color: #101b3d; pointer-events: none; }
 .turn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; cursor: pointer; pointer-events: auto; color: inherit; background: #ffffff; border: 0; border-radius: 50%; }
 .turn-spin { position: absolute; top: 0.6rem; left: 0.6rem; color: #101b3d; }
+.view-zoom { position: absolute; top: 0.6rem; right: 0.6rem; display: grid; gap: 0.4rem; color: #101b3d; }
 .turn:hover { background: var(--mango); }
+.turn[aria-disabled="true"] { cursor: default; background: #ffffff; opacity: 0.5; }
 .turn:focus-visible { outline-color: #101b3d; }
 .turn-right svg { transform: scaleX(-1); }
 .view-fallback { padding: 1rem; background: var(--tint); border-radius: 4px; }
@@ -140,6 +168,12 @@ a.button { display: inline-block; text-decoration: none; }
 .list h2 { font: 800 1.5rem/1.15 var(--font); }
 .list-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; margin-top: 1.25rem; }
 .list-head p { font-weight: 700; }
+.list-search { margin-top: 0.75rem; }
+.list-search-row { display: flex; align-items: end; gap: 0.5rem; }
+.list-search-row .field { flex: 1; }
+/* The Clear button beside the box does this job on every browser. */
+.list-search input::-webkit-search-cancel-button { display: none; }
+.list-search-status { min-height: 1.5em; margin-top: 0.35rem; }
 
 /* The quieter ways to add something, side by side where there is room. */
 .ways { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 1.5rem; }
@@ -170,6 +204,13 @@ a.button { display: inline-block; text-decoration: none; }
 .line:not(:has(button)) { grid-template-columns: auto minmax(0, 1fr) auto; }
 .line:not(:has(button)) .line-actions { grid-column: 3; }
 .line .item-form { grid-column: 1 / -1; }
+/* The buttons sit beside the name only when the list is wide for the size of its text.
+   Measured in rem against the list itself, so larger text moves them underneath. */
+.manifest { container-type: inline-size; }
+@container (min-width: 30rem) {
+  .line { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .line .line-actions { grid-column: 3; }
+}
 
 /* Where a size came from. A guess is in mango, because it is worth a look. */
 .tag { display: inline-block; padding: 0.2rem 0.65rem; font-size: 0.825rem; font-weight: 700; border-radius: 999px; color: var(--ink); }
@@ -312,13 +353,12 @@ main:has(.last) + .foot { margin-top: 0; padding-top: 1.75rem; }
 
 @media (min-width: 56rem) {
   .layout { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 3rem; padding-top: 1.75rem; }
-  .stage { position: sticky; top: 1rem; }
+  .stage { position: sticky; top: 1rem; padding: 1.25rem 1.25rem 0.75rem; }
+  .layout-single { grid-template-columns: minmax(0, 1fr); }
   .view { height: 24rem; }
   .masthead { min-height: 5rem; }
   .answer { font-size: 2.75rem; }
   .pin { display: none; }
-  .line { grid-template-columns: auto minmax(0, 1fr) auto; }
-  .line .line-actions { grid-column: 3; }
   .ways { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ways .by-hand { align-content: start; }
   .ways .by-hand:has([aria-expanded='true']), .ways > .item-form { grid-column: 1 / -1; }
@@ -365,11 +405,12 @@ main:has(.last) + .foot { margin-top: 0; padding-top: 1.75rem; }
 
 @media print {
   :root { --sheet: #ffffff; --ink: #101b3d; --ink-soft: #46527a; --alert: #b3123f; --tint: #e3ebfd; }
-  .view-wrap, .undo, .pin, .ways, .list > h2 { display: none !important; }
+  .view-wrap, .undo, .pin, .ways, .list > h2, .list-search { display: none !important; }
   .view, .read, .units, .line-actions, .button, .suggestion, .vessel-edit, .tabs, .share, .foot, .hint { display: none !important; }
   .print-only { display: block; font-weight: 700; }
   .print-only-inline { display: inline; }
   .layout { display: block; }
+  .stage { padding: 0; box-shadow: none; border-radius: 0; }
   .masthead.sea { --ink: #101b3d; background: none; padding: 0; min-height: 0; }
   .brand-ask { color: inherit; }
 }

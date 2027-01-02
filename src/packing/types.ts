@@ -90,6 +90,8 @@ export type LoadDoc = {
   vessels: Vessel[]
   rigid: RigidItem[]
   soft: SoftItem[]
+  /** True until the person picks what they are packing into. Left out once they have. */
+  choosing?: true
 }
 
 /** Soft items may fill this share of the space rigid items leave empty. */

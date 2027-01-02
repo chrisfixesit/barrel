@@ -14,6 +14,10 @@ describe('share links', () => {
     expect(fromShareHash(toShareHash(doc))).toEqual(doc)
   })
 
+  it('leaves out that the sender had not picked a barrel yet, so a copy does not ask again', () => {
+    expect(fromShareHash(toShareHash({ ...EXAMPLE, choosing: true }))).toEqual(EXAMPLE)
+  })
+
   it('uses only characters that are safe in a link', () => {
     expect(toShareHash(EXAMPLE)).toMatch(/^#d=[A-Za-z0-9_-]+$/)
   })

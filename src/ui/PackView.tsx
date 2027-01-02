@@ -2,11 +2,12 @@ import { Canvas, useFrame } from '@react-three/fiber'
 import { Edges, OrbitControls } from '@react-three/drei'
 import { Component, useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import { CanvasTexture, DoubleSide, MathUtils, SRGBColorSpace } from 'three'
+import { CanvasTexture, DoubleSide, MathUtils, SRGBColorSpace, Vector3 } from 'three'
 import type { Group, Mesh } from 'three'
 import type { Placement, Vessel } from '../packing/types'
 import { spinStep, useSpin } from './useSpin'
 import { ViewControls } from './ViewControls'
+import { CLOSEST, FARTHEST, zoomDistance, zoomTo } from './zoom'
 
 const M = 0.001 // millimetres to scene units
 
@@ -60,6 +61,8 @@ type Props = {
   /** The letter a list line and its boxes share, so a box is never told apart by colour alone. */
   letterOf?: (itemId: string) => string
   inkOf?: (itemId: string) => string
+  /** Given while something is being looked for: the boxes it is false for fade, so the rest show through the stack. */
+  lit?: (itemId: string) => boolean
   /** Let the boxes drop in one after another. Left still for anyone who asks for less motion. */
   drop?: boolean
   /** Turn slowly without being asked, with a button to pause it. For a demo, never for someone's own list. */
@@ -130,17 +133,33 @@ function Turntable({ turning, children }: { turning: boolean; children: ReactNod
   return <group ref={table}>{children}</group>
 }
 
+const reach = new Vector3()
+
+/** Moves the camera along its own line of sight until it is `to` away from what it looks at. */
+function Dolly({ to, around, glide }: { to: number; around: number; glide: boolean }) {
+  useFrame(({ camera }, delta) => {
+    reach.set(camera.position.x, camera.position.y - around, camera.position.z)
+    const now = reach.length()
+    if (Math.abs(now - to) < 0.0005) return
+    reach.setLength(glide ? MathUtils.damp(now, to, 10, Math.min(delta, 0.05)) : to)
+    camera.position.set(reach.x, reach.y + around, reach.z)
+  })
+  return null
+}
+
 type Turnable = { getAzimuthalAngle(): number; setAzimuthalAngle(angle: number): void; update(): void }
 
 /** The packed barrel or box. Drag to turn it. Packing z is up; the scene's y is up. */
-export default function PackView({ vessel, placed, colourOf, letterOf, inkOf, drop = false, spin: wantsSpin = false }: Props) {
+export default function PackView({ vessel, placed, colourOf, letterOf, inkOf, lit, drop = false, spin: wantsSpin = false }: Props) {
   const height = (vessel.shape === 'barrel' ? vessel.innerHeight : vessel.h) * M
   const across = (vessel.shape === 'barrel' ? vessel.innerDiameter : Math.max(vessel.w, vessel.d)) * M
   // A box's origin is a floor corner; centre it on the scene like the barrel.
   const [ox, oy] = vessel.shape === 'box' ? [vessel.w / 2, vessel.d / 2] : [0, 0]
   const distance = Math.max(height, across) * 2.75
   const controls = useRef<Turnable | null>(null)
-  const [falls] = useState(() => drop && !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [calm] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const falls = drop && !calm
+  const [level, setLevel] = useState(0)
   const spin = useSpin(wantsSpin)
   // A view that turns by itself stops drawing while it is off screen, to spare a phone's battery.
   const view = useRef<HTMLDivElement>(null)
@@ -175,6 +194,9 @@ export default function PackView({ vessel, placed, colourOf, letterOf, inkOf, dr
               // Box faces in three's order: the two ends, top and bottom, front and back.
               const sides = letter ? [face(letter, fill, ink, p.d, p.h), face(letter, fill, ink, p.w, p.d), face(letter, fill, ink, p.w, p.h)] : []
               const lettered = sides.length === 3 && sides.every(Boolean)
+              const faint = lit ? !lit(p.itemId) : false
+              // A new material each time a box fades or comes back, so three draws it in the right pass.
+              const look = faint ? { transparent: true, opacity: 0.1, depthWrite: false } : {}
               return (
                 <PackedBox
                   key={`${p.itemId}-${p.unit}`}
@@ -184,17 +206,18 @@ export default function PackView({ vessel, placed, colourOf, letterOf, inkOf, dr
                   delay={order * 0.09}
                 >
                   {lettered
-                    ? [0, 1, 2, 3, 4, 5].map((i) => <meshStandardMaterial key={i} attach={`material-${i}`} map={sides[Math.floor(i / 2)]} />)
-                    : <meshStandardMaterial color={fill} />}
-                  <Edges color="#101B3D" />
+                    ? [0, 1, 2, 3, 4, 5].map((i) => <meshStandardMaterial key={`${i}${faint}`} attach={`material-${i}`} map={sides[Math.floor(i / 2)]} {...look} />)
+                    : <meshStandardMaterial key={String(faint)} color={fill} {...look} />}
+                  <Edges key={String(faint)} color="#101B3D" transparent={faint} opacity={faint ? 0.25 : 1} />
                 </PackedBox>
               )
             })}
             </Turntable>
+            <Dolly to={zoomDistance(distance * Math.hypot(0.72, 0.42, 0.72), level)} around={height / 2} glide={!calm} />
             <OrbitControls ref={controls as never} target={[0, height / 2, 0]} enablePan={false} enableZoom={false} onStart={spin.stop} minDistance={distance * 0.5} maxDistance={distance * 1.8} />
           </Canvas>
         </div>
-        <ViewControls onTurn={(by) => turn(by * TURN)} spin={wantsSpin ? spin : undefined} />
+        <ViewControls onTurn={(by) => turn(by * TURN)} spin={wantsSpin ? spin : undefined} zoom={{ canIn: level < CLOSEST, canOut: level > FARTHEST, step: (by) => setLevel((now) => zoomTo(now, by)) }} />
       </div>
     </Fallback>
   )
