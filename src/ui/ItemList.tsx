@@ -5,6 +5,7 @@ import type { RigidItem, SoftItem, Source } from '../packing/types'
 import { formatVolume, fromMm } from '../units'
 import type { UnitSystem } from '../units'
 import { ItemForm } from './ItemForm'
+import { matches } from './search'
 import type { Where } from './words'
 
 type Item = RigidItem | SoftItem
@@ -18,6 +19,8 @@ type Props = {
   letterOf(itemId: string): string
   /** Where each line ended up once packed. Leave out while there is no answer yet. */
   whereOf?(itemId: string): Where | undefined
+  /** Show only the lines whose name holds these words. */
+  query?: string
   /** Leave out to show the list with nothing to edit. */
   onChange?(next: { rigid: RigidItem[]; soft: SoftItem[] }): void
 }
@@ -35,7 +38,7 @@ function sizeOf(item: Item, units: UnitSystem): string {
 }
 
 /** The packing list. Each line says where its size came from; guesses look different from facts. */
-export function ItemList({ rigid, soft, units, colourOf, inkOf, letterOf, whereOf, onChange }: Props) {
+export function ItemList({ rigid, soft, units, colourOf, inkOf, letterOf, whereOf, query = '', onChange }: Props) {
   const [editing, setEditing] = useState<string | null>(null)
   const items: Item[] = [...rigid, ...soft]
 
@@ -70,7 +73,7 @@ export function ItemList({ rigid, soft, units, colourOf, inkOf, letterOf, whereO
 
   return (
     <ul className="manifest">
-      {items.map((item) => (
+      {items.filter((item) => matches(item.name, query)).map((item) => (
         <li key={item.id} className="line">
           {isSoft(item) ? (
             <span className="badge badge-soft" aria-hidden="true" />

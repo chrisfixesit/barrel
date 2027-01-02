@@ -61,6 +61,8 @@ type Props = {
   /** The letter a list line and its boxes share, so a box is never told apart by colour alone. */
   letterOf?: (itemId: string) => string
   inkOf?: (itemId: string) => string
+  /** Given while something is being looked for: the boxes it is false for fade, so the rest show through the stack. */
+  lit?: (itemId: string) => boolean
   /** Let the boxes drop in one after another. Left still for anyone who asks for less motion. */
   drop?: boolean
   /** Turn slowly without being asked, with a button to pause it. For a demo, never for someone's own list. */
@@ -148,7 +150,7 @@ function Dolly({ to, around, glide }: { to: number; around: number; glide: boole
 type Turnable = { getAzimuthalAngle(): number; setAzimuthalAngle(angle: number): void; update(): void }
 
 /** The packed barrel or box. Drag to turn it. Packing z is up; the scene's y is up. */
-export default function PackView({ vessel, placed, colourOf, letterOf, inkOf, drop = false, spin: wantsSpin = false }: Props) {
+export default function PackView({ vessel, placed, colourOf, letterOf, inkOf, lit, drop = false, spin: wantsSpin = false }: Props) {
   const height = (vessel.shape === 'barrel' ? vessel.innerHeight : vessel.h) * M
   const across = (vessel.shape === 'barrel' ? vessel.innerDiameter : Math.max(vessel.w, vessel.d)) * M
   // A box's origin is a floor corner; centre it on the scene like the barrel.
@@ -192,6 +194,9 @@ export default function PackView({ vessel, placed, colourOf, letterOf, inkOf, dr
               // Box faces in three's order: the two ends, top and bottom, front and back.
               const sides = letter ? [face(letter, fill, ink, p.d, p.h), face(letter, fill, ink, p.w, p.d), face(letter, fill, ink, p.w, p.h)] : []
               const lettered = sides.length === 3 && sides.every(Boolean)
+              const faint = lit ? !lit(p.itemId) : false
+              // A new material each time a box fades or comes back, so three draws it in the right pass.
+              const look = faint ? { transparent: true, opacity: 0.1, depthWrite: false } : {}
               return (
                 <PackedBox
                   key={`${p.itemId}-${p.unit}`}
@@ -201,9 +206,9 @@ export default function PackView({ vessel, placed, colourOf, letterOf, inkOf, dr
                   delay={order * 0.09}
                 >
                   {lettered
-                    ? [0, 1, 2, 3, 4, 5].map((i) => <meshStandardMaterial key={i} attach={`material-${i}`} map={sides[Math.floor(i / 2)]} />)
-                    : <meshStandardMaterial color={fill} />}
-                  <Edges color="#101B3D" />
+                    ? [0, 1, 2, 3, 4, 5].map((i) => <meshStandardMaterial key={`${i}${faint}`} attach={`material-${i}`} map={sides[Math.floor(i / 2)]} {...look} />)
+                    : <meshStandardMaterial key={String(faint)} color={fill} {...look} />}
+                  <Edges key={String(faint)} color="#101B3D" transparent={faint} opacity={faint ? 0.25 : 1} />
                 </PackedBox>
               )
             })}

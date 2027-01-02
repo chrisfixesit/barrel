@@ -8,6 +8,8 @@ import type { LoadDoc, RigidItem, SoftItem } from '../packing/types'
 import { Answer } from './Answer'
 import { ItemForm } from './ItemForm'
 import { ItemList } from './ItemList'
+import { ListSearch } from './ListSearch'
+import { matches } from './search'
 import { colourFor, inkFor, letterFor } from './colours'
 import { PinnedAnswer } from './PinnedAnswer'
 import { QuickAdd } from './QuickAdd'
@@ -48,6 +50,11 @@ export function Home() {
   const whereOf = useWhere(doc, result, busy)
   const { target: answer, passed } = usePassed(!!packed)
   const count = doc.rigid.length + doc.soft.length
+  // What is being looked for on the list. The lines it finds are the boxes that stand out in the 3D view.
+  const [query, setQuery] = useState('')
+  const found = new Set([...doc.rigid, ...doc.soft].filter((item) => matches(item.name, query)).map((item) => item.id))
+  // Only what was packed as a box can stand out. Things that fill the gaps, or were left out, have no box.
+  const boxed = new Set(query.trim() === '' ? [] : packed?.placed.filter((p) => found.has(p.itemId)).map((p) => p.itemId))
   const colourOf = (itemId: string) => colourFor(doc.rigid.findIndex((item) => item.id === itemId))
   const inkOf = (itemId: string) => inkFor(doc.rigid.findIndex((item) => item.id === itemId))
   const letterOf = (itemId: string) => letterFor(doc.rigid.findIndex((item) => item.id === itemId))
@@ -109,7 +116,7 @@ export function Home() {
           )}
           {packed && result ? (
             <Suspense fallback={<div className="view view-loading">Drawing the barrel…</div>}>
-              <PackView vessel={vessel} placed={packed.placed} colourOf={colourOf} letterOf={letterOf} inkOf={inkOf} />
+              <PackView vessel={vessel} placed={packed.placed} colourOf={colourOf} letterOf={letterOf} inkOf={inkOf} lit={boxed.size > 0 ? (id) => boxed.has(id) : undefined} />
             </Suspense>
           ) : (
             <div className="view view-loading">Packing…</div>
@@ -163,8 +170,9 @@ export function Home() {
             {count > 0 && <p>{totalsText(doc.rigid, doc.soft, doc.units)}</p>}
           </div>
           <p className="print-only">Packing list for {doc.vessels.map((v) => v.name).join(', ')}. {totalsText(doc.rigid, doc.soft, doc.units)}.</p>
+          {(count > 1 || query !== '') && <ListSearch value={query} onChange={setQuery} found={found.size} boxed={boxed.size} total={count} />}
           <ItemList rigid={doc.rigid} soft={doc.soft} units={doc.units} colourOf={colourOf} inkOf={inkOf} letterOf={letterOf}
-            whereOf={whereOf}
+            whereOf={whereOf} query={query}
             onChange={changeList}
           />
           {count > 0 && <ShareBar doc={doc} />}
