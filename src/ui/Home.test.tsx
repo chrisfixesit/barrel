@@ -18,7 +18,7 @@ const reload = () => {
 }
 const addRice = async () => {
   await userEvent.click(screen.getByRole('button', { name: 'Pick from common items' }))
-  await userEvent.click(screen.getByRole('button', { name: 'Add Rice, 10 lb bag' }))
+  await userEvent.click(screen.getByRole('button', { name: /^Add Rice, 10 lb bag/ }))
 }
 
 describe('the choice of barrel or box', () => {
