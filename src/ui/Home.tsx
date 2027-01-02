@@ -1,4 +1,5 @@
 import { useWhere } from './useWhere'
+import { useHeight } from './useHeight'
 import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { useLoad } from '../state/useLoad'
 import { newId, toLines } from '../read/lines'
@@ -45,10 +46,16 @@ export function Home() {
   const vessel = doc.vessels[index]
   const packed = result?.perVessel[index]
   const whereOf = useWhere(doc, result, busy)
+  const stage = useHeight<HTMLElement>()
   const { target: answer, passed } = usePassed(!!packed)
   const count = doc.rigid.length + doc.soft.length
   // What is being looked for on the list. The lines it finds are the boxes that stand out in the 3D view.
   const [query, setQuery] = useState('')
+  // When a search is dropped the rest of the list comes back, and can push the line being worked on off the screen.
+  useEffect(() => {
+    const held = document.activeElement
+    if (query === '' && held?.closest('.manifest')) held.scrollIntoView?.({ block: 'center' })
+  }, [query])
   const found = new Set([...doc.rigid, ...doc.soft].filter((item) => matches(item.name, query)).map((item) => item.id))
   // Only what was packed as a box can stand out. Things that fill the gaps, or were left out, have no box.
   const boxed = new Set(query.trim() === '' ? [] : packed?.placed.filter((p) => found.has(p.itemId)).map((p) => p.itemId))
@@ -64,13 +71,24 @@ export function Home() {
     document.getElementById(focusNext.current)?.focus()
     focusNext.current = null
   }, [undo])
+  /** Drop the search when it would hide what just changed, or when there is no list left to search. */
+  const keepInSight = (next: { rigid: RigidItem[]; soft: SoftItem[] }) => {
+    const before: (RigidItem | SoftItem)[] = [...doc.rigid, ...doc.soft]
+    const after = [...next.rigid, ...next.soft]
+    // A line that changed comes back as a new object.
+    if (after.length === 0 || after.some((item) => !before.includes(item) && !matches(item.name, query))) setQuery('')
+  }
   const update = (patch: Partial<LoadDoc>) => {
     // Any other change to the list makes the old copy stale: putting it back would lose the new work.
-    if ('rigid' in patch || 'soft' in patch) setUndo(null)
+    if ('rigid' in patch || 'soft' in patch) {
+      setUndo(null)
+      keepInSight({ ...doc, ...patch })
+    }
     setDoc({ ...doc, ...patch })
   }
   const takeAway = (next: { rigid: RigidItem[]; soft: SoftItem[] }, words: string, pressed: string) => {
     setUndo({ rigid: doc.rigid, soft: doc.soft, words, pressed })
+    keepInSight(next)
     setDoc({ ...doc, ...next })
   }
   const changeList = (next: { rigid: RigidItem[]; soft: SoftItem[] }) => {
@@ -93,7 +111,7 @@ export function Home() {
     <>
       <main className="layout" tabIndex={-1}>
         <h1 className="visually-hidden">Pack your barrel or box</h1>
-        <section className="stage" aria-label="Packed result">
+        <section ref={stage} className="stage" aria-label="Packed result">
           {doc.vessels.length > 1 && (
             <div className="tabs" role="group" aria-label="Barrels and boxes in this list">
               {doc.vessels.map((v, i) => (
@@ -183,6 +201,7 @@ export function Home() {
             onUndo={() => {
               if (!undo) return
               focusNext.current = undo.pressed
+              keepInSight(undo)
               setDoc({ ...doc, rigid: undo.rigid, soft: undo.soft })
               setUndo(null)
             }}

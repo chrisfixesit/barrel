@@ -200,13 +200,15 @@ a.button { display: inline-block; text-decoration: none; }
 .line-actions .tag { margin: 0 auto 0 0; }
 .line-main .tag { margin: 0.25rem 0 0; }
 .line:has(button) .line-actions { justify-content: flex-start; }
-/* With nothing to press, where the size came from sits at the end of the line. */
-.line:not(:has(button)) { grid-template-columns: auto minmax(0, 1fr) auto; }
-.line:not(:has(button)) .line-actions { grid-column: 3; }
 .line .item-form { grid-column: 1 / -1; }
-/* The buttons sit beside the name only when the list is wide for the size of its text.
-   Measured in rem against the list itself, so larger text moves them underneath. */
+/* What ends a line sits beside the name only when the list is wide for the size of its text.
+   Measured in rem against the list itself, so larger text moves it underneath. */
 .manifest { container-type: inline-size; }
+/* With nothing to press there is only a short tag to fit, so it needs less room than the buttons do. */
+@container (min-width: 16rem) {
+  .line:not(:has(button)) { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .line:not(:has(button)) .line-actions { grid-column: 3; }
+}
 @container (min-width: 30rem) {
   .line { grid-template-columns: auto minmax(0, 1fr) auto; }
   .line .line-actions { grid-column: 3; }
@@ -353,7 +355,9 @@ main:has(.last) + .foot { margin-top: 0; padding-top: 1.75rem; }
 
 @media (min-width: 56rem) {
   .layout { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 3rem; padding-top: 1.75rem; }
-  .stage { position: sticky; top: 1rem; padding: 1.25rem 1.25rem 0.75rem; }
+  /* As tall as what it holds, so it stays in view beside a long list. When it is taller than the window it scrolls
+     until its end shows, and stays there: pinned by its top, the end would be out of reach. */
+  .stage { position: sticky; top: min(1rem, calc(100vh - var(--height, 0px) - 1rem)); align-self: start; padding: 1.25rem 1.25rem 0.75rem; }
   .layout-single { grid-template-columns: minmax(0, 1fr); }
   .view { height: 24rem; }
   .masthead { min-height: 5rem; }
