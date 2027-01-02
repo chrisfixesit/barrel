@@ -316,6 +316,25 @@ a.button { display: inline-block; text-decoration: none; }
     radial-gradient(30rem 22rem at 8% 0%, rgb(29 63 187 / 0.4), transparent 70%),
     #0a1230;
 }
+/* In light appearance the hero is white with a pale blue glow behind the example, under the same navy masthead
+   the packing screen has. Mango can't be read on white, so the asking word and the ticks turn barrel blue. */
+@media screen and (prefers-color-scheme: light) {
+  .hero.sea {
+    --sheet: #ffffff; --ink: #101b3d; --ink-soft: #46527a; --alert: #b3123f;
+    --tint: #e3ebfd; --tint-more: #cddbfb; --action: #1d3fbb; --action-more: #16318f; --on-action: #ffffff;
+    color: var(--ink);
+    background:
+      radial-gradient(46rem 30rem at 78% 45%, rgb(29 63 187 / 0.16), transparent 70%),
+      radial-gradient(30rem 22rem at 6% 20%, rgb(29 63 187 / 0.07), transparent 70%),
+      #ffffff;
+  }
+  .hero.sea .masthead {
+    --ink: #ffffff; color: #ffffff;
+    background: radial-gradient(34rem 9rem at 82% 100%, rgb(29 63 187 / 0.85), transparent 72%), radial-gradient(22rem 8rem at 4% 0%, rgb(29 63 187 / 0.45), transparent 72%), #0a1230;
+  }
+  .hero.sea .h1-ask, .hero.sea .ticks li::before { color: var(--action); }
+  .hero.sea .demo { box-shadow: 0 1rem 2.5rem rgb(16 27 61 / 0.16); }
+}
 .pill { display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.4rem 0.9rem; border-radius: 999px; background: var(--tint); font-size: 0.9rem; font-weight: 700; }
 .pill::before { content: ''; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--mango); }
 .h1-ask { color: var(--mango); }
