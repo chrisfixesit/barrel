@@ -3,7 +3,7 @@ import { useHeight } from './useHeight'
 import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { useLoad } from '../state/useLoad'
 import { newId, toLines } from '../read/lines'
-import { withPreset } from '../catalogue/add'
+import { presetQty, withPreset } from '../catalogue/add'
 import type { Preset } from '../catalogue/items'
 import type { LoadDoc, RigidItem, SoftItem } from '../packing/types'
 import { Answer } from './Answer'
@@ -166,7 +166,7 @@ export function Home() {
             }}
           />
           <div className="ways">
-            <QuickAdd onPick={pick} />
+            <QuickAdd onPick={pick} countOf={(preset) => presetQty(doc.rigid, doc.soft, preset)} />
             <div className="by-hand">
               <button type="button" className="button button-link" aria-expanded={typing} onClick={() => setTyping(!typing)}>
                 {typing ? 'Close' : 'Add one item with its exact size'}

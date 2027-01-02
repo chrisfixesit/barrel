@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { withPreset } from './add'
+import { presetQty, withPreset } from './add'
 import { PRESETS } from './items'
 import { checkTier } from '../checks'
 
@@ -45,5 +45,24 @@ describe('withPreset', () => {
 
   it('offers a television that carries its shipper mark', () => {
     expect(checkTier(withPreset([], [], preset('tv-32'), 'a').rigid[0])).toBe('ask')
+  })
+})
+
+describe('presetQty', () => {
+  it('is nothing before a common item is picked', () => {
+    expect(presetQty([], [], preset('luncheon-case'))).toBe(0)
+  })
+
+  it('counts each pick, for boxes and for things that fill the gaps', () => {
+    let list = withPreset([], [], preset('luncheon-case'), 'a')
+    list = withPreset(list.rigid, list.soft, preset('luncheon-case'), 'b')
+    list = withPreset(list.rigid, list.soft, preset('rice-10lb'), 'c')
+    expect(presetQty(list.rigid, list.soft, preset('luncheon-case'))).toBe(2)
+    expect(presetQty(list.rigid, list.soft, preset('rice-10lb'))).toBe(1)
+  })
+
+  it('leaves out a line whose size someone has changed, since the next pick starts a new one', () => {
+    const { rigid } = withPreset([], [], preset('luncheon-case'), 'a')
+    expect(presetQty([{ ...rigid[0], h: rigid[0].h + 10 }], [], preset('luncheon-case'))).toBe(0)
   })
 })
