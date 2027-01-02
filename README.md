@@ -17,19 +17,28 @@ Will it fit? answers that before you buy.
 
 ## What it does
 
-The front page (`/`) packs an example barrel you can add things to. Your own
-list lives at `/pack`, and a list someone shares opens at `/l`.
+The front page (`/`) shows an example barrel, packed and turning slowly, that
+you can add things to. Your own list lives at `/pack` and starts empty, and a
+list someone shares opens at `/l`.
 
 - Pick what you're packing into: a 55 gallon barrel, the common E-size
   boxes, or your own measurements, with an optional weight limit.
-- Add what you're sending three ways: a screenshot of an online order,
-  plain words ("4 bags of rice 10 lb, clothes for three children"), or by
-  hand. Each size is marked as from your order, a guess, or yours, and every
-  one can be changed.
+- Add what you're sending four ways: a screenshot of an online order,
+  plain words ("4 bags of rice 10 lb, clothes for three children"), one tap
+  on a common item such as a case of luncheon meat or a bag of rice, or by
+  hand with its exact size. Each size is marked as from your order, a guess,
+  or yours, and every one can be changed.
+- Keep the list in order. Plus and minus change how many, a search finds a
+  line on a long list, and a removal can be undone. Each line says where it
+  ended up: in the barrel, or left out.
 - See it packed in 3D. Rigid things are placed every way up; clothes and
-  towels fill the gaps, the way people really pack.
+  towels fill the gaps, the way people really pack. Each box carries the
+  letter of its line on the list. Turn the view and zoom in and out, and
+  search for something to see its boxes stand out from the rest.
 - Get a plain answer: fits with room to spare, tight, or doesn't all fit,
   with what was left out and the size that would take the rest.
+- Hear about trouble early. Things a shipper may refuse or will want to
+  know about, such as glass, are marked on their line.
 - Share and print. A link carries the whole list, so nothing is stored on
   a server. The packing list prints on its own.
 - You don't need an account. Your list is kept on your phone.
